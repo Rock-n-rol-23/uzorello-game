@@ -1,0 +1,70 @@
+# Необязательно: API-шлюз, если нужен адрес вида https://…/events. Вместо FUNCTION_ID и SERVICE_ACCOUNT_ID подставить свои.
+openapi: 3.0.0
+info: {title: uzorello-events, version: 1.0.0}
+paths:
+  /events:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'204': {description: ok}}
+# Рейтинг: те же функция и аккаунт. Без шлюза игра ходит на адрес функции с ?do=start, ?do=result, ?do=board, ?do=norm.
+  /start:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+  /result:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+  /board:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+  /norm:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}
+    options:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: FUNCTION_ID
+        service_account_id: SERVICE_ACCOUNT_ID
+      responses: {'200': {description: ok}}

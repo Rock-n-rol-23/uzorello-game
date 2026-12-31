@@ -1,0 +1,432 @@
+{
+ "at": "2026-12-24T19:26:44.737Z",
+ "git": "98725b3",
+ "rules": "wkn8h7",
+ "map": 3,
+ "nodes": 3000,
+ "command": "node tools/wv.mjs --find --sil 18 --form tall --kinds 24 --copies 6 --class 1 --chapter 4",
+ "games": 1000,
+ "labels": [
+  "отбор",
+  "проверка"
+ ],
+ "task": {
+  "sil": 18,
+  "kinds": 24,
+  "cls": 1,
+  "ch": 4,
+  "ver": 3,
+  "slots": 2,
+  "returns": 2,
+  "n": 8,
+  "goal": 0.425,
+  "name": "Собор",
+  "copies": 6,
+  "forms": [
+   "tall"
+  ],
+  "missing": [
+   "base"
+  ],
+  "windows": {
+   "t": [
+    0.72,
+    0.88
+   ],
+   "n": [
+    0.25,
+    0.6
+   ],
+   "v": [
+    0.65,
+    0.9
+   ]
+  }
+ },
+ "pick": null,
+ "gap": null,
+ "tried": [],
+ "deals": {
+  "tall": [
+   {
+    "k": 1,
+    "start": true,
+    "novice": 0.291,
+    "thoughtful": 0.868,
+    "series": 0.255,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 2,
+    "start": true,
+    "novice": 0.427,
+    "thoughtful": 0.923,
+    "series": 0.423,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 3,
+    "start": true,
+    "novice": 0.168,
+    "thoughtful": 0.74,
+    "series": 0.181,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 4,
+    "start": true,
+    "novice": 0.425,
+    "thoughtful": 0.888,
+    "series": 0.429,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 5,
+    "start": true,
+    "novice": 0.462,
+    "thoughtful": 0.955,
+    "series": 0.468,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 6,
+    "start": true,
+    "novice": 0.444,
+    "thoughtful": 0.853,
+    "series": 0.46,
+    "V48": 0.5625,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "in",
+     "v": "edge"
+    },
+    "ok": false
+   },
+   {
+    "k": 7,
+    "start": true,
+    "novice": 0.127,
+    "thoughtful": 0.731,
+    "series": 0.105,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 8,
+    "start": true,
+    "novice": 0.236,
+    "thoughtful": 0.843,
+    "series": 0.236,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 9,
+    "start": true,
+    "novice": 0.212,
+    "thoughtful": 0.911,
+    "series": 0.22,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 10,
+    "start": true,
+    "novice": 0.076,
+    "thoughtful": 0.699,
+    "series": 0.053,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 11,
+    "start": true,
+    "novice": 0.284,
+    "thoughtful": 0.836,
+    "series": 0.292,
+    "V48": 0.4791666666666667,
+    "fit": false
+   },
+   {
+    "k": 12,
+    "start": true,
+    "novice": 0.396,
+    "thoughtful": 0.969,
+    "series": 0.386,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 13,
+    "start": true,
+    "novice": 0.358,
+    "thoughtful": 0.953,
+    "series": 0.368,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 14,
+    "start": true,
+    "novice": 0.469,
+    "thoughtful": 0.898,
+    "series": 0.422,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 15,
+    "start": true,
+    "novice": 0.266,
+    "thoughtful": 0.896,
+    "series": 0.254,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 16,
+    "start": true,
+    "novice": 0.512,
+    "thoughtful": 0.837,
+    "series": 0.454,
+    "V48": 0.625,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "in",
+     "v": "out"
+    },
+    "ok": false
+   },
+   {
+    "k": 17,
+    "start": true,
+    "novice": 0.365,
+    "thoughtful": 0.723,
+    "series": 0.369,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 18,
+    "start": true,
+    "novice": 0.212,
+    "thoughtful": 0.475,
+    "series": 0.213,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 19,
+    "start": true,
+    "novice": 0.418,
+    "thoughtful": 0.899,
+    "series": 0.39,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 20,
+    "start": true,
+    "novice": 0.233,
+    "thoughtful": 0.775,
+    "series": 0.31,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 21,
+    "start": true,
+    "novice": 0.166,
+    "thoughtful": 0.895,
+    "series": 0.143,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 22,
+    "start": true,
+    "novice": 0.314,
+    "thoughtful": 0.861,
+    "series": 0.37,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 23,
+    "start": true,
+    "novice": 0.258,
+    "thoughtful": 0.766,
+    "series": 0.274,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 24,
+    "start": true,
+    "novice": 0.307,
+    "thoughtful": 0.982,
+    "series": 0.365,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 25,
+    "start": true,
+    "novice": 0.453,
+    "thoughtful": 0.914,
+    "series": 0.438,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 26,
+    "start": true,
+    "novice": 0.278,
+    "thoughtful": 0.952,
+    "series": 0.334,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 27,
+    "start": true,
+    "novice": 0.297,
+    "thoughtful": 0.976,
+    "series": 0.404,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 28,
+    "start": true,
+    "novice": 0.067,
+    "thoughtful": 0.433,
+    "series": 0.105,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 29,
+    "start": true,
+    "novice": 0.471,
+    "thoughtful": 0.917,
+    "series": 0.519,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 30,
+    "start": true,
+    "novice": 0.312,
+    "thoughtful": 0.947,
+    "series": 0.281,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 31,
+    "start": true,
+    "novice": 0.34,
+    "thoughtful": 0.72,
+    "series": 0.32,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 32,
+    "start": true,
+    "novice": 0.337,
+    "thoughtful": 0.85,
+    "series": 0.34,
+    "V48": 0.5,
+    "fit": false
+   },
+   {
+    "k": 33,
+    "start": true,
+    "novice": 0.309,
+    "thoughtful": 0.895,
+    "series": 0.373,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 34,
+    "start": true,
+    "novice": 0.221,
+    "thoughtful": 0.935,
+    "series": 0.288,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 35,
+    "start": true,
+    "novice": 0.256,
+    "thoughtful": 0.935,
+    "series": 0.195,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 36,
+    "start": true,
+    "novice": 0.391,
+    "thoughtful": 0.763,
+    "series": 0.38,
+    "V48": 0.4791666666666667,
+    "fit": false
+   },
+   {
+    "k": 37,
+    "start": true,
+    "novice": 0.322,
+    "thoughtful": 0.775,
+    "series": 0.376,
+    "V48": 0.625,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "in",
+     "v": "out"
+    },
+    "ok": false
+   },
+   {
+    "k": 38,
+    "start": true,
+    "novice": 0.366,
+    "thoughtful": 0.724,
+    "series": 0.438,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 39,
+    "start": true,
+    "novice": 0.521,
+    "thoughtful": 0.905,
+    "series": 0.648,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 40,
+    "start": true,
+    "novice": 0.052,
+    "thoughtful": 0.358,
+    "series": 0.07,
+    "V48": null,
+    "fit": false
+   }
+  ]
+ },
+ "seconds": 33.2
+}

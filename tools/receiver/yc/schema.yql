@@ -1,0 +1,123 @@
+-- Таблицы приёмника событий «Узорелло». Выполнить один раз в консоли YDB: «Навигация» → «Новый SQL-запрос».
+-- События хранятся 90 дней от получения сервером: часы на телефоне игрока могут врать.
+
+CREATE TABLE events (
+    id Utf8 NOT NULL,
+    e Utf8 NOT NULL,
+    u Utf8 NOT NULL,
+    t Int64 NOT NULL,          -- время действия, мс UTC
+    d Utf8 NOT NULL,           -- местная дата игрока, ГГГГ-ММ-ДД
+    v Utf8, g Utf8, mode Utf8, n Utf8, form Utf8, run Utf8, map Utf8, deck Utf8,
+    experiment_id Utf8, variant Utf8, rules_version Utf8, source Utf8, platform Utf8,
+    extra Json,                -- остальные поля события
+    received_at Timestamp NOT NULL,
+    PRIMARY KEY (id)
+) WITH (TTL = Interval("P90D") ON received_at);
+
+CREATE TABLE events_test (
+    id Utf8 NOT NULL,
+    e Utf8 NOT NULL,
+    u Utf8 NOT NULL,
+    t Int64 NOT NULL,
+    d Utf8 NOT NULL,
+    v Utf8, g Utf8, mode Utf8, n Utf8, form Utf8, run Utf8, map Utf8, deck Utf8,
+    experiment_id Utf8, variant Utf8, rules_version Utf8, source Utf8, platform Utf8,
+    extra Json,
+    received_at Timestamp NOT NULL,
+    PRIMARY KEY (id)
+) WITH (TTL = Interval("P90D") ON received_at);
+
+-- Время последних запросов игрока за минуту. Строка исчезает примерно через час тишины.
+CREATE TABLE rate_limits (
+    u Utf8 NOT NULL,
+    hits Utf8 NOT NULL,
+    updated_at Timestamp NOT NULL,
+    PRIMARY KEY (u)
+) WITH (TTL = Interval("PT1H") ON updated_at);
+
+-- Гистограмма времени побед, шаг 5 секунд. Без TTL: переживает очистку событий.
+CREATE TABLE win_hist (
+    deck Utf8 NOT NULL,
+    form Utf8 NOT NULL,
+    rules_version Utf8 NOT NULL,
+    sec_from Uint32 NOT NULL,  -- начало корзины: 0, 5, 10 … 3600 (час и дольше)
+    wins Uint64 NOT NULL,
+    PRIMARY KEY (deck, form, rules_version, sec_from)
+);
+
+-- ---------- Рейтинг (ТЗ 3.2, §7–8). Нужны, только если в игре включён адрес рейтинга ----------
+
+-- Зачётные попытки заказа дня: время старта по часам сервера. state: open, closed (начали заново), done, bad (результат отклонён).
+CREATE TABLE rate_attempts (
+    d Utf8 NOT NULL,           -- дата заказа, UTC
+    u Utf8 NOT NULL,
+    attempt Utf8 NOT NULL,
+    t0 Int64 NOT NULL,         -- старт, мс UTC по часам сервера
+    state Utf8 NOT NULL,
+    deal Utf8 NOT NULL,
+    build Utf8 NOT NULL,
+    updated_at Timestamp NOT NULL,
+    PRIMARY KEY (d, u, attempt)
+) WITH (TTL = Interval("P90D") ON updated_at);
+
+-- Решение по отправленному результату: повтор с тем же номером попытки получает его же.
+CREATE TABLE rate_decisions (
+    u Utf8 NOT NULL,
+    attempt Utf8 NOT NULL,
+    body Utf8 NOT NULL,        -- ответ сервера, JSON
+    created_at Timestamp NOT NULL,
+    PRIMARY KEY (u, attempt)
+) WITH (TTL = Interval("P90D") ON created_at);
+
+-- Таблица дня: первая проверенная обычная победа игрока за дату. Без TTL: очистка событий её не трогает.
+-- rk — ключ порядка: время * 10000001 + (10000000 - счёт). По индексу by_rank читаются верх таблицы и место игрока.
+CREATE TABLE day_results (
+    d Utf8 NOT NULL,
+    u Utf8 NOT NULL,
+    alias Utf8 NOT NULL,       -- имя игрока номерами слов «a.n.k» или пусто
+    time_ms Int64 NOT NULL,    -- от старта до финиша по часам сервера, с паузами
+    score Int64 NOT NULL,      -- очки с этим временем: решают ничью
+    rk Int64 NOT NULL,
+    attempt Utf8 NOT NULL,
+    finished_at Timestamp NOT NULL,
+    PRIMARY KEY (d, u),
+    INDEX by_rank GLOBAL ON (d, rk) COVER (alias, time_ms, score)
+);
+
+-- Счётчики таблицы дня по отрезкам времени (отрезок на 2 % шире предыдущего, их меньше 600): сумма по дате — число участников,
+-- сумма более быстрых отрезков — сколько игроков впереди. Без TTL.
+CREATE TABLE day_slots (
+    d Utf8 NOT NULL,
+    slot Uint32 NOT NULL,
+    n Int64 NOT NULL,
+    PRIMARY KEY (d, slot)
+);
+
+-- Отпечаток зачтённого журнала заказа: та же партия до миллисекунды у другого игрока в таблицу не идёт.
+CREATE TABLE day_logs (
+    d Utf8 NOT NULL,
+    h Utf8 NOT NULL,
+    u Utf8 NOT NULL,
+    created_at Timestamp NOT NULL,
+    PRIMARY KEY (d, h)
+) WITH (TTL = Interval("P90D") ON created_at);
+
+-- Лучшая обычная победа игрока на раскладе кампании. k = «номер|раздача|форма|правила|карта». Без TTL;
+-- рост ограничен кодом: номера до 1000, не больше 5000 строк на расклад (RATE.levels, RATE.keep).
+CREATE TABLE level_best (
+    k Utf8 NOT NULL,
+    u Utf8 NOT NULL,
+    time_ms Int64 NOT NULL,
+    score Int64 NOT NULL,
+    updated_at Timestamp NOT NULL,
+    PRIMARY KEY (k, u),
+    INDEX by_time GLOBAL ON (k, time_ms)
+);
+
+-- Счётчики строк level_best по отрезкам времени, как day_slots.
+CREATE TABLE level_slots (
+    k Utf8 NOT NULL,
+    slot Uint32 NOT NULL,
+    n Int64 NOT NULL,
+    PRIMARY KEY (k, slot)
+);

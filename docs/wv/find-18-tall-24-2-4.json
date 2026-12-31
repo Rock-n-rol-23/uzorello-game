@@ -1,0 +1,575 @@
+{
+ "at": "2026-12-24T19:27:17.753Z",
+ "git": "98725b3",
+ "rules": "wkn8h7",
+ "map": 3,
+ "nodes": 3000,
+ "command": "node tools/wv.mjs --find --sil 18 --form tall --kinds 24 --copies 6 --class 2 --chapter 4",
+ "games": 1000,
+ "labels": [
+  "отбор",
+  "проверка"
+ ],
+ "task": {
+  "sil": 18,
+  "kinds": 24,
+  "cls": 2,
+  "ch": 4,
+  "ver": 3,
+  "slots": 1,
+  "returns": 1,
+  "n": 8,
+  "goal": 0.25,
+  "name": "Собор",
+  "copies": 6,
+  "forms": [
+   "tall"
+  ],
+  "missing": [
+   "base"
+  ],
+  "windows": {
+   "t": [
+    0.55,
+    0.75
+   ],
+   "n": [
+    0.1,
+    0.4
+   ],
+   "v": [
+    0.2,
+    0.45
+   ]
+  }
+ },
+ "pick": [
+  {
+   "key": "m3:18:tall:24:19",
+   "row": [
+    18,
+    24,
+    19
+   ],
+   "form": "tall",
+   "facts": {
+    "tiles": 144,
+    "solved": true,
+    "solution": 72,
+    "free": 23,
+    "pairs": 11
+   },
+   "scan": {
+    "novice": {
+     "W": 0.281,
+     "ci": [
+      0.25401977830646655,
+      0.3096563419102067
+     ],
+     "long": 0.5836298932384342,
+     "games": 1000,
+     "parts": [
+      0.281
+     ]
+    },
+    "thoughtful": {
+     "W": 0.639,
+     "ci": [
+      0.608752162967835,
+      0.6681839981731807
+     ],
+     "long": 0.6353677621283255,
+     "games": 1000,
+     "parts": [
+      0.639
+     ]
+    },
+    "series": {
+     "W": 0.284,
+     "ci": [
+      0.2569190250903582,
+      0.3127341345754016
+     ],
+     "long": 1,
+     "games": 1000,
+     "parts": [
+      0.284
+     ]
+    },
+    "V48": {
+     "V": 0.22916666666666666,
+     "ok": 11,
+     "games": 48,
+     "ci": [
+      0.13307826266911232,
+      0.3653926409000346
+     ],
+     "high": 0.22916666666666666,
+     "doubt": 0,
+     "forced": 0,
+     "returns": 1,
+     "unknown": 0.048409029099809625,
+     "unknownGames": 0.7083333333333334,
+     "dead": 5.541666666666667,
+     "by": [
+      0.1875,
+      0.22916666666666666,
+      0.3125,
+      0.3333333333333333
+     ]
+    }
+   },
+   "final": {
+    "novice": {
+     "W": 0.29,
+     "ci": [
+      0.2627220349939292,
+      0.31888520357000394
+     ],
+     "long": 0.6931034482758621,
+     "games": 1000,
+     "parts": [
+      0.29
+     ]
+    },
+    "thoughtful": {
+     "W": 0.623,
+     "ci": [
+      0.5925457108141824,
+      0.6525129065983711
+     ],
+     "long": 0.6645264847512039,
+     "games": 1000,
+     "parts": [
+      0.623
+     ]
+    },
+    "series": {
+     "W": 0.253,
+     "ci": [
+      0.22703579958556788,
+      0.28085461910629633
+     ],
+     "long": 1,
+     "games": 1000,
+     "parts": [
+      0.253
+     ]
+    },
+    "V": {
+     "V": 0.3325,
+     "ok": 133,
+     "games": 400,
+     "ci": [
+      0.2881179581855746,
+      0.38006866041641474
+     ],
+     "high": 0.3725,
+     "doubt": 16,
+     "forced": 3,
+     "returns": 1,
+     "unknown": 0.05134610047182903,
+     "unknownGames": 0.6725,
+     "dead": 4.34,
+     "by": [
+      0.2325,
+      0.3325,
+      0.4175,
+      0.4725
+     ]
+    }
+   },
+   "place": {
+    "n": "in",
+    "t": "in",
+    "v": "in"
+   },
+   "ok": true
+  }
+ ],
+ "gap": null,
+ "tried": [],
+ "deals": {
+  "tall": [
+   {
+    "k": 1,
+    "start": true,
+    "novice": 0.115,
+    "thoughtful": 0.744,
+    "series": 0.111,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 2,
+    "start": true,
+    "novice": 0.223,
+    "thoughtful": 0.532,
+    "series": 0.221,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 3,
+    "start": true,
+    "novice": 0.084,
+    "thoughtful": 0.404,
+    "series": 0.074,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 4,
+    "start": true,
+    "novice": 0.336,
+    "thoughtful": 0.767,
+    "series": 0.361,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 5,
+    "start": true,
+    "novice": 0.319,
+    "thoughtful": 0.549,
+    "series": 0.311,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 6,
+    "start": true,
+    "novice": 0.3,
+    "thoughtful": 0.467,
+    "series": 0.266,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 7,
+    "start": true,
+    "novice": 0.035,
+    "thoughtful": 0.344,
+    "series": 0.026,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 8,
+    "start": true,
+    "novice": 0.097,
+    "thoughtful": 0.607,
+    "series": 0.13,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 9,
+    "start": true,
+    "novice": 0.11,
+    "thoughtful": 0.63,
+    "series": 0.13,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 10,
+    "start": true,
+    "novice": 0.036,
+    "thoughtful": 0.162,
+    "series": 0.019,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 11,
+    "start": true,
+    "novice": 0.152,
+    "thoughtful": 0.435,
+    "series": 0.135,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 12,
+    "start": true,
+    "novice": 0.272,
+    "thoughtful": 0.822,
+    "series": 0.259,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 13,
+    "start": true,
+    "novice": 0.225,
+    "thoughtful": 0.824,
+    "series": 0.241,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 14,
+    "start": true,
+    "novice": 0.304,
+    "thoughtful": 0.631,
+    "series": 0.241,
+    "V48": 0.3333333333333333,
+    "fit": true
+   },
+   {
+    "k": 15,
+    "start": true,
+    "novice": 0.157,
+    "thoughtful": 0.622,
+    "series": 0.149,
+    "V48": 0.3333333333333333,
+    "fit": true
+   },
+   {
+    "k": 16,
+    "start": true,
+    "novice": 0.351,
+    "thoughtful": 0.553,
+    "series": 0.292,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 17,
+    "start": true,
+    "novice": 0.254,
+    "thoughtful": 0.464,
+    "series": 0.254,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 18,
+    "start": true,
+    "novice": 0.103,
+    "thoughtful": 0.214,
+    "series": 0.142,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 19,
+    "start": true,
+    "novice": 0.281,
+    "thoughtful": 0.639,
+    "series": 0.284,
+    "V48": 0.22916666666666666,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "in",
+     "v": "in"
+    },
+    "ok": true
+   },
+   {
+    "k": 20,
+    "start": true,
+    "novice": 0.141,
+    "thoughtful": 0.311,
+    "series": 0.191,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 21,
+    "start": true,
+    "novice": 0.06,
+    "thoughtful": 0.687,
+    "series": 0.061,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 22,
+    "start": true,
+    "novice": 0.167,
+    "thoughtful": 0.619,
+    "series": 0.204,
+    "V48": 0.3125,
+    "fit": true
+   },
+   {
+    "k": 23,
+    "start": true,
+    "novice": 0.146,
+    "thoughtful": 0.37,
+    "series": 0.172,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 24,
+    "start": true,
+    "novice": 0.221,
+    "thoughtful": 0.725,
+    "series": 0.282,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 25,
+    "start": true,
+    "novice": 0.261,
+    "thoughtful": 0.604,
+    "series": 0.228,
+    "V48": 0.3333333333333333,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "edge",
+     "v": "in"
+    },
+    "ok": false
+   },
+   {
+    "k": 26,
+    "start": true,
+    "novice": 0.21,
+    "thoughtful": 0.769,
+    "series": 0.217,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 27,
+    "start": true,
+    "novice": 0.172,
+    "thoughtful": 0.863,
+    "series": 0.22,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 28,
+    "start": true,
+    "novice": 0.029,
+    "thoughtful": 0.052,
+    "series": 0.058,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 29,
+    "start": true,
+    "novice": 0.288,
+    "thoughtful": 0.699,
+    "series": 0.331,
+    "V48": 0.3541666666666667,
+    "fit": true
+   },
+   {
+    "k": 30,
+    "start": true,
+    "novice": 0.192,
+    "thoughtful": 0.759,
+    "series": 0.161,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 31,
+    "start": true,
+    "novice": 0.214,
+    "thoughtful": 0.543,
+    "series": 0.223,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 32,
+    "start": true,
+    "novice": 0.236,
+    "thoughtful": 0.596,
+    "series": 0.202,
+    "V48": 0.2708333333333333,
+    "fit": true,
+    "place": {
+     "n": "in",
+     "t": "edge",
+     "v": "in"
+    },
+    "ok": false
+   },
+   {
+    "k": 33,
+    "start": true,
+    "novice": 0.208,
+    "thoughtful": 0.666,
+    "series": 0.201,
+    "V48": 0.20833333333333334,
+    "fit": true
+   },
+   {
+    "k": 34,
+    "start": true,
+    "novice": 0.125,
+    "thoughtful": 0.736,
+    "series": 0.198,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 35,
+    "start": true,
+    "novice": 0.124,
+    "thoughtful": 0.531,
+    "series": 0.086,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 36,
+    "start": true,
+    "novice": 0.242,
+    "thoughtful": 0.336,
+    "series": 0.29,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 37,
+    "start": true,
+    "novice": 0.167,
+    "thoughtful": 0.48,
+    "series": 0.205,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 38,
+    "start": true,
+    "novice": 0.249,
+    "thoughtful": 0.378,
+    "series": 0.249,
+    "V48": null,
+    "fit": false
+   },
+   {
+    "k": 39,
+    "start": true,
+    "novice": 0.335,
+    "thoughtful": 0.668,
+    "series": 0.536,
+    "V48": 0.4583333333333333,
+    "fit": true
+   },
+   {
+    "k": 40,
+    "start": true,
+    "novice": 0.021,
+    "thoughtful": 0.13,
+    "series": 0.027,
+    "V48": null,
+    "fit": false
+   }
+  ]
+ },
+ "seconds": 32.9
+}

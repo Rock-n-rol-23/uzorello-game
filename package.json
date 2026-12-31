@@ -1,0 +1,12 @@
+{
+  "name": "uzorello",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs . 8780",
+    "dev": "node tools/serve.mjs . 8780",
+    "test": "node --test",
+    "phone": "node tools/serve.mjs . 8780 --lan",
+    "bot": "node tools/bot.mjs"
+  }
+}
