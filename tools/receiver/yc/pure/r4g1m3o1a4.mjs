@@ -303,34 +303,34 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      Шесть силуэтов прототипа на 12, 24, 36, 48, 60 и 68 плиток. У двух больших есть высокая форма с тем же числом плиток;
      «Курган» повторяет обе формы образца mockups/pech.html. */
   const SILHOUETTES = [
-    {name: 'Грядка', en: 'Garden',
+    {name: 'Грядка', en: 'Garden', pt: 'Horta',
       base: [
         ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ступени', en: 'Steps',
+    {name: 'Ступени', en: 'Steps', pt: 'Degraus',
       base: [
         ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ромб', en: 'Diamond',
+    {name: 'Ромб', en: 'Diamond', pt: 'Losango',
       base: [
         ['..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '..............'],
         ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Башни', en: 'Towers',
+    {name: 'Башни', en: 'Towers', pt: 'Torres',
       base: [
         ['..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..............'],
         ['..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '..............'],
         ['..............', '..............', '..............', '..#.......#...', '..............', '..#.......#...', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Крепость', en: 'Fortress',
+    {name: 'Крепость', en: 'Fortress', pt: 'Fortaleza',
       base: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '..............', '..............'],
@@ -342,7 +342,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Курган', en: 'Mound',
+    {name: 'Курган', en: 'Mound', pt: 'Monte',
       base: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............'],
@@ -357,7 +357,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       ],
     },
     /* 6–13 средние в двух формах, 14–19 большие только в высокой: на низком окне их заменяют несколько общих полей */
-    {name: 'Бабочка', en: 'Butterfly',
+    {name: 'Бабочка', en: 'Butterfly', pt: 'Borboleta',
       base: [
         ['#.#.#...#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '.#.#..#..#.#..', '..............', '.#.#.....#.#..', '..............'],
         ['..............', '.#.#.....#.#..', '..............', '...#..#..#....', '..............', '......#.......', '..............', '.#.#.....#.#..', '..............', '..............'],
@@ -369,7 +369,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..#.......#...', '..............', '..............', '......#.......', '..............', '..............', '.#.........#..', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ладья', en: 'Longship',
+    {name: 'Ладья', en: 'Longship', pt: 'Barco',
       base: [
         ['..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '#.....#.....#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............'],
         ['..............', '...#.#.#.#....', '..............', '..............', '......#.......', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............'],
@@ -382,7 +382,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '...#..#..#....', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '.#..#...#..#..', '..............', '..#.......#...', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Самовар', en: 'Samovar',
+    {name: 'Самовар', en: 'Samovar', pt: 'Samovar',
       base: [
         ['......#.......', '..............', '..#.#.#.#.#...', '#...........#.', '..#.#.#.#.#...', '..............', '....#.#.#.....', '..............', '..#.#.#.#.#...', '..............'],
         ['..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '....#.#.#.....', '..............', '...#.#.#.#....', '..............'],
@@ -396,7 +396,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Корона', en: 'Crown',
+    {name: 'Корона', en: 'Crown', pt: 'Coroa',
       base: [
         ['#.....#.....#.', '..............', '#.#..#.#..#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '......#.......', '..............', '.#....#....#..', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............', '..............'],
@@ -412,7 +412,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..#.......#...', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ворота', en: 'Gate',
+    {name: 'Ворота', en: 'Gate', pt: 'Portão',
       base: [
         ['...#.#.#.#....', '..............', '#.#.#.#.#.#.#.', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............'],
         ['..............', '..............', '..#.#.#.#.#...', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............'],
@@ -427,7 +427,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Щит', en: 'Shield',
+    {name: 'Щит', en: 'Shield', pt: 'Escudo',
       base: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '.#.#.#.#.#.#..', '..............', '....#.#.#.....', '..............'],
         ['..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............', '....#.#.#.....', '..............', '..............'],
@@ -442,7 +442,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '......#.......', '..............', '....#.#.#.....', '..............', '..............', '..............', '......#.......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Кот', en: 'Cat',
+    {name: 'Кот', en: 'Cat', pt: 'Gato',
       base: [
         ['.#.........#..', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '.#.#.#.#.#.#..', '..............'],
         ['..............', '.#.........#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............'],
@@ -458,7 +458,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '...#.....#....', '..............', '......#.......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Изба', en: 'Cottage',
+    {name: 'Изба', en: 'Cottage', pt: 'Casa',
       base: [
         ['....#.#.#.....', '..............', '#.#.#.#.#.#.#.', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............'],
         ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............'],
@@ -473,7 +473,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '......#.......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Колокольня', en: 'Bell Tower',
+    {name: 'Колокольня', en: 'Bell Tower', pt: 'Campanário',
       tall: [
         ['......#.......', '..............', '....#.#.#.....', '..............', '...#.#.#.#....', '..............', '...#..#..#....', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '......#.......', '..............', '....#.#.#.....', '..............', '...#..#..#....', '..............', '...#..#..#....', '..............', '...#.#.#.#....', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............'],
@@ -482,7 +482,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '..............', '...#..#..#....', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Матрёшка', en: 'Nesting Doll',
+    {name: 'Матрёшка', en: 'Nesting Doll', pt: 'Matrioska',
       tall: [
         ['....#.#.#.....', '..............', '...#.#.#.#....', '..............', '....#.#.#.....', '..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............'],
         ['..............', '.....#.#......', '..............', '....#.#.#.....', '..............', '....#.#.#.....', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............', '..............'],
@@ -491,7 +491,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '......#.......', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Терем', en: 'Palace',
+    {name: 'Терем', en: 'Palace', pt: 'Palácio',
       tall: [
         ['......#.......', '..............', '.#...#.#...#..', '..............', '#.#..#.#..#.#.', '..............', '#.#..#.#..#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '......#.......', '..............', '.#...#.#...#..', '..............', '.#...#.#...#..', '..............', '.#...#.#...#..', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............'],
@@ -500,7 +500,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..............', '.#.........#..', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '....#.#.#.....', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Сова', en: 'Owl',
+    {name: 'Сова', en: 'Owl', pt: 'Coruja',
       tall: [
         ['.#.........#..', '..............', '.#.#.#.#.#.#..', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#...#.#...', '..............'],
         ['..............', '.#.........#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..#.#...#.#...', '..............', '..............'],
@@ -509,7 +509,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '..............', '..............', '..............', '..#.......#...', '..............', '..............', '......#.......', '..............', '..............', '..............', '....#.#.#.....', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Собор', en: 'Cathedral',
+    {name: 'Собор', en: 'Cathedral', pt: 'Catedral',
       tall: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............'],
@@ -518,7 +518,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         ['..............', '.#.........#..', '..............', '..............', '..............', '..............', '..............', '......#.......', '..............', '..............', '..............', '..............', '..............', '.#.........#..', '..............', '..............'],
       ],
     },
-    {name: 'Ковёр', en: 'Carpet',
+    {name: 'Ковёр', en: 'Carpet', pt: 'Tapete',
       tall: [
         ['#..#..#..#..#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#..#..#..#..#.', '..............'],
         ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
@@ -602,7 +602,9 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда',
       /* версия 1.0: площадки, ролики за помощь, язык, воронка */
       setLang: 'Язык', shelf2: 'Если нужная плитка закрыта, отложите светлую на полку — потом соберёте пару.',
-      funnelCopy: 'Скопировать аналитику', funnelCopied: 'Аналитика скопирована'},
+      funnelCopy: 'Скопировать аналитику', funnelCopied: 'Аналитика скопирована',
+      setBuy: 'Покупки', cloudOn: 'Прогресс хранится в вашем профиле на площадке.',
+      ordSoon: 'Заказ дня · после №{n}', ordDoneToday: 'Заказ дня · выполнен', boardRank: 'Место в таблице: {n}'},
     en: {deal: 'No. {n} · {name}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot', moreShort: 'Slot', mixFail: 'Shuffling didn’t work. The board is unchanged.', mixSame: 'Nothing to shuffle: the tiles would land the same way.',
       dataT: 'What the game stores', dataHereT: 'On this device', dataHere: 'Your progress, awards, settings and the deal in play are kept in this browser’s storage. Clearing the site data erases them.',
       dataSendT: 'What is sent', dataSendOn: 'The game sends records of what happens in the deals.', dataSendOff: 'Right now the game sends nothing: the records stay on this device. When sending is on, the items listed below are sent.',
@@ -660,12 +662,16 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       free: 'Free deals', now: 'Playing now', nowShort: 'Now', later: 'Not open yet', starsT: 'Stars', sealsT: 'Master seals', marksT: 'Achievements', recsT: 'Records', noRecs: 'Records will appear after your first win.', noRec: 'no record', fastT: 'Fastest, by time per pair', richT: 'Best score', allRecs: 'All deals', timeT: 'Time', tryT: 'Attempt', record: 'record', trialT: 'Trial', firstPiece: 'First panel tile',
       copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here',
       setLang: 'Language', shelf2: 'If a tile is blocked, park a light tile on the shelf to match it later.',
-      funnelCopy: 'Copy analytics', funnelCopied: 'Analytics copied'},
+      funnelCopy: 'Copy analytics', funnelCopied: 'Analytics copied',
+      setBuy: 'Purchases', cloudOn: 'Your progress is kept in your profile on the platform.',
+      ordSoon: 'Daily order · after No. {n}', ordDoneToday: 'Daily order · done', boardRank: 'Leaderboard place: {n}'},
+    pt: {deal: "Nº {n} · {name}", dealShort: "Nº {n}", undo: "Desfazer", hint: "Dica", shuffle: "Embaralhar", restart: "Recomeçar", shelf: "Prateleira", more: "Mais um lugar", moreShort: "Lugar", mixFail: "Não deu para embaralhar. O tabuleiro ficou como estava.", mixSame: "Não há o que embaralhar: as peças cairiam do mesmo jeito.", dataT: "O que o jogo guarda", dataHereT: "Neste aparelho", dataHere: "O progresso, as conquistas, as configurações e a partida em andamento ficam na memória deste navegador. Se você limpar os dados do site, eles somem.", dataSendT: "O que é enviado", dataSendOn: "O jogo envia registros do que acontece nas partidas.", dataSendOff: "Agora o jogo não envia nada: os registros ficam neste aparelho. Quando o envio está ligado, sai o que está listado abaixo.", dataWhat: "O registro guarda: o que aconteceu (início e fim da partida, par retirado, peça na prateleira, toque numa peça, dica, desfazer, embaralhar, abertura de tela, conquistas, medalhas, títulos e peças do painel recebidas), quando, o número e o formato da partida, o número da tentativa, a pontuação, as estrelas, o tempo e a ajuda usada, a versão do jogo, o idioma, o tamanho da janela, o fuso horário, o site de onde você veio na primeira vez, a marca do link seguido (utm_source) e o grupo de teste, se um recurso novo estiver ligado só para alguns jogadores.", dataNot: "Os registros não têm nomes, e-mails, senhas nem dados de pagamento.", dataWhyT: "Para quê", dataWhy: "Para ver quais partidas estão difíceis ou longas demais, onde os jogadores travam e o que vale corrigir.", dataKeepT: "Por quanto tempo", dataKeep: "No servidor os registros ficam 90 dias e depois são apagados. No aparelho esperam envio no máximo 2000 registros.", dataIdT: "Número aleatório", dataId: "Os registros levam um número aleatório que o jogo cria na primeira abertura. Ele não está ligado ao seu nome, e-mail ou conta e serve só para distinguir uma instalação da outra.", dataYour: "Número desta instalação:", rules: "Regras", settings: "Configurações", panno: "Painel", stuck: "Sem jogadas", stuckUndo: "Desfazer jogada", stuckWhy: "A prateleira está cheia e, entre as peças claras, não há iguais.", dead: "Este caminho não tem saída. Voltar {n} {moves}?", deadEnd: "Este caminho não tem saída. Embaralhe o tabuleiro ou comece de novo.", backN: "Voltar {n} {moves}", deadMore: "Dois lugares na prateleira já não bastam. O terceiro lugar ajuda a seguir.", back: "Voltar", goOn: "Continuar jogando", done: "Partida resolvida", hard: "Partida difícil", hardStart: "Partida difícil. Vença para ganhar o selo de mestre", hardNext: "A próxima partida é difícil", master: "Selo de mestre", clean: "Sem prateleira e sem embaralhar", shelfWin: "Você esvaziou a prateleira e juntou todos os pares.", next: "Seguir", how: "Como jogar", how1T: "Como vencer", how1: "Junte pares de peças claras iguais. Você vence quando o tabuleiro e a prateleira ficam vazios. Algumas partidas têm dois ou três tabuleiros. Não há limite de tempo nem de jogadas.", how2T: "Por que a peça está escura", how2: "Veja se há uma peça em cima. Depois olhe à esquerda e à direita. Basta liberar um desses lados.", how3T: "Como usar a prateleira", how3: "Escolha uma peça clara e toque num lugar vazio da prateleira. Quando achar a igual, toque nas duas. O par sai e o lugar fica livre.", how4T: "A prateleira e a vitória", how4: "A prateleira ajuda a abrir peças fechadas. Mesmo usando a prateleira, você ainda ganha a peça do dia.", how5T: "O terceiro lugar da prateleira", how5: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não muda a marca “Sem prateleira e sem embaralhar”.", how6T: "Embaralhar", how6: "Os desenhos do tabuleiro mudam de lugar. As peças da prateleira ficam. Dá para desfazer.", how7T: "Peça embaixo de peça", how7: "Se a peça de cima cobre uma igual, é melhor tirar a de cima agora.", againT: "Repetir", goAgain: "Continuar a repetição", noHelp: "Sem ajuda", how5v: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não tira pontos.", how5oT: "A prateleira no pedido do dia", how5o: "No pedido do dia a prateleira tem dois lugares e não há um terceiro. Dicas, desfazer e embaralhar não têm limite.", how9T: "A borda da peça", how9: "A cor e os cortes da borda mostram a cor da peça, mesmo quando ela está coberta.", how8T: "Estrelas e pontuação", how8: "Um par vale 10 pontos. Pares da mesma cor seguidos formam uma série, e cada um vale mais 10. Há bônus por vitória rápida e por jogar sem ajuda: sem dicas, prateleira ou embaralhar.", tryIt: "Experimentar num exemplo", toGame: "Voltar ao jogo", sample: "Exemplo", page: "{n} de {of}", pageBack: "Página anterior", pageNext: "Próxima página", first: "Toque em duas peças claras iguais. Para vencer, esvazie o tabuleiro e a prateleira.", top: "Primeiro tire as peças de cima", side: "Libere o lado esquerdo ou o direito", other: "Agora outra peça está escolhida. Ache a igual.", shelfAny: "Coloque uma peça clara na prateleira para abrir espaço", put: "A prateleira ajuda a abrir peças fechadas.", putDay: "Mesmo usando a prateleira, você ainda ganha a peça do dia.", moreDo: "Abrir o lugar", notNow: "Agora não", noStore: "O progresso vale só até você fechar esta página", saveNo: "Ainda não salvou. O jogo tenta de novo depois da próxima jogada.", saveErr: "A jogada não foi salva. Toque aqui para tentar de novo.", otherTab: "Esta partida continuou em outra aba. Mostrando a última jogada.", bad: "Não deu para abrir a partida salva. A cópia dela está intacta.", retry: "Tentar de novo", saveAgain: "Salvar de novo", dayOldWin: "A peça entra no “Primeiro painel”. Daqui em diante cada dia traz um pedido do dia.", fresh: "Começar uma partida nova", giftLine: "Toque para recolher", gotToday: "A peça de hoje já está no lugar", full: "Painel completo", dayDone: "Partida do dia resolvida", week: "Últimos sete dias", openDay: "Abrir a partida do dia", contDay: "Continuar a partida do dia", againDay: "Repetir a partida do dia", gift: "Recolher a peça", seePanno: "Ver o painel", edgeOff: "Enfeitar a borda da mesa", edgeOn: "Borda simples da mesa", edgeTip: "Painel completo. Agora dá para enfeitar a borda da mesa com o desenho.", pannoNote: "O painel fica só neste navegador. Se os dados forem limpos, o painel não volta.", pannoBad: "O registro do painel está danificado. Isto é tudo o que deu para ler.", saveErrP: "O painel não foi salvo. Toque aqui para tentar de novo.", saveErrS: "O selo de mestre não foi salvo. Toque aqui para tentar de novo.", slotFirst: "Primeiro escolha uma peça clara", dayNoDeal: "A partida do dia não abriu. O jogo normal continua no lugar.", soundOn: "Som: ligado", soundOff: "Som: desligado", pairMeet: "O par sai: junto", pairSpark: "O par sai: com faíscas", again: "Recomeçar esta partida", againPart: "Recomeçar este tabuleiro", againAll: "Começar do tabuleiro 1", sureFirst: "Tem certeza? Volta ao tabuleiro 1", cut: "Os outros tabuleiros não puderam ser lidos. Dá para terminar este.", sure: "Tem certeza? As jogadas se perdem", close: "Pronto", game: "Uzorello: ache o par", trial: "Versão de teste", path: "Níveis", menu: "Pausa", awards: "Conquistas", bonus: "Mais uma partida", bonusShort: "Mais uma", bonusGo: "Jogar mais uma · 12 pares", bonusCont: "Continuar a partida extra", apply: "Aplicar", wall0: "Oficina", wall1: "Junto à porta", wall2: "Sala", wallTo: "Para a parede: {a}", wallAt: "Parede: {a}", hotDoor: "Porta", finT: "A oficina foi restaurada", finSay: "O fogão está azulejado até o alto, e a oficina está clara e quente. As partidas não acabam aqui.", finGo: "Para a oficina", itemGot: "Pelas estrelas: {a}", it_star20: "um maço de ervas junto à porta", it_star50: "um relógio cuco junto à porta", it_star90: "matrioskas na sala", it_star140: "um apito de barro na sala", nameT: "Nome do jogador", nameBtn: "Nome: {a}", setWho: "Jogador", nameSay: "O nome é feito de duas palavras e um número. Fica só neste aparelho e vai junto com o progresso.", nameA: "Outra primeira palavra · {a}", nameN: "Outra segunda palavra · {a}", nameK: "Outro número · {a}", tableT: "Mesa", tableBtn: "Mesa: {a}", tableNow: "escolhida", tableSay: "Provando: {a}. A mesa muda depois de Aplicar.", tableSame: "Agora está a {a}.", hotTable: "Mesa", hotShelf: "Prateleira", hotStove: "Fogão", hotPanno: "Painel", bonusVideo: "Mais uma por um vídeo", adNo: "O vídeo não foi até o fim: a partida não abriu. O pedido e a moldura continuam no lugar.", adErr: "O vídeo não abriu. O jogo segue como de costume.", adTitle: "Vídeo de teste", adText: "Isto é um banco de teste: aqui não há vídeo de verdade. Escolha como a exibição terminou.", adDone: "Assistir até o fim", adClose: "Fechar", adFail: "Erro", bonusDone: "Partida resolvida", bonusNote: "Esta partida é só por prazer: não muda pontos de título, estrelas nem a moldura.", bonusTime: "Tempo: {t}", bonusNo: "A oferta acabou. O pedido e a moldura continuam no lugar.", order: "Pedido do dia", ordStart: "Começar o pedido", ordResume: "Continuar o pedido", ordAgain: "Repetir o pedido", ordToday: "Começar o de hoje", ordNewDay: "Pedido de hoje", ordFrame: "Moldura dourada", ordDone: "Pedido cumprido", ordReady: "A moldura está pronta. Dá para escolher o ornamento agora ou depois, na oficina.", ordLeft1: "Mais um pedido até escolher a moldura", ordLeft2: "Mais dois pedidos até escolher a moldura", ordGive: "A vitória acrescenta um trecho da moldura dourada. Depois do terceiro você escolhe o ornamento: Ramos ou Sol.", ordWonToday: "O pedido de hoje está cumprido. A repetição só melhora a sua pontuação.", ordFree: "A moldura está pronta. O pedido de hoje vale pelo seu recorde.", ordBest: "Melhor de hoje: {n}", orn0: "Sem ornamento", orn1: "Ramos", orn2: "Sol", ornBtn: "Moldura: {a}", ornHot: "Toque na moldura para trocar o ornamento", ordOld: "Há uma partida do dia da versão anterior em andamento. Dá para terminá-la: a peça vai para o “Primeiro painel”.", ordOldGo: "Terminar a partida do dia", ordSwapOld: "A partida do dia da versão anterior não terminou. O pedido ocupa o lugar dela: não dá para voltar.", ordCont: "Continuar o pedido de {d}", ordSwap: "O pedido de {d} não terminou. O pedido de hoje ocupa o lugar dele: não dá para voltar à partida anterior.", ordersT: "Pedidos do dia", ordersShort: "Pedidos", ordN: "Pedidos cumpridos", ordPart: "Trecho {i}", ordTop: "Melhor pontuação", firstPanno: "Primeiro painel", firstPannoNote: "Peças da partida do dia anterior. O painel fica como está: peças novas não entram nele.", share: "Compartilhar", shareText: "Pedido do dia no Uzorello: uma partida para todos.", linkCopied: "Link copiado", ordLink: "O link levava ao pedido de {d}. Ele já fechou — aqui está o de hoje.", ordLinkNew: "O link levava ao pedido de {d}. Esse dia ainda não chegou — aqui está o pedido de hoje.", ordLocked: "O pedido do dia abre depois da partida nº {n}.", ordScene: "A moldura do painel na oficina", home: "Início", workshop: "Oficina", resume: "Continuar", levels: "Níveis", dayPlay: "Peça do dia", againShort: "Recomeçar", details: "Pontuação e repetição", backWin: "Voltar ao prêmio", later2: "Escolher depois", how4v: "A prateleira ajuda a abrir peças fechadas. Ela não muda as estrelas. Uma partida perfeita são três estrelas sem a prateleira; qualquer partida pode ser resolvida sem ela.", perfect: "Partida perfeita", how8v4: "Uma estrela pela vitória. A segunda: sem dicas e sem embaralhar. A terceira: também sem desfazer e sem voltar. Nas partidas 1 e 2 qualquer vitória dá três estrelas. Um par vale 10 pontos; pares da mesma cor (a cor principal do desenho) seguidos formam uma série, e cada um vale mais 10. Os bônus entram depois da vitória.", lessonStars: "Partida de treino: qualquer vitória dá três estrelas.", brightOn: "Peças vivas: ligadas", brightOff: "Peças vivas: desligadas", move: "Levar o progresso", moveOutT: "Daqui para outro aparelho", moveOut: "Copie a linha de salvamento e cole no jogo do outro aparelho.", copy: "Copiar a linha", copiedS: "Linha copiada", copyNo: "Não deu para copiar. Selecione a linha e copie você mesmo.", moveInT: "De outro aparelho para cá", moveIn: "Cole a linha de salvamento. O jogo mostra primeiro o que muda.", moveField: "Linha de salvamento", check: "Conferir a linha", moveBad: "A linha está danificada ou não é deste jogo. Nada mudou.", moveNew: "A linha foi gravada por uma versão mais nova do jogo. Atualize a página e tente de novo. Nada mudou.", moveEmpty: "Cole a linha de salvamento no campo acima.", moveNow: "Agora aqui", moveThen: "Na linha", moveAfter: "Fica depois da troca", moveDo: "Levar", cancel: "Cancelar", moveDone: "Progresso levado", moveMine: "Partida em andamento: ficar com a minha", moveTheirs: "Partida em andamento: pegar da linha", moveSame: "Nada muda: tudo o que está na linha já está aqui.", moveNoRoom: "Faltou espaço para gravar a troca. Nada mudou.", sealsShort: "Selos", themeBtn: "Tema: {a}", themeAuto: "como no capítulo", setGame: "Jogo", setLook: "Visual", setData: "Dados", sumPanno: "Painel", curtBtn: "Cortinas: {a}", curtHot: "Toque na janela para trocar as cortinas", curt0: "Nenhuma", curt1: "De linho", curt2: "Bordadas", curtAsk: "Quais cortinas pendurar? Dá para escolher depois, na oficina.", wsBase: "As imagens da oficina não carregaram. O jogo funciona; a oficina tenta de novo.", wsBaseEnd: "As imagens da oficina não carregaram. O jogo funciona; as imagens aparecem quando a rede voltar ou quando você abrir a oficina de novo.", wsScene: "Oficina", pannoCh: "Painel do capítulo", nextUp: "A seguir", timeOn: "Tempo na partida: visível", timeOff: "Tempo na partida: oculto", repeat: "Repetir", saveErrR: "O recorde não foi salvo. Toque aqui para tentar de novo.", limRet: "Você tem duas voltas por partida. Desfazer também gasta uma volta", limClass: "Nesta partida: {r} voltas, {h} dicas, {f} embaralhadas. Desfazer também gasta uma volta", limClass0: "Nesta partida não há voltas. Dicas: {h}, embaralhadas: {f}", retCost: "Voltar gasta uma volta. Depois restam: {m}", retNone: "As voltas desta partida acabaram.", deadNo: "Este caminho não tem saída. Recomece a partida ou continue jogando.", leftN: "{label}, restam {n}", lostT: "A partida não fechou", lostStuck: "A prateleira está cheia, não há pares, e a ajuda desta partida acabou.", lostDead: "Daqui a partida já não se resolve, e não restam voltas nem embaralhadas.", lostAgain: "Recomeçar", lostUsual: "Repetição comum", easyGo: "Tentativa fácil", easyWhy: "A tentativa fácil tem três lugares na prateleira e ajuda sem limite. Ela dá uma estrela e abre a próxima partida; o recorde e o selo pedem uma repetição comum.", easyOn: "Tentativa fácil: três lugares na prateleira, ajuda sem limite", hardTwo: "Partida difícil. A prateleira tem só dois lugares", hardOne: "Prova. A prateleira tem um lugar", selfPick: "Não há pares. Escolha uma peça clara e coloque na prateleira", twoQ: "Qual peça, se afastada, abre dois pares de uma vez?", twoYes: "Certo: dois pares abriram", twoNo: "Também vale. Outra peça abriria dois pares de uma vez", migHold: "Falta espaço para atualizar o registro do progresso. O registro antigo está intacto. Toque aqui para tentar de novo.", freeDeals: "Partidas livres", noHint: "Sem dicas", noShelf: "Sem prateleira", noMix: "Sem embaralhar", total: "Pontuação", to2: "Até a segunda estrela", to3: "Até a terceira estrela", kHard: "Partida difícil ×1,5", kTrial: "Prova ×2", free: "Partidas livres", now: "Jogando agora", nowShort: "Agora", later: "Ainda fechado", starsT: "Estrelas", sealsT: "Selos de mestre", marksT: "Medalhas", recsT: "Recordes", noRecs: "Os recordes aparecem depois da primeira vitória.", noRec: "sem recorde", fastT: "Mais rápidas, pelo tempo por par", richT: "Melhor pontuação", allRecs: "Todas as partidas", timeT: "Tempo", tryT: "Tentativa", record: "recorde", trialT: "Prova", firstPiece: "Primeira peça do painel", copyLog: "Copiar o diário", copied: "Diário copiado", board: "Tabuleiro", slotFree: "Lugar vazio da prateleira", slotPut: "Colocar aqui a peça escolhida", setLang: "Idioma", shelf2: "Se a peça de que você precisa estiver fechada, deixe uma peça clara na prateleira e junte o par depois.", funnelCopy: "Copiar a análise", funnelCopied: "Análise copiada", setBuy: "Compras", cloudOn: "O progresso fica no seu perfil da plataforma.", ordSoon: "Pedido do dia · depois da nº {n}", ordDoneToday: "Pedido do dia · cumprido", boardRank: "Lugar na tabela: {n}"},
   };
   /*<pf>*/
   /* тексты, которые игрок видит только на площадке: видео за помощь, покупка, облачная запись */
-  Object.assign(TXT.ru, {adWait: 'Секунду, идёт загрузка…', bonusAd: 'Видео — короткий рекламный ролик. Досмотрите его до конца, и расклад откроется.', moreAd: 'Открыть место за видео \u25B6\uFE0E', hintAd: 'Подсказка за видео \u25B6\uFE0E', shuffleAd: 'Перемешать за видео \u25B6\uFE0E', adNote: 'Это короткий рекламный ролик. Досмотрите его до конца — и помощь ваша.', how5a: 'Ещё одно место до конца расклада. Само расширение полки очков не отнимает.', hintAdWhy: 'Бесплатная подсказка этого расклада уже использована. Ещё одна — за видео.', shuffleAdWhy: 'Бесплатное перемешивание этого расклада уже использовано. Ещё одно — за видео. Плитки на полке останутся.', adSkip: 'Видео не досмотрено: помощь не выдана. Игра продолжается.', adFree: 'Видео сейчас недоступно. Помощь выдана бесплатно.', adLate: 'Видео досмотрено: расклад открыт.', setBuy: 'Покупки', noAdsBtn: 'Отключить рекламу между раскладами', noAdsPrice: 'Отключить рекламу между раскладами · {p}', noAdsOn: 'Реклама между раскладами отключена', noAdsFail: 'Покупка не завершена. Попробуйте позже.', cloudOn: 'Прогресс хранится в вашем профиле на площадке.'});
-  Object.assign(TXT.en, {adWait: 'One moment, loading…', bonusAd: 'The video is a short ad. Watch it to the end and the deal opens.', moreAd: 'Open the slot for a video \u25B6\uFE0E', hintAd: 'Hint for a video \u25B6\uFE0E', shuffleAd: 'Shuffle for a video \u25B6\uFE0E', adNote: 'It is a short video ad. Watch it to the end and the help is yours.', how5a: 'One more slot until the end of this deal. Opening it does not cost you any points.', hintAdWhy: 'The free hint for this deal is used. One more is for a video.', shuffleAdWhy: 'The free shuffle for this deal is used. One more is for a video. Tiles on the shelf stay.', adSkip: 'The video was not finished: no help this time. The game goes on.', adFree: 'No video is available right now. The help is free this time.', adLate: 'The video was watched: the deal is open.', setBuy: 'Purchases', noAdsBtn: 'Remove ads between deals', noAdsPrice: 'Remove ads between deals · {p}', noAdsOn: 'Ads between deals are off', noAdsFail: 'The purchase was not completed. Try again later.', cloudOn: 'Your progress is kept in your profile on the platform.'});
+  Object.assign(TXT.ru, {adWait: 'Секунду, идёт загрузка…', bonusAd: 'Видео — короткий рекламный ролик. Досмотрите его до конца, и расклад откроется.', moreAd: 'Открыть место за видео \u25B6\uFE0E', hintAd: 'Подсказка за видео \u25B6\uFE0E', shuffleAd: 'Перемешать за видео \u25B6\uFE0E', adNote: 'Это короткий рекламный ролик. Досмотрите его до конца — и помощь ваша.', how5a: 'Ещё одно место до конца расклада. Само расширение полки очков не отнимает.', hintAdWhy: 'Бесплатная подсказка этого расклада уже использована. Ещё одна — за видео.', shuffleAdWhy: 'Бесплатное перемешивание этого расклада уже использовано. Ещё одно — за видео. Плитки на полке останутся.', adSkip: 'Видео не досмотрено: помощь не выдана. Игра продолжается.', adFree: 'Видео сейчас недоступно. Помощь выдана бесплатно.', adLate: 'Видео досмотрено: расклад открыт.', noAdsBtn: 'Отключить рекламу между раскладами', noAdsPrice: 'Отключить рекламу между раскладами · {p}', noAdsOn: 'Реклама между раскладами отключена', noAdsFail: 'Покупка не завершена. Попробуйте позже.'});
+  Object.assign(TXT.en, {adWait: 'One moment, loading…', bonusAd: 'The video is a short ad. Watch it to the end and the deal opens.', moreAd: 'Open the slot for a video \u25B6\uFE0E', hintAd: 'Hint for a video \u25B6\uFE0E', shuffleAd: 'Shuffle for a video \u25B6\uFE0E', adNote: 'It is a short video ad. Watch it to the end and the help is yours.', how5a: 'One more slot until the end of this deal. Opening it does not cost you any points.', hintAdWhy: 'The free hint for this deal is used. One more is for a video.', shuffleAdWhy: 'The free shuffle for this deal is used. One more is for a video. Tiles on the shelf stay.', adSkip: 'The video was not finished: no help this time. The game goes on.', adFree: 'No video is available right now. The help is free this time.', adLate: 'The video was watched: the deal is open.', noAdsBtn: 'Remove ads between deals', noAdsPrice: 'Remove ads between deals · {p}', noAdsOn: 'Ads between deals are off', noAdsFail: 'The purchase was not completed. Try again later.'});
+  Object.assign(TXT.pt, {adWait: 'Um instante, carregando…', bonusAd: 'O vídeo é um anúncio curto. Assista até o fim e a partida abre.', moreAd: 'Abrir o lugar por um vídeo \u25B6\uFE0E', hintAd: 'Dica por um vídeo \u25B6\uFE0E', shuffleAd: 'Embaralhar por um vídeo \u25B6\uFE0E', adNote: 'É um anúncio curto em vídeo. Assista até o fim e a ajuda é sua.', how5a: 'Mais um lugar até o fim desta partida. Abrir o lugar não tira pontos.', hintAdWhy: 'A dica grátis desta partida já foi usada. Mais uma sai por um vídeo.', shuffleAdWhy: 'O embaralhar grátis desta partida já foi usado. Mais um sai por um vídeo. As peças da prateleira ficam.', adSkip: 'O vídeo não foi até o fim: desta vez não houve ajuda. O jogo segue.', adFree: 'Agora não há vídeo. Desta vez a ajuda é de graça.', adLate: 'O vídeo foi assistido: a partida abriu.', noAdsBtn: 'Tirar anúncios entre partidas', noAdsPrice: 'Tirar anúncios entre partidas · {p}', noAdsOn: 'Anúncios entre partidas desligados', noAdsFail: 'A compra não terminou. Tente mais tarde.'});
   /*</pf>*/
   /* Слова рисунков по номерам MOTIFS. Русский: кто, кого, под кем, «снимите …», род (m, f, n, p — только множественное). Английский: один, много. */
   const WORDS = {
@@ -693,10 +699,17 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       ['rose', 'roses'], ['bird', 'birds'], ['teapot', 'teapots'], ['kvass jug', 'kvass jugs'], ['ewer', 'ewers'], ['cup', 'cups'], ['bellflower', 'bellflowers'], ['lattice', 'lattices'],
       ['grass sprig', 'grass sprigs'], ['curl leaf', 'curl leaves'], ['rowan', 'rowan sprigs'], ['currant', 'currants'], ['dipper', 'dippers'], ['feast bowl', 'feast bowls'], ['firebird', 'firebirds'], ['salt cellar', 'salt cellars'],
       ['Gorodets horse', 'Gorodets horses'], ['peacock', 'peacocks'], ['kupavka flower', 'kupavka flowers'], ['rosette', 'rosettes'], ['bud', 'buds'], ['horseman', 'horsemen'], ['distaff board', 'distaff boards'], ['tea party', 'tea parties']],
+    pt: [['margarida', 'margaridas'], ['chave', 'chaves'], ['tulipa', 'tulipas'], ['pássaro', 'pássaros'], ['peixe', 'peixes'], ['sol', 'sóis'], ['estrela', 'estrelas'], ['losango', 'losangos'], ['coração', 'corações'], ['folha', 'folhas'], ['peça de cerejas', 'peças de cerejas'], ['coroa', 'coroas'],
+      ['voluta', 'volutas'], ['peça xadrez', 'peças xadrez'], ['casa', 'casas'], ['peça de ondas', 'peças de ondas'], ['ferradura', 'ferraduras'], ['pinheiro', 'pinheiros'], ['jarro', 'jarros'], ['lua crescente', 'luas crescentes'], ['sino', 'sinos'], ['pera', 'peras'], ['barco', 'barcos'], ['borboleta', 'borboletas'],
+      ['cogumelo', 'cogumelos'], ['âncora', 'âncoras'], ['moinho', 'moinhos'], ['espiga', 'espigas'], ['bolota', 'bolotas'], ['coruja', 'corujas'], ['cavalo', 'cavalos'], ['samovar', 'samovares'], ['matrioska', 'matrioskas'], ['luva', 'luvas'], ['vela', 'velas'], ['trevo', 'trevos'],
+      ['balalaica', 'balalaicas'], ['floco de neve', 'flocos de neve'], ['gato', 'gatos'], ['bota', 'botas'], ['cisne', 'cisnes'], ['relógio', 'relógios'], ['peça de tesouras', 'peças de tesouras'],
+      ['rosa', 'rosas'], ['pássaro', 'pássaros'], ['bule', 'bules'], ['jarro de kvas', 'jarros de kvas'], ['gomil', 'gomis'], ['xícara', 'xícaras'], ['campânula', 'campânulas'], ['treliça', 'treliças'],
+      ['ramo de grama', 'ramos de grama'], ['folha enrolada', 'folhas enroladas'], ['sorveira', 'ramos de sorveira'], ['groselha', 'groselhas'], ['concha', 'conchas'], ['tigela de festa', 'tigelas de festa'], ['pássaro de fogo', 'pássaros de fogo'], ['saleiro', 'saleiros'],
+      ['cavalo de Gorodets', 'cavalos de Gorodets'], ['pavão', 'pavões'], ['flor kupavka', 'flores kupavka'], ['roseta', 'rosetas'], ['botão', 'botões'], ['cavaleiro', 'cavaleiros'], ['tábua de roca', 'tábuas de roca'], ['chá', 'chás']],
   };
   /* шесть семей узоров: у семьи одна краска, поэтому серия — это «пары одной краски подряд» */
-  const FAM = {ru: ['Сад', 'Лес и поле', 'Двор и река', 'Печь и стол', 'Праздник', 'Небо и узоры'], en: ['Garden', 'Forest and field', 'Yard and river', 'Stove and table', 'Festive', 'Sky and patterns']};
-  const RANK = {ru: ['Ученик', 'Подмастерье', 'Гончар', 'Узорщик', 'Мастер', 'Старший мастер'], en: ['Learner', 'Apprentice', 'Potter', 'Pattern maker', 'Master', 'Senior master']};
+  const FAM = {ru: ['Сад', 'Лес и поле', 'Двор и река', 'Печь и стол', 'Праздник', 'Небо и узоры'], en: ['Garden', 'Forest and field', 'Yard and river', 'Stove and table', 'Festive', 'Sky and patterns'], pt: ['Jardim', 'Bosque e campo', 'Pátio e rio', 'Fogão e mesa', 'Festa', 'Céu e desenhos']};
+  const RANK = {ru: ['Ученик', 'Подмастерье', 'Гончар', 'Узорщик', 'Мастер', 'Старший мастер'], en: ['Learner', 'Apprentice', 'Potter', 'Pattern maker', 'Master', 'Senior master'], pt: ['Aprendiz', 'Oficial', 'Oleiro', 'Desenhista', 'Mestre', 'Mestre maior']};
   /* знаки: название и за что даётся */
   const MARK = {
     ru: {first: ['Первая победа', 'Первый разобранный расклад'], clean: ['Чистая работа', 'Победа без полки и перемешивания'], own: ['Своим умом', 'Десять раскладов без подсказок'], five: ['Пять в ряд', 'Серия из пяти пар одной краски'], three: ['Три звезды', 'Три звезды за расклад, начиная с №3'], ideal: ['Идеальный расклад', 'Три звезды без полки, начиная с №3'], ideal10: ['Десять идеальных', 'Десять идеальных раскладов'],
@@ -705,6 +718,9 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     en: {first: ['First win', 'Your first cleared deal'], clean: ['Clean work', 'A win without the shelf or shuffles'], own: ['On your own', 'Ten deals without hints'], five: ['Five in a row', 'A series of five pairs of one colour'], three: ['Three stars', 'Three stars for any deal from No. 3'], ideal: ['Perfect deal', 'Three stars without the shelf, from No. 3'], ideal10: ['Ten perfect', 'Ten perfect deals'],
       seals: ['Ten seals', 'Ten master seals'], fast: ['Quick hand', 'A deal one fifth faster than par'], week: ['A week by the stove', 'Daily orders on seven different days'], panno: ['Golden frame', 'Three sections of the golden frame from daily orders'],
       chapOwn: ['A chapter on your own', 'A whole chapter without hints'], chapStars: ['Every star of a chapter', 'Three stars for each deal of a chapter'], way: ['Every level', 'A win in deal No. 60'], try1: ['First try', 'Ten deals in a row, from No. 3']},
+    pt: {first: ['Primeira vitória', 'A primeira partida resolvida'], clean: ['Trabalho limpo', 'Vitória sem prateleira e sem embaralhar'], own: ['Por conta própria', 'Dez partidas sem dicas'], five: ['Cinco seguidos', 'Série de cinco pares da mesma cor'], three: ['Três estrelas', 'Três estrelas numa partida, a partir da nº 3'], ideal: ['Partida perfeita', 'Três estrelas sem a prateleira, a partir da nº 3'], ideal10: ['Dez perfeitas', 'Dez partidas perfeitas'],
+      seals: ['Dez selos', 'Dez selos de mestre'], fast: ['Mão rápida', 'Partida um quinto mais rápida que o tempo de referência'], week: ['Semana junto ao fogão', 'Pedido do dia em sete dias diferentes'], panno: ['Moldura dourada', 'Três trechos da moldura dourada pelos pedidos do dia'],
+      chapOwn: ['Capítulo por conta própria', 'Um capítulo inteiro sem dicas'], chapStars: ['Todas as estrelas do capítulo', 'Três estrelas em cada partida do capítulo'], way: ['Todos os níveis', 'Vitória na partida nº 60'], try1: ['De primeira', 'Dez partidas seguidas, a partir da nº 3']},
   };
   /* 1240 → «1 240»; пробел неразрывный */
   const num = (n, sep) => String(n).replace(/\B(?=(\d{3})+$)/g, sep);
@@ -718,14 +734,17 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       39: ['валенок', 'валенок', 'валенком', 'два валенка', 'm'], 41: ['ходики', 'ходики', 'ходиками', 'две плитки с ходиками', 'p'], 42: ['прялка', 'прялку', 'прялкой', 'две прялки', 'f']},
     en: {1: ['spoon', 'spoons'], 3: ['rooster', 'roosters'], 8: ['wild strawberry', 'wild strawberries'], 11: ['kokoshnik', 'kokoshniks'], 14: ['log house', 'log houses'], 18: ['clay pot', 'clay pots'], 25: ['yoke', 'yokes'],
       35: ['cornflower', 'cornflowers'], 39: ['felt boot', 'felt boots'], 41: ['wall clock', 'wall clocks'], 42: ['spinning wheel', 'spinning wheels']},
+    pt: {1: ['colher', 'colheres'], 3: ['galo', 'galos'], 8: ['morango silvestre', 'morangos silvestres'], 11: ['kokoshnik', 'kokoshniks'], 14: ['casa de toras', 'casas de toras'], 18: ['pote de barro', 'potes de barro'], 25: ['cangalha', 'cangalhas'],
+      35: ['centáurea', 'centáureas'], 39: ['bota de feltro', 'botas de feltro'], 41: ['relógio de parede', 'relógios de parede'], 42: ['roca', 'rocas']},
   };
-  const ART_NEW = Object.keys(WORDS_NEW.ru).map(Number), WORDS_OLD = {ru: Object.fromEntries(ART_NEW.map(i => [i, WORDS.ru[i]])), en: Object.fromEntries(ART_NEW.map(i => [i, WORDS.en[i]]))};
+  const ART_NEW = Object.keys(WORDS_NEW.ru).map(Number), WORDS_OLD = {ru: Object.fromEntries(ART_NEW.map(i => [i, WORDS.ru[i]])), en: Object.fromEntries(ART_NEW.map(i => [i, WORDS.en[i]])), pt: Object.fromEntries(ART_NEW.map(i => [i, WORDS.pt[i]]))};
   const artOf = c => (c && Number.isInteger(c.av) && c.av >= 2 && c.av <= ART_V ? c.av : 1);
-  const setArt = v => { const a = v >= 2 ? WORDS_NEW : WORDS_OLD; for (const l of ['ru', 'en']) for (const i of ART_NEW) WORDS[l][i] = a[l][i]; return v >= 2 ? Math.min(v, ART_V) : 1; };
+  const setArt = v => { const a = v >= 2 ? WORDS_NEW : WORDS_OLD; for (const l of ['ru', 'en', 'pt']) for (const i of ART_NEW) WORDS[l][i] = a[l][i]; return v >= 2 ? Math.min(v, ART_V) : 1; };
   setArt(ART_V);
   /* до чего осталось: шаг мастерской в родительном падеже («Ещё два расклада до …») */
   const WS_GOAL = {ru: {frame: 'рамки панно', lamp: 'лампы над столом', walls: 'выбора занавесок', shelf: 'полки для печатей', stove1: 'первой печати и растопленной печи'},
-    en: {frame: 'the panel frame', lamp: 'the lamp over the table', walls: 'the curtains', shelf: 'the seal shelf', stove1: 'the first seal and a lit stove'}};
+    en: {frame: 'the panel frame', lamp: 'the lamp over the table', walls: 'the curtains', shelf: 'the seal shelf', stove1: 'the first seal and a lit stove'},
+    pt: {frame: 'a moldura do painel', lamp: 'a lâmpada sobre a mesa', walls: 'as cortinas', shelf: 'a prateleira dos selos', stove1: 'o primeiro selo e o fogão aceso'}};
   /* Фразы, в которых слова согласуются: a и b — номера рисунков, n — число, at — место плитки из where */
   const SAY = (() => {
     const up = v => v[0].toUpperCase() + v.slice(1), low = v => v[0].toLowerCase() + v.slice(1);
@@ -750,7 +769,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         starNeed: ({to, miss}) => (miss[0] === 'easy' ? 'Для двух и трёх звёзд — обычный повтор' : (to === 2 ? 'Для двух звёзд — ' : 'Для трёх звёзд — ') + miss.map(k => ({hint: 'без подсказок', mix: 'без перемешивания', ret: 'без возвратов'})[k]).join(' и ')),
         edge: ({f}) => FAM.ru[f] + ': ' + ['одна насечка', 'две насечки', 'гладкий торец', 'цвет по краям', 'цвет в середине', 'пунктир'][f],
         serLine: ({f, k}) => FAM.ru[f] + ' · серия ' + k + ' · +10', serMore: ({f}) => FAM.ru[f] + ': снимите ещё пару этой краски — будет серия, +10',
-        serGoal: ({n}) => 'Цель по желанию: ' + (n === 2 ? 'две пары' : 'три пары') + ' одной краски подряд', serDone: ({n}) => 'Цель выполнена: серия ' + n,
+        serGoal: ({n}) => 'По желанию: ' + (n === 2 ? 'две пары' : 'три пары') + ' одного цвета подряд', serDone: ({n}) => 'Цель выполнена: серия ' + n,
         goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.ru.starNeed({to, miss}) : goal === 'perfect' ? 'Для идеального расклада — ' + (miss === 'slot' ? 'без третьего места' : 'без полки') : goal === 'panno' ? 'До панно «' + chapterName(ch, 'ru') + '» — ' + left + ' ' + plural(left, ['расклад', 'расклада', 'раскладов']) : SAY.ru.toRank({r, n: left})),
         table: ({id}) => ({plank: 'Дощатый', oak: 'Дубовый', gzhel: 'Гжель', khokhloma: 'Хохлома', gorodets: 'Городец'})[id], shelfShort: ({a, b}) => 'Полка ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.ru.shelfCap({n: a}) + (b > a ? ', можно открыть ещё ' + (b - a === 1 ? 'одно' : b - a) : ''), playN: ({n}) => 'Играть №' + n, contN: ({n}) => 'Продолжить №' + n, headCh: ({n, i}) => '№' + n + ' · ' + chapterName(i, 'ru'), wsNext: ({left, step}) => 'Ещё ' + (left === 1 ? 'один расклад' : left === 2 ? 'два расклада' : left + ' ' + plural(left, ['расклад', 'расклада', 'раскладов'])) + ' до ' + (WS_GOAL.ru[step] || 'обновки в мастерской'), chapOpen: ({i}) => 'Открыта глава «' + chapterName(i, 'ru') + '»', chapIn: ({i, of}) => 'Глава «' + chapterName(i, 'ru') + '» · панно главы 0 из ' + of, pannoShort: ({n, of}) => 'Панно: ' + n + ' из ' + of, pannoOf: ({i, n, of}) => 'Панно «' + chapterName(i, 'ru') + '»: ' + n + ' из ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Пройдено ' + wins + ' · звёзд ' + stars + ' · очков ' + num(points, ' ') + ' · печатей ' + seals + ' · достижений ' + marks + ' · дальше №' + next + (main ? ' · начат №' + main : ''), curtains: ({v}) => ['Без занавесок', 'Льняные', 'Вышитые'][v], wsStep: ({step}) => WS_TEXT.ru[step],
         sumLine: ({wins, stars, points, next}) => 'Пройдено ' + wins + ', звёзд ' + stars + ', очков ' + num(points, ' ') + ', дальше №' + next, stars: ({n}) => plural(n, ['звезда', 'звезды', 'звёзд']).replace(/^/, n + ' ') + ' из 3',
@@ -775,7 +794,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         starNeed: ({to, miss}) => (miss[0] === 'easy' ? 'For two or three stars, replay the usual way' : (to === 2 ? 'For two stars: ' : 'For three stars: ') + miss.map(k => ({hint: 'no hints', mix: 'no shuffles', ret: 'no undo or return'})[k]).join(', ')),
         edge: ({f}) => FAM.en[f] + ': ' + ['one notch', 'two notches', 'smooth edge', 'colour at the ends', 'colour in the middle', 'dashes'][f],
         serLine: ({f, k}) => FAM.en[f] + ' · series ' + k + ' · +10', serMore: ({f}) => FAM.en[f] + ': remove one more pair of this colour for a series, +10',
-        serGoal: ({n}) => 'Optional goal: ' + (n === 2 ? 'two pairs' : 'three pairs') + ' of one colour in a row', serDone: ({n}) => 'Goal done: series of ' + n,
+        serGoal: ({n}) => 'Optional: ' + (n === 2 ? 'two pairs' : 'three pairs') + ' of one colour in a row', serDone: ({n}) => 'Goal done: series of ' + n,
         goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.en.starNeed({to, miss}) : goal === 'perfect' ? 'For a perfect deal: ' + (miss === 'slot' ? 'no extra slot' : 'no shelf') : goal === 'panno' ? left + (left === 1 ? ' deal' : ' deals') + ' to the “' + chapterName(ch, 'en') + '” panel' : SAY.en.toRank({r, n: left})),
         table: ({id}) => ({plank: 'Plank', oak: 'Oak', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Shelf ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.en.shelfCap({n: a}) + (b > a ? ', ' + (b - a === 1 ? 'one' : b - a) + ' more can be opened' : ''), playN: ({n}) => 'Play No. ' + n, contN: ({n}) => 'Continue No. ' + n, headCh: ({n, i}) => 'No. ' + n + ' · ' + chapterName(i, 'en'), wsNext: ({left, step}) => (left === 1 ? 'One more deal' : left === 2 ? 'Two more deals' : left + ' more deals') + ' to ' + (WS_GOAL.en[step] || 'something new in the workshop'), chapOpen: ({i}) => 'Chapter “' + chapterName(i, 'en') + '” is open', chapIn: ({i, of}) => 'Chapter “' + chapterName(i, 'en') + '” · chapter panel 0 of ' + of, pannoShort: ({n, of}) => 'Panel: ' + n + ' of ' + of, pannoOf: ({i, n, of}) => '“' + chapterName(i, 'en') + '” panel: ' + n + ' of ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passed ' + wins + ' · stars ' + stars + ' · points ' + num(points, ',') + ' · seals ' + seals + ' · achievements ' + marks + ' · next No. ' + next + (main ? ' · No. ' + main + ' in progress' : ''), curtains: ({v}) => ['No curtains', 'Linen', 'Embroidered'][v], wsStep: ({step}) => WS_TEXT.en[step],
         sumLine: ({wins, stars, points, next}) => 'Passed ' + wins + ', stars ' + stars + ', points ' + num(points, ',') + ', next No. ' + next, stars: ({n}) => n + (n === 1 ? ' star' : ' stars') + ' of 3',
@@ -790,6 +809,34 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         opened: ({list}) => 'Now open: ' + list.map(a => E[a][0]).join(', '), name: ({a}) => up(E[a][0]),
         tile: ({a, st}) => up(E[a][0]) + ', ' + {free: 'light', top: 'dark, a tile lies on top', side: 'dark, both sides are taken', shelf: 'on the shelf'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'won without shelf or shuffles' : win ? 'won' : 'no game'),
       },
+      pt: (() => {
+        const Pw = WORDS.pt, one = (a, n) => (n === 1 ? Pw[a][0] : Pw[a][1]);
+        return {
+        partOf: ({i, of}) => 'Tabuleiro ' + i + ' de ' + of, part: ({i, of, n}) => 'Tabuleiro ' + i + ' de ' + of + ' · ' + n + (n === 1 ? ' par' : ' pares'), partDone: ({i, of}) => 'Tabuleiro ' + (i - 1) + ' resolvido. Tabuleiro ' + i + ' de ' + of, allParts: ({of}) => (of === 2 ? 'Os dois tabuleiros resolvidos' : 'Os três tabuleiros resolvidos'),
+        shelfCap: ({n}) => 'Prateleira · ' + n + (n === 1 ? ' lugar' : ' lugares'),
+        pairs: ({n}) => n + (n === 1 ? ' par' : ' pares'), pts: ({n}) => num(n, '.') + (n === 1 ? ' ponto' : ' pontos'), num: ({n}) => num(n, '.'),
+        of: ({n, of}) => n + ' de ' + of, opens: ({n}) => 'Abre depois da partida nº ' + n, pathMore: ({a, b}) => (a === b ? 'A partida nº ' + a + ' aparece' : 'As partidas nº ' + a + '–' + b + ' aparecem') + ' quando você chegar mais perto', toRank: ({r, n}) => num(n, '.') + ' pontos até “' + RANK.pt[r] + '”',
+        fields: ({n}) => n + (n === 1 ? ' tabuleiro' : ' tabuleiros'), newRank: ({r}) => 'Novo título: ' + RANK.pt[r], newMark: ({k}) => 'Medalha “' + MARK.pt[k][0] + '”', newMarks: ({n}) => 'Medalhas novas: ' + n, newAwards: ({n}) => 'Prêmios novos: ' + n, rank: ({r}) => RANK.pt[r], mark: ({k}) => MARK.pt[k][0], markHow: ({k}) => MARK.pt[k][1],
+        fam: ({f}) => FAM.pt[f], stat: ({n, f, k}) => 'Pontuação ' + n + (f == null ? '' : '. ' + (k > 1 ? SAY.pt.serLine({f, k}) : FAM.pt[f])), chap: ({i}) => chapterName(i, 'pt'), chapNo: ({i}) => 'Capítulo ' + (i + 1),
+        starNeed: ({to, miss}) => (miss[0] === 'easy' ? 'Para duas ou três estrelas, repita do jeito comum' : (to === 2 ? 'Para duas estrelas: ' : 'Para três estrelas: ') + miss.map(k => ({hint: 'sem dicas', mix: 'sem embaralhar', ret: 'sem desfazer e sem voltar'})[k]).join(', ')),
+        edge: ({f}) => FAM.pt[f] + ': ' + ['um corte', 'dois cortes', 'borda lisa', 'cor nas pontas', 'cor no meio', 'tracejado'][f],
+        serLine: ({f, k}) => FAM.pt[f] + ' · série ' + k + ' · +10', serMore: ({f}) => FAM.pt[f] + ': tire mais um par desta cor para fazer série, +10',
+        serGoal: ({n}) => 'Por vontade: ' + (n === 2 ? 'dois pares' : 'três pares') + ' da mesma cor seguidos', serDone: ({n}) => 'Meta cumprida: série de ' + n,
+        goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.pt.starNeed({to, miss}) : goal === 'perfect' ? 'Para uma partida perfeita: ' + (miss === 'slot' ? 'sem o lugar extra' : 'sem a prateleira') : goal === 'panno' ? left + (left === 1 ? ' partida' : ' partidas') + ' até o painel “' + chapterName(ch, 'pt') + '”' : SAY.pt.toRank({r, n: left})),
+        table: ({id}) => ({plank: 'Tábua', oak: 'Carvalho', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Prateleira ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.pt.shelfCap({n: a}) + (b > a ? ', dá para abrir mais ' + (b - a === 1 ? 'um' : b - a) : ''), playN: ({n}) => 'Jogar nº ' + n, contN: ({n}) => 'Continuar nº ' + n, headCh: ({n, i}) => 'Nº ' + n + ' · ' + chapterName(i, 'pt'), wsNext: ({left, step}) => (left === 1 ? 'Mais uma partida' : left === 2 ? 'Mais duas partidas' : 'Mais ' + left + ' partidas') + ' até ' + (WS_GOAL.pt[step] || 'uma novidade na oficina'), chapOpen: ({i}) => 'O capítulo “' + chapterName(i, 'pt') + '” está aberto', chapIn: ({i, of}) => 'Capítulo “' + chapterName(i, 'pt') + '” · painel do capítulo 0 de ' + of, pannoShort: ({n, of}) => 'Painel: ' + n + ' de ' + of, pannoOf: ({i, n, of}) => 'Painel “' + chapterName(i, 'pt') + '”: ' + n + ' de ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passou ' + wins + ' · estrelas ' + stars + ' · pontos ' + num(points, '.') + ' · selos ' + seals + ' · medalhas ' + marks + ' · a seguir nº ' + next + (main ? ' · nº ' + main + ' em andamento' : ''), curtains: ({v}) => ['Sem cortinas', 'De linho', 'Bordadas'][v], wsStep: ({step}) => WS_TEXT.pt[step],
+        sumLine: ({wins, stars, points, next}) => 'Passou ' + wins + ', estrelas ' + stars + ', pontos ' + num(points, '.') + ', a seguir nº ' + next, stars: ({n}) => n + (n === 1 ? ' estrela' : ' estrelas') + ' de 3',
+        lnPairs: ({n}) => 'Pares ' + n + ' × 10', lnSeries: ({n}) => 'Pares em série ' + n + ' × 10', lnPace: ({a, b}) => 'Tempo ' + a + ', referência ' + b, perPair: ({n}) => n.toFixed(1).replace('.', ',') + ' s', time: ({a}) => 'Tempo ' + a, timeNorm: ({a, b}) => 'Tempo ' + a + ', referência ' + b, best: ({n, a}) => 'Recorde ' + num(n, '.') + ', melhor tempo ' + a, beat: ({n}) => 'Novo recorde, era ' + num(n, '.'), beatT: ({a}) => 'Novo melhor tempo, era ' + a, score: ({n}) => 'Pontuação ' + num(n, '.'),
+        left: ({n}) => (n === 1 ? 'Resta 1 par' : 'Restam ' + n + ' pares'), toDeal: ({n}) => 'Voltar à nº ' + n, have: ({n}) => n + ' de 7 reunidas', ratio: ({n}) => n + ' de 7',
+        shelf: ({a, at, b}) => 'Coloque ' + spot(at) + Pw[a][0] + ' na prateleira. ' + (b == null ? 'Um par novo vai abrir.' : 'Um segundo ' + Pw[b][0] + ' vai abrir.'),
+        take: ({a}) => 'Agora tire os dois ' + Pw[a][1], back: ({a}) => 'Toque n' + (Pw[a][0].match(/^[aeiouáéíóú]/i) ? 'a ' : 'o ') + Pw[a][0] + ' da prateleira e no igual do tabuleiro',
+        cover: ({a}) => 'Veja o que há sob ' + Pw[a][0] + ' de cima. Se ela cobre uma igual, é melhor tirar a de cima agora.',
+        hintPair: ({a}) => 'Tire os dois ' + Pw[a][1], hintShelf: ({a, at}) => 'Coloque ' + spot(at) + Pw[a][0] + ' na prateleira', path: ({text}) => 'Caminho para a vitória: ' + low(text), maybe: ({text}) => 'Jogada possível: ' + low(text),
+        firstAward: ({b}) => 'A primeira peça está no lugar. A partida de amanhã traz ' + Pw[b][0] + '.', dayWin: ({a, n}) => up(Pw[a][0]) + ' no lugar · ' + n + ' de 7', tomorrow: ({b}) => 'Amanhã: ' + Pw[b][0],
+        gap: ({a, b}) => up(Pw[a][0]) + ' já está no lugar. Hoje dá para acrescentar ' + Pw[b][0] + '.', dayTile: ({a}) => 'Peça do dia · ' + up(Pw[a][0]), dayDeal: ({a}) => 'Partida do dia · ' + up(Pw[a][0]), giftTile: ({a}) => 'Primeira peça · ' + up(Pw[a][0]),
+        opened: ({list}) => 'Abriram: ' + list.map(a => Pw[a][0]).join(', '), name: ({a}) => up(Pw[a][0]),
+        tile: ({a, st}) => up(Pw[a][0]) + ', ' + {free: 'clara', top: 'escura, há uma peça em cima', side: 'escura, os dois lados estão ocupados', shelf: 'na prateleira'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'vitória sem prateleira e sem embaralhar' : win ? 'vitória' : 'sem partida'),
+        };
+      })(),
     };
   })();
   const say = (lang, key, v = {}) => SAY[lang][key](v);
@@ -1393,31 +1440,31 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      Вторник остаётся «Ступенями» с прежним именем раздачи; остальные дни получают новые формы с даты ORD_FROM и версией генератора 2 в имени:
      заказы всех дат до ORD_FROM и всех вторников — те же, что в сборке 82728b3, и у обновившегося игрока посреди дня не меняются */
   const ORD_SILS = [
-    {name: 'Горка', en: 'Hill', base: [
+    {name: 'Горка', en: 'Hill', pt: 'Morro', base: [
       ['..............', '..............', '...#.#.#.#....', '..............', '..#.#.#.#.#...', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '...#.#.#.#....', '..............', '..#.#.#.#.#...', '..............', '..............', '..............'],
     ]},
-    {name: 'Гребень', en: 'Ridge', base: [
+    {name: 'Гребень', en: 'Ridge', pt: 'Crista', base: [
       ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '...#.#.#.#....', '..............', '..............', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
     ]},
-    {name: 'Ступени', en: 'Steps', base: SILHOUETTES[1].base},
-    {name: 'Горошек', en: 'Polka Dots', base: [
+    {name: 'Ступени', en: 'Steps', pt: 'Degraus', base: SILHOUETTES[1].base},
+    {name: 'Горошек', en: 'Polka Dots', pt: 'Bolinhas', base: [
       ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..#...#...#...', '..............', '..#...#...#...', '..............', '..............', '..............', '..............'],
     ]},
-    {name: 'Пирамида', en: 'Pyramid', base: [
+    {name: 'Пирамида', en: 'Pyramid', pt: 'Pirâmide', base: [
       ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '......#.......', '..............', '..............', '..............', '..............', '..............'],
     ]},
-    {name: 'Подкова', en: 'Horseshoe', base: [
+    {name: 'Подкова', en: 'Horseshoe', pt: 'Ferradura', base: [
       ['..............', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..#.......#...', '..............', '..#.......#...', '....#.#.#.....', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '..#.......#...', '..............', '......#.......', '..............', '..............', '..............'],
     ]},
-    {name: 'Бант', en: 'Bow', base: [
+    {name: 'Бант', en: 'Bow', pt: 'Laço', base: [
       ['..............', '..............', '.#.#.....#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.....#.#..', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..#.......#...', '....#.#.#.....', '..#.......#...', '..............', '..............', '..............', '..............'],
       ['..............', '..............', '..............', '..............', '..#...#...#...', '..............', '..............', '..............', '..............', '..............'],
@@ -1570,10 +1617,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      оформления и награды финала — ярус печи и стол. star — доли базы (в процентах) для второй и третьей звезды по правилам версии 3.
      Новая глава добавляется строкой в этот список: правила берут всё отсюда. После последней идут «Свободные расклады» */
   const CHAPTERS = [
-    {id: 'first', from: 1, to: 10, star: [130, 170], name: {ru: 'Первая мастерская', en: 'First Workshop'}, theme: 'pech', grid: [5, 2], motifs: [1, 18, 31, 34, 14, 16, 0, 5], style: 'base', gift: {tier: 1, table: 'oak'}},
-    {id: 'gzhel', from: 11, to: 25, star: [140, 180], name: {ru: 'Гжель', en: 'Gzhel'}, theme: 'gzhel', grid: [5, 3], motifs: [43, 44, 45, 46, 47, 48, 49, 50], style: 'art', gift: {tier: 2, table: 'gzhel'}},
-    {id: 'khokhloma', from: 26, to: 40, star: [145, 185], name: {ru: 'Хохлома', en: 'Khokhloma'}, theme: 'khokhloma', grid: [5, 3], motifs: [51, 52, 53, 54, 55, 56, 57, 58], style: 'art', gift: {tier: 3, table: 'khokhloma'}},
-    {id: 'gorodets', from: 41, to: 60, star: [150, 190], name: {ru: 'Городец', en: 'Gorodets'}, theme: 'gorodets', grid: [5, 4], motifs: [59, 60, 61, 62, 63, 64, 65, 66], style: 'art', gift: {tier: 4, table: 'gorodets'}},
+    {id: 'first', from: 1, to: 10, star: [130, 170], name: {ru: 'Первая мастерская', en: 'First Workshop', pt: 'Primeira oficina'}, theme: 'pech', grid: [5, 2], motifs: [1, 18, 31, 34, 14, 16, 0, 5], style: 'base', gift: {tier: 1, table: 'oak'}},
+    {id: 'gzhel', from: 11, to: 25, star: [140, 180], name: {ru: 'Гжель', en: 'Gzhel', pt: 'Gzhel'}, theme: 'gzhel', grid: [5, 3], motifs: [43, 44, 45, 46, 47, 48, 49, 50], style: 'art', gift: {tier: 2, table: 'gzhel'}},
+    {id: 'khokhloma', from: 26, to: 40, star: [145, 185], name: {ru: 'Хохлома', en: 'Khokhloma', pt: 'Khokhloma'}, theme: 'khokhloma', grid: [5, 3], motifs: [51, 52, 53, 54, 55, 56, 57, 58], style: 'art', gift: {tier: 3, table: 'khokhloma'}},
+    {id: 'gorodets', from: 41, to: 60, star: [150, 190], name: {ru: 'Городец', en: 'Gorodets', pt: 'Gorodets'}, theme: 'gorodets', grid: [5, 4], motifs: [59, 60, 61, 62, 63, 64, 65, 66], style: 'art', gift: {tier: 4, table: 'gorodets'}},
   ], LAST = CHAPTERS[CHAPTERS.length - 1].to;
   /* Палитры глав (ТЗ 3.2, приложение Г, CH-02): 61 переменная на тему. Страница несёт в стилях только «Первую мастерскую»; остальные темы и «Яркие плитки»
      (CH-04: краски и поверхность плитки базовой темы при столе и интерфейсе текущей) собирает themeCSS */
@@ -1729,6 +1776,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       cloth: 'A blue-and-white runner on the table. In the parlour, the Gzhel panel frame', teapot: 'A teapot and a kvass jug on the windowsill', border: 'A blue-and-white border along the wall', flowers: 'Flowers on the windowsill', plates: 'Painted plates by the door', cat: 'A cat by the stove', stove2: 'The Gzhel tier of the stove. The Gzhel table',
       frame3: 'In the parlour, the Khokhloma panel frame', spoons: 'Painted spoons and a ladle in the parlour', bench: 'A painted bench in the parlour', samovar: 'A samovar on the table', window: 'Carved trim on the window by the door', gilt: 'Gold lining on the shelf', stove3: 'The Khokhloma tier of the stove. The Khokhloma table',
       frame4: 'In the parlour, the Gorodets panel frame', horse: 'A rocking horse in the parlour', door: 'A painted door', wheel: 'A spinning wheel in the corner by the door', chest: 'A painted chest in the parlour', rug: 'A woven rug by the stove', shutters: 'Painted shutters on the window by the door', board: 'A board by the door', stove4: 'The top tier: the stove is finished. The Gorodets table'},
+    pt: {frame: 'Na parede, a moldura do painel com a primeira peça', lamp: 'Uma lâmpada sobre a mesa: a sala ficou mais clara', walls: 'As paredes foram caiadas. Dá para provar as cortinas', shelf: 'Uma prateleira para selos e ferramentas na parede', stove1: 'A base do fogão ganhou azulejo verde e o fogo está aceso. A mesa de Carvalho',
+      cloth: 'Um caminho de mesa azul e branco. Na sala, a moldura do painel Gjel', teapot: 'Um bule e um jarro de kvas no peitoril', border: 'Uma faixa azul e branca na parede', flowers: 'Flores no peitoril', plates: 'Pratos pintados junto à porta', cat: 'Um gato junto ao fogão', stove2: 'O andar Gjel do fogão. A mesa Gjel',
+      frame3: 'Na sala, a moldura do painel Khokhloma', spoons: 'Colheres pintadas e uma concha na sala', bench: 'Um banco pintado na sala', samovar: 'Um samovar na mesa', window: 'Moldura entalhada na janela junto à porta', gilt: 'Filete dourado na prateleira', stove3: 'O andar Khokhloma do fogão. A mesa Khokhloma',
+      frame4: 'Na sala, a moldura do painel Gorodets', horse: 'Um cavalo de balanço na sala', door: 'Uma porta pintada', wheel: 'Uma roca no canto junto à porta', chest: 'Um baú pintado na sala', rug: 'Um tapete tecido junto ao fogão', shutters: 'Venezianas pintadas na janela junto à porta', board: 'Um quadro junto à porta', stove4: 'O andar de cima: o fogão está pronto. A mesa Gorodets'},
   };
   const wsStepOf = n => WS_STEPS.find(q => q.n === n) || null;
   /* заработанные шаги: пройден номер и графика этого этапа уже в игре; fresh — из них ещё не показанные */
@@ -1757,6 +1808,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   const NAMES = {
     ru: {a: ['Зоркий', 'Ловкий', 'Тихий', 'Быстрый', 'Мудрый', 'Весёлый', 'Упорный', 'Точный', 'Спокойный', 'Смелый', 'Добрый', 'Лёгкий'], n: ['Гончар', 'Плиточник', 'Печник', 'Мастер', 'Подмастерье', 'Резчик', 'Красильщик', 'Литейщик', 'Ткач', 'Кузнец', 'Столяр', 'Каменщик']},
     en: {a: ['Keen', 'Deft', 'Quiet', 'Swift', 'Wise', 'Merry', 'Steady', 'Exact', 'Calm', 'Brave', 'Kind', 'Light'], n: ['Potter', 'Tiler', 'Stove Maker', 'Master', 'Apprentice', 'Carver', 'Dyer', 'Founder', 'Weaver', 'Smith', 'Joiner', 'Mason']},
+    pt: {a: ['Atento', 'Hábil', 'Quieto', 'Rápido', 'Sábio', 'Alegre', 'Firme', 'Exato', 'Calmo', 'Bravo', 'Gentil', 'Leve'], n: ['Oleiro', 'Azulejista', 'Fogareiro', 'Mestre', 'Aprendiz', 'Entalhador', 'Tintureiro', 'Fundidor', 'Tecelão', 'Ferreiro', 'Marceneiro', 'Pedreiro']},
   };
   const readName = v => (Array.isArray(v) && v.length === 3 && v.every(Number.isInteger) && v[0] >= 0 && v[0] < 12 && v[1] >= 0 && v[1] < 12 && v[2] >= 1 && v[2] <= 99 ? [v[0], v[1], v[2]] : null);
   const nameOf = (pr, seed = '') => { const h = hashStr('name:' + seed); return readName(pr && pr.name) || [h % 12, (h >>> 8) % 12, 1 + (h >>> 16) % 99]; };
@@ -1783,7 +1835,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      need — высота столбца кнопок: заголовок 28, цель 40, «Играть» 54, четыре раздела 104 и промежутки по 10; extra — необязательные строки
      (третья строка цели 20, сообщение 46). В большом широком окне (big: от 1100×700) столбец шире и крупнее: 34, 48, 64, 122 и промежутки по 12. Сцена не меньше 150 и не больше 768 по стороне и всегда квадратная (ratio 1):
      стена показана целиком, от бордюра под потолком до предметов на полу, в любом окне (WS-08) — вид не режется, комната не растягивается. scroll — в окно не поместилось, экран листается */
-  const HOME = {pad: 12, gap: 12, base: 256, baseBig: 304, bigW: 1100, bigH: 700, minW: 200, minH: 150, maxW: 768, wideAt: 1.25, ratio: 1};
+  const HOME = {pad: 12, gap: 12, base: 256, baseBig: 304, bigW: 1100, bigH: 700, minW: 200, minH: 150, maxW: 960, wideAt: 1.25, ratio: 1};
   const homeBox = (w, h, extra = 0) => {
     const {pad, gap, minW, minH, maxW, ratio} = HOME, wide = w >= HOME.wideAt * h, big = wide && w >= HOME.bigW && h >= HOME.bigH, need = (big ? HOME.baseBig : HOME.base) + extra;
     const cw = wide ? (big ? clamp(Math.round(w * .36), 420, 520) : clamp(Math.round(w * .42), 280, 420)) : Math.min(w - 2 * pad, 560);
@@ -1972,11 +2024,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      (у VK это ещё ua и kz); любой другой язык — английский. Площадка ответила — браузер уже не спрашивается */
   const RU_LANGS = ['ru', 'be', 'kk', 'kz', 'uk', 'ua', 'uz'];
   const langCode = v => (typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '');
+  const langPick = v => { const s = langCode(v); return s === 'pt' ? 'pt' : RU_LANGS.includes(s) ? 'ru' : s ? 'en' : ''; };
   const langOf = ({url, saved, sdk, nav} = {}) => {
-    for (const v of [url, saved]) if (v === 'ru' || v === 'en') return v;
-    const s = langCode(sdk);
-    if (s) return RU_LANGS.includes(s) ? 'ru' : 'en';
-    return RU_LANGS.includes(langCode(Array.isArray(nav) ? nav[0] : nav)) ? 'ru' : 'en';
+    for (const v of [url, saved]) if (v === 'ru' || v === 'en' || v === 'pt') return v;
+    return langPick(sdk) || langPick(Array.isArray(nav) ? nav[0] : nav) || 'en';
   };
   /*<pf>*/
   /* Показ между раскладами: только на площадке, никогда на №1–2 и в примере, не раньше 180 с от начала сеанса и от прошлого показа,
@@ -2109,4 +2160,4 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   return PUB;
 })();
 export { PURE };
-export const KEY = "r4g1m3o1a4", SHA = "e669a0e9dec364ffa34f5d77fe2e5460989c6bd935e462d3281c68089d9881f0";
+export const KEY = "r4g1m3o1a4", SHA = "495a009a51bf6af074c56f72f841b79f03ac990dd832953030bb01e0b4a739c1";

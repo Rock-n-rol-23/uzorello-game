@@ -74,6 +74,12 @@ const show = (sdk, kind, ev = []) => new Promise(res => {
 });
 const count = (s, name) => s.log.filter(x => x === name).length;
 
+test('happytime уходит в SDK CrazyGames', async () => {
+  const s = fake(), {sdk} = await boot(s);
+  sdk.features.Happy.ping();
+  assert.ok(s.log.includes('happytime'));
+});
+
 test('запуск: init, начало загрузки, язык из systemInfo; ready завершает загрузку', async () => {
   const s = fake(), {sdk} = await boot(s);
   assert.deepEqual(s.log, ['init', 'loadingStart']);

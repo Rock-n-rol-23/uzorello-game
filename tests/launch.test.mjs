@@ -6,23 +6,27 @@ import {PURE as P} from './pure.mjs';
 
 const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('язык: адрес, затем выбор игрока, затем площадка, затем основной язык браузера; всё нерусское — английский', () => {
-  for (const nav of ['pt-BR', 'de', 'es-ES', 'fr', 'tr', 'zh-CN', 'en-US', 'ja', '']) assert.equal(P.langOf({nav: [nav]}), 'en', 'браузер ' + nav);
+test('язык: адрес, затем выбор игрока, затем площадка, затем основной язык браузера; pt и pt-BR — португальский, остальное нерусское — английский', () => {
+  for (const nav of ['pt-BR', 'pt', 'pt-PT']) assert.equal(P.langOf({nav: [nav]}), 'pt', 'браузер ' + nav);
+  for (const nav of ['de', 'es-ES', 'fr', 'tr', 'zh-CN', 'en-US', 'ja', '']) assert.equal(P.langOf({nav: [nav]}), 'en', 'браузер ' + nav);
   for (const nav of ['ru', 'ru-RU', 'be', 'kk-KZ', 'uk', 'uz']) assert.equal(P.langOf({nav: [nav]}), 'ru', 'браузер ' + nav);
   assert.equal(P.langOf({nav: ['en-US', 'ru']}), 'en', 'решает основной язык браузера');
   assert.equal(P.langOf({nav: 'de-DE'}), 'en'); assert.equal(P.langOf({}), 'en'); assert.equal(P.langOf(), 'en');
   /* площадка: правило Яндекс Игр — русский для ru, be, kk, uk, uz; у VK те же языки приходят ещё как ua и kz */
   for (const sdk of ['ru', 'be', 'kk', 'uk', 'uz', 'ua', 'kz']) assert.equal(P.langOf({sdk, nav: ['en']}), 'ru', 'площадка ' + sdk);
-  for (const sdk of ['en', 'tr', 'pt', 'es', 'de']) assert.equal(P.langOf({sdk, nav: ['ru']}), 'en', 'площадка ' + sdk);
+  for (const sdk of ['pt', 'pt-BR']) assert.equal(P.langOf({sdk, nav: ['ru']}), 'pt', 'площадка ' + sdk);
+  for (const sdk of ['en', 'tr', 'es', 'de']) assert.equal(P.langOf({sdk, nav: ['ru']}), 'en', 'площадка ' + sdk);
   assert.equal(P.langOf({saved: 'en', sdk: 'ru', nav: ['ru']}), 'en', 'выбор в «Настройках» главнее площадки');
+  assert.equal(P.langOf({saved: 'pt', sdk: 'en', nav: ['en']}), 'pt', 'выбор португальского в «Настройках»');
   assert.equal(P.langOf({url: 'ru', saved: 'en', sdk: 'en'}), 'ru', 'адрес главнее выбора');
+  assert.equal(P.langOf({url: 'pt', saved: 'en', sdk: 'en'}), 'pt', 'адрес pt');
   assert.equal(P.langOf({url: 'de', saved: 'xx', sdk: 'tr'}), 'en', 'непонятные значения адреса и записи не принимаются');
 });
 
 test('язык: выбор в «Настройках» есть на обоих языках, подсказка о полке на №2 — слово в слово', () => {
   assert.equal(P.TXT.ru.shelf2, 'Если нужная плитка закрыта, отложите светлую на полку — потом соберёте пару.');
   assert.equal(P.TXT.en.shelf2, 'If a tile is blocked, park a light tile on the shelf to match it later.');
-  for (const l of ['ru', 'en']) for (const k of ['setLang', 'moreAd', 'hintAd', 'shuffleAd', 'adNote', 'bonusAd', 'adSkip', 'adFree', 'adLate', 'adWait', 'cloudOn']) assert.ok(typeof P.TXT[l][k] === 'string' && P.TXT[l][k].length > 3, l + '.' + k);
+  for (const l of ['ru', 'en', 'pt']) for (const k of ['setLang', 'moreAd', 'hintAd', 'shuffleAd', 'adNote', 'bonusAd', 'adSkip', 'adFree', 'adLate', 'adWait', 'cloudOn', 'setBuy']) assert.ok(typeof P.TXT[l][k] === 'string' && P.TXT[l][k].length > 3, l + '.' + k);
   assert.match(P.TXT.ru.moreAd, /за видео/); assert.match(P.TXT.ru.adNote, /короткий рекламный ролик/); assert.match(P.TXT.en.adNote, /short video ad/);
   assert.match(src, /data-scr="lang" data-v="\$\{l\}"|data-scr="lang"/, 'кнопки языка в настройках');
 });

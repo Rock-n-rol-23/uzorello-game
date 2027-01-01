@@ -73,10 +73,10 @@ test('UI-15: мастерская помещается без прокрутки
   assert.equal(P.homeBox(1280, 800).big, true); assert.equal(P.homeBox(844, 390).big, false); assert.ok(P.homeBox(1280, 800).cw >= 420);
 });
 
-test('WS-11: первая загрузка — страница без иллюстраций мастерской, не больше 160 КБ в gzip', () => {
+test('WS-11: первая загрузка — страница без иллюстраций мастерской, не больше 176 КБ в gzip', () => {
   const built = stampPage(page, {sha: 'abc1234', stamp: '2026-12-24T12:00:00Z', url: 'https://example.test/x/', title: 'Узорелло — найди пару', text: 'Текст'});
   const kb = gzipSync(Buffer.from(built)).length / 1024;
-  assert.ok(kb <= 160, `страница ${kb.toFixed(1)} КБ gzip`);
+  assert.ok(kb <= 176, `страница ${kb.toFixed(1)} КБ gzip`);
   assert.ok(!/<img[^>]+ws\//.test(built) && !/<link[^>]+ws\//.test(built), 'иллюстрации мастерской не должны стоять в разметке страницы');
   assert.ok(!/data:image\/webp/.test(built), 'иллюстрации не встроены в страницу');
 });

@@ -12,7 +12,7 @@ import {stampPage} from '../tools/stamp.mjs';
 
 const SITE = 'https://rock-n-rol-23.github.io', src = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 /* тексты рейтинга лежат в rate.js: он добавляет их к словарям игры, когда загружен */
-const rateSrc = readFileSync(new URL('../rate.js', import.meta.url), 'utf8'), RTX = Object.fromEntries(['ru', 'en'].map(l => [l, new Function('return ' + rateSrc.match(new RegExp('Object\\.assign\\(P\\.TXT\\.' + l + ', (\\{.*\\})\\);'))[1])()]));
+const rateSrc = readFileSync(new URL('../rate.js', import.meta.url), 'utf8'), RTX = Object.fromEntries(['ru', 'en', 'pt'].map(l => [l, new Function('return ' + rateSrc.match(new RegExp('Object\\.assign\\(P\\.TXT\\.' + l + ', (\\{.*\\})\\);'))[1])()]));
 function server() {
   const store = memoryStore(), rating = createRating({store, pures: pureLoader(), now: () => Date.UTC(2027, 0, 12, 10)}), handle = createReceiver({store, origins: [SITE], log: () => {}, rating});
   return async body => { const r = await handle({httpMethod: 'POST', headers: {Origin: SITE, 'Content-Type': 'text/plain'}, queryStringParameters: {do: 'result'}, body: JSON.stringify(body)}); return {code: r.statusCode, ...JSON.parse(r.body)}; };
@@ -81,9 +81,9 @@ test('TM-08: адрес рейтинга в выкладке пуст и зад�
   assert.match(src, /if \(qs\.has\('rate'\)\) RATE = qs\.get\('rate'\);/);
 });
 test('тексты рейтинга: оба языка, без запрещённого слова, сроки и проценты подставляются', () => {
-  for (const l of ['ru', 'en']) for (const k of ['rateRule', 'rateTip', 'rateCheck', 'rateOk', 'rateLate', 'ratePlace', 'rateFirst', 'rateOwn', 'rateOff', 'rateFast', 'boardT', 'boardB', 'boardN', 'boardMed', 'boardLoad', 'boardNone', 'sharePlace', 'dataRate', 'nameSayR']) { const s = RTX[l][k]; assert.ok(s && !/израз/i.test(s), l + ' ' + k); assert.equal(P.TXT[l][k], undefined, 'текст рейтинга остался в странице: ' + k); }
+  for (const l of ['ru', 'en', 'pt']) for (const k of ['rateRule', 'rateTip', 'rateCheck', 'rateOk', 'rateLate', 'ratePlace', 'rateFirst', 'rateOwn', 'rateOff', 'rateFast', 'boardT', 'boardB', 'boardN', 'boardMed', 'boardLoad', 'boardNone', 'sharePlace', 'dataRate', 'nameSayR']) { const s = RTX[l][k]; assert.ok(s && !/израз/i.test(s), l + ' ' + k); assert.equal(P.TXT[l][k], undefined, 'текст рейтинга остался в странице: ' + k); }
   assert.match(RTX.ru.rateTip, /Время в таблице идёт и на паузе/); assert.match(RTX.ru.ratePlace, /\{n\} из \{of\}/);
-  assert.deepEqual(Object.keys(RTX.ru), Object.keys(RTX.en));
+  assert.deepEqual(Object.keys(RTX.ru), Object.keys(RTX.en)); assert.deepEqual(Object.keys(RTX.ru), Object.keys(RTX.pt));
 });
 
 test('S8f: шаг игрового времени не бывает отрицательным и не больше 30 секунд; игра считает время партии только им', () => {

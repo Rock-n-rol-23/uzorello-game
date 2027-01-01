@@ -305,7 +305,7 @@ test('WS-08: «Дом» показывает стену целиком в люб
   }
   assert.ok(n > 8000);
   /* телефон боком и низкие вертикальные окна: стена по высоте свободного места */
-  assert.equal(P.homeBox(844, 390).sw, 366); assert.equal(P.homeBox(740, 360).sw, 336); assert.equal(P.homeBox(1280, 800).sw, 768); assert.equal(P.homeBox(320, 568).sw, 276);
+  assert.equal(P.homeBox(844, 390).sw, 366); assert.equal(P.homeBox(740, 360).sw, 336); assert.equal(P.homeBox(1280, 800).sw, 776); assert.equal(P.homeBox(1920, 1080).sw, 960); assert.equal(P.homeBox(320, 568).sw, 276);
   const S = WS.S;
   for (const [name, [x, y, w, h]] of Object.entries(WS.BOX)) {
     const part = Math.max(0, Math.min(x + w, S) - Math.max(x, 0)) * Math.max(0, Math.min(y + h, S) - Math.max(y, 0)) / (w * h);

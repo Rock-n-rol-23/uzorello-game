@@ -14,8 +14,8 @@
 <img src="screens/phone.jpg" alt="Расклад на телефоне" width="320">
 
 Игра открывается прямо в браузере, на телефоне и на компьютере, в любой ориентации. Устанавливать
-ничего не нужно, прогресс сохраняется на устройстве. Языки: русский и английский. Игра выбирает язык по
-браузеру, сменить его можно в «Настройках» или адресом (`?lang=en`, `?lang=ru`).
+ничего не нужно, прогресс сохраняется на устройстве. Языки: русский, английский и бразильский португальский. Игра выбирает язык по
+браузеру, сменить его можно в «Настройках» или адресом (`?lang=en`, `?lang=ru`, `?lang=pt`).
 
 ## Как играть
 
@@ -57,6 +57,7 @@ npm start
 | `npm run build:cg` | Архив для CrazyGames: `dist/uzorello-cg.zip` |
 | `npm run build:cg -- --basic` | Архив для первого этапа CrazyGames без рекламы: `dist/uzorello-cg-basic.zip` |
 | `npm run build:poki` | Архив для Poki: `dist/uzorello-poki.zip` |
+| `npm run build:gd` | Архив для GameDistribution: `dist/uzorello-gd.zip` |
 
 Сценарии в настоящем браузере лежат в `tools/e2e.py`, `tools/sweep.py`, `tools/speed.py` и `tools/e2e-pf.py`
 (сборки площадок). Им нужны Python и Playwright. Браузер они открывают без звука через `tools/quiet.py`.
