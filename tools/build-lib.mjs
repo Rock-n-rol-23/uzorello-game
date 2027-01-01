@@ -16,10 +16,10 @@ export const NAME = 'Узорелло — найди пару';
 const block = name => new RegExp('\\/\\*<' + name + '>\\*\\/[\\s\\S]*?\\/\\*<\\/' + name + '>\\*\\/', 'g');
 /* ключи сборки: --dev — ещё и папка с макетом площадки; --iap — включить покупку «без рекламы между раскладами»; --ym=НОМЕР — счётчик */
 export function flags(argv = process.argv.slice(2)) {
-  const bad = argv.filter(a => !/^--(dev|iap|ym=\d{1,12})$/.test(a));
+  const bad = argv.filter(a => !/^--(dev|iap|basic|ym=\d{1,12})$/.test(a));
   if (bad.length) { console.error('сборка остановлена: непонятные параметры ' + bad.join(' ')); process.exit(2); }
   const ym = argv.find(a => a.startsWith('--ym='));
-  return {dev: argv.includes('--dev'), iap: argv.includes('--iap'), ym: ym ? ym.slice(5) : ''};
+  return {dev: argv.includes('--dev'), iap: argv.includes('--iap'), basic: argv.includes('--basic'), ym: ym ? ym.slice(5) : ''};
 }
 /* номер сборки для «Настроек»: короткий номер коммита; вне репозитория — dev */
 export function buildId() {
@@ -27,7 +27,7 @@ export function buildId() {
 }
 /* чего в странице площадки быть не должно: своих сетевых запросов, самообновления, служебных ручек и внешних адресов.
    Единственный адрес в коде игры — пространство имён SVG (это не запрос); адрес счётчика допустим, только когда счётчик включён ключом */
-export function forbid(page, {dev = false, ym = ''} = {}) {
+export function forbid(page, {dev = false, ym = '', sdk = []} = {}) {
   const found = [];
   for (const [re, what] of [[/offers\.json/, 'файл выключателей offers.json'], [/rate\.js/, 'файл рейтинга rate.js'], [/build-check/, 'самообновление страницы'],
     [/\bfetch\s*\(/, 'сетевой запрос fetch'], [/XMLHttpRequest|sendBeacon|WebSocket|EventSource/, 'сетевой запрос'], [/<\/?(web|pf|ym)>/, 'неразобранный блок сборки']]) if (re.test(page)) found.push(what);
@@ -36,7 +36,8 @@ export function forbid(page, {dev = false, ym = ''} = {}) {
   /* те же слова, по которым проверяется страница для сети: служебные заметки и прежнее имя игры в текст игры попасть не должны */
   const leak = dev ? null : page.replace(ADS_OK, '').match(LEAK);
   if (leak) found.push('служебный текст: «' + leak[0].trim().slice(0, 80) + '»');
-  const urls = (page.match(/https?:\/\/[^\s'"`)<]+/g) || []).filter(u => u !== 'http://www.w3.org/2000/svg' && !(ym && u === 'https://mc.yandex.ru/metrika/tag.js'));
+  const allow = u => u === 'http://www.w3.org/2000/svg' || (ym && u === 'https://mc.yandex.ru/metrika/tag.js') || sdk.some(p => u === p || u.startsWith(p));
+  const urls = (page.match(/https?:\/\/[^\s'"`)<]+/g) || []).filter(u => !allow(u));
   if (urls.length) found.push('внешние адреса: ' + [...new Set(urls)].join(', '));
   if (found.length) throw new Error('в сборку площадки попало лишнее: ' + found.join('; '));
   return page;
@@ -53,7 +54,7 @@ export function platformPage(src, head, o = {}) {
   /* комментарии и отступы: в коде игры «/*» встречается только в начале комментария, строк с продолжением на следующей строке нет (tests/stamp.test.mjs) */
   page = page.replace(/[ \t]*\/\*[\s\S]*?\*\//g, '').replace(/\n\s*\n+/g, '\n').replace(/\n[ \t]+/g, '\n');
   forbid(page, o);
-  const set = [o.iap ? 'window.UZORELLO_IAP=true;' : '', o.ym ? 'window.UZORELLO_YM_ID=' + Number(o.ym) + ';' : '', o.vkItems ? 'window.UZORELLO_VK_ITEMS=' + JSON.stringify(o.vkItems) + ';' : ''].join('');
+  const set = [o.iap ? 'window.UZORELLO_IAP=true;' : '', o.ym ? 'window.UZORELLO_YM_ID=' + Number(o.ym) + ';' : '', o.vkItems ? 'window.UZORELLO_VK_ITEMS=' + JSON.stringify(o.vkItems) + ';' : '', o.ads === false ? 'window.UZORELLO_ADS=false;' : ''].join('');
   const meta = `\n<meta name="tiles-build" content="${o.build || 'dev'} ${o.stamp || ''}">\n<meta name="theme-color" content="#1F4034">\n<link rel="apple-touch-icon" href="icon-192.png">`;
   /* вставка функцией: в коде библиотек встречаются знаки «$», которые строка замены поняла бы по-своему */
   return page.replace('</title>', () => '</title>' + meta).replace(viewport, m => m + '\n' + (set ? '<script>' + set + '</script>\n' : '') + head);

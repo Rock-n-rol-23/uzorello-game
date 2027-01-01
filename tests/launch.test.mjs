@@ -135,6 +135,7 @@ test('слой площадки: вызовы SDK на месте', () => {
   for (const q of ['window.YaGames', 'Y.init()', 'getPlayer({ scopes: false })', 'LoadingAPI', 'GameplayAPI', 'showFullscreenAdv', 'showRewardedVideo', "'game_api_pause'", "'game_api_resume'", 'environment.i18n.lang', 'setData(', 'getData()', 'getPayments', 'WAIT = 4000'])
     assert.ok(src.includes(q), 'в слое площадки нет ' + q);
   /* при скрытии вкладки запись уходит срочно (второй аргумент): без паузы между записями */
+  assert.match(src, /function syncPlay\(\) \{ if \(PF\.on \|\| PF\.pending\) PF\.play\(acted &&/, 'GameplayAPI.start ждёт первого действия игрока');
   assert.match(src, /visibilitychange', \(\) => \{ if \(document\.hidden\) cloudPush\(true, true\)/, 'срочная запись в облако при сворачивании');
   assert.match(src, /addEventListener\('pagehide', \(\) => cloudPush\(true, true\)\)/, 'срочная запись в облако при уходе со страницы');
 });

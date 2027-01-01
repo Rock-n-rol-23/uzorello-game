@@ -54,13 +54,16 @@ npm start
 | `npm run bot` | Программа-игрок: проходит расклады той же логикой, что и человек |
 | `npm run build:yandex` | Архив для Яндекс Игр: `dist/uzorello-yandex.zip` |
 | `npm run build:vk` | Архив для «VK Игр»: `dist/uzorello-vk.zip` |
+| `npm run build:cg` | Архив для CrazyGames: `dist/uzorello-cg.zip` |
+| `npm run build:cg -- --basic` | Архив для первого этапа CrazyGames без рекламы: `dist/uzorello-cg-basic.zip` |
+| `npm run build:poki` | Архив для Poki: `dist/uzorello-poki.zip` |
 
 Сценарии в настоящем браузере лежат в `tools/e2e.py`, `tools/sweep.py`, `tools/speed.py` и `tools/e2e-pf.py`
 (сборки площадок). Им нужны Python и Playwright. Браузер они открывают без звука через `tools/quiet.py`.
 
 ## Сборки для площадок
 
-Игра умеет работать внутри Яндекс Игр и «VK Игр»: видео за помощь, показ между раскладами, облачная запись
+Игра умеет работать внутри Яндекс Игр, «VK Игр», CrazyGames и Poki: видео за помощь, показ между раскладами, облачная запись
 прогресса, пауза по сигналу площадки, язык игрока. Всё общение с площадкой идёт через один слой в `index.html`;
 на обычной странице он молчит.
 
@@ -68,6 +71,10 @@ npm start
   строкой `<script src="/sdk.js"></script>`.
 - `npm run build:vk` собирает `dist/uzorello-vk.zip`. В страницу встроены библиотека VK Bridge 3.1.0
   (`tools/vendor/`, лицензия MIT) и переходник `tools/sdk-vk.js`.
+- `npm run build:cg` собирает `dist/uzorello-cg.zip`. SDK v3 подключается с адреса площадки, переходник — `tools/sdk-cg.js`.
+  Ключ `--basic` собирает `dist/uzorello-cg-basic.zip` без рекламы.
+- `npm run build:poki` собирает `dist/uzorello-poki.zip`. SDK подключается с адреса Poki, переходник — `tools/sdk-poki.js`.
+  Других внешних запросов в этой сборке нет.
 - Из сборок площадок вырезаны запрос `offers.json`, отправка событий, загрузка `rate.js` и самообновление
   страницы: внешних запросов в них нет.
 - Ключ `--dev` кладёт рядом сборку с макетом площадки (`dist/yandex-dev`, `dist/vk-dev`) для проверки в браузере.
