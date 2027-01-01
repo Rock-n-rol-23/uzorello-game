@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Узорелло — найди пару</title>
-<meta name="tiles-build" content="be369f7 2026-12-31T20:48:33Z">
+<meta name="tiles-build" content="74775d9 2027-01-01T02:07:33Z">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -17,6 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4034'/%3E%3Crect x='13' y='11' width='38' height='44' rx='8' fill='%23BFA877'/%3E%3Crect x='13' y='8' width='38' height='43' rx='8' fill='%23F6EBD3'/%3E%3Cpath d='M32 14.5l5 9.5 9 5.5-9 5.5-5 9.5-5-9.5-9-5.5 9-5.5z' fill='%23B5532E'/%3E%3Ccircle cx='32' cy='29.5' r='4' fill='%23F6EBD3'/%3E%3C/svg%3E">
 <style>
 [data-theme="pech"] {
 --g-bg: #1F4034; --g-glow: #427A64; --g-seam: #142C24; --g-hi: #2E5747; --g-vig: #081510; --g-ink: #F6EBD3; --g-ink2: #DAE4D4;
@@ -218,7 +219,7 @@ padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-
 .scr button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 .scr button:focus-visible, .scr summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .scr svg { display: block; }
-.ad-on > :not(#ad) { pointer-events: none; }
+.ad-on > #stage, .ad-on > #scr { pointer-events: none; }
 #ad { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .86); color: #F6EBD3; font-family: var(--gf); }
 .ad-in { max-width: 420px; display: grid; gap: 14px; text-align: center; }
 .ad-in h2 { font-size: 22px; line-height: 1.2; } .ad-in p { font-size: 16px; line-height: 1.4; }
@@ -883,7 +884,9 @@ hardTwo: 'Трудный расклад. На полке только два м�
 migHold: 'Не хватает места, чтобы обновить запись прогресса. Прежняя запись цела. Нажмите сюда, чтобы повторить.', freeDeals: 'Свободные расклады',
 noHint: 'Без подсказок', noShelf: 'Без полки', noMix: 'Без перемешивания', total: 'Счёт', to2: 'До второй звезды', to3: 'До третьей звезды', kHard: 'Трудный расклад ×1,5', kTrial: 'Испытание ×2',
 free: 'Свободные расклады', now: 'Играете сейчас', nowShort: 'Сейчас', later: 'Ещё не открыт', starsT: 'Звёзды', sealsT: 'Печати мастера', marksT: 'Достижения', recsT: 'Рекорды', noRecs: 'Рекорды появятся после первой победы.', noRec: 'рекорда нет', fastT: 'Самые быстрые, по времени на пару', richT: 'Лучший счёт', allRecs: 'Все расклады', timeT: 'Время', tryT: 'Попытка', record: 'рекорд', trialT: 'Испытание', firstPiece: 'Первый узор панно',
-copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда'},
+copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда',
+setLang: 'Язык', shelf2: 'Если нужная плитка закрыта, отложите светлую на полку — потом соберёте пару.',
+funnelCopy: 'Скопировать аналитику', funnelCopied: 'Аналитика скопирована'},
 en: {deal: 'No. {n} · {name}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot', moreShort: 'Slot', mixFail: 'Shuffling didn’t work. The board is unchanged.', mixSame: 'Nothing to shuffle: the tiles would land the same way.',
 dataT: 'What the game stores', dataHereT: 'On this device', dataHere: 'Your progress, awards, settings and the deal in play are kept in this browser’s storage. Clearing the site data erases them.',
 dataSendT: 'What is sent', dataSendOn: 'The game sends records of what happens in the deals.', dataSendOff: 'Right now the game sends nothing: the records stay on this device. When sending is on, the items listed below are sent.',
@@ -939,7 +942,9 @@ hardTwo: 'Hard deal. The shelf has only two slots', hardOne: 'Trial. The shelf h
 migHold: 'Not enough space to update the progress record. The old record is safe. Tap here to try again.', freeDeals: 'Free deals',
 noHint: 'No hints', noShelf: 'No shelf', noMix: 'No shuffles', total: 'Score', to2: 'To the second star', to3: 'To the third star', kHard: 'Hard deal ×1.5', kTrial: 'Trial ×2',
 free: 'Free deals', now: 'Playing now', nowShort: 'Now', later: 'Not open yet', starsT: 'Stars', sealsT: 'Master seals', marksT: 'Achievements', recsT: 'Records', noRecs: 'Records will appear after your first win.', noRec: 'no record', fastT: 'Fastest, by time per pair', richT: 'Best score', allRecs: 'All deals', timeT: 'Time', tryT: 'Attempt', record: 'record', trialT: 'Trial', firstPiece: 'First panel tile',
-copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here'},
+copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here',
+setLang: 'Language', shelf2: 'If a tile is blocked, park a light tile on the shelf to match it later.',
+funnelCopy: 'Copy analytics', funnelCopied: 'Analytics copied'},
 };
 const WORDS = {
 ru: [['ромашка', 'ромашку', 'ромашкой', 'две ромашки', 'f'], ['ключ', 'ключ', 'ключом', 'два ключа', 'm'], ['тюльпан', 'тюльпан', 'тюльпаном', 'два тюльпана', 'm'], ['птица', 'птицу', 'птицей', 'двух птиц', 'f'],
@@ -1875,15 +1880,26 @@ return out;
 };
 const ascii = v => JSON.stringify(v).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const PORT = ['best', 'hard', 'pts', 'day', 'days', 'marks', 'next', 'tries', 'theme', 'table', 'decor', 'seen', 'name', 'items'];
-const exportPack = (x, date = '') => {
+const exportObj = (x, date = '') => {
 const pr = Object.fromEntries(PORT.map(k => [k, x.pr[k]])), main = x.main && x.main.mode === 'main' ? x.main : null;
 const ord = readOrders(x.orders && typeof x.orders === 'object' ? x.orders : {best: x.pr.day ? {[x.pr.day.d]: x.pr.day.p} : {}}), orders = {v: 1, best: ord.best, n: ord.n, parts: ord.parts, pick: ord.pick};
-const json = ascii({v: 3, at: date, pr, main, panno: x.panno || null, orders, set: x.set || {}});
+return {v: 3, at: date, pr, main, panno: x.panno || null, orders, set: x.set || {}};
+};
+const exportPack = (x, date = '') => {
+const json = ascii(exportObj(x, date));
 return 'UZ3.' + b64(json) + '.' + hashStr(json).toString(36);
+};
+const isObj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+const exportData = o => {
+if (!isObj(o) || o.v !== 3 || !isObj(o.pr)) return null;
+const pr = readProgress({...Object.fromEntries(PORT.map(k => [k, o.pr[k]])), v: 3, hard: isObj(o.pr.hard) || {}});
+if (!pr) return null;
+const main = isObj(o.main) && o.main.mode === 'main' && restoreGame(o.main) ? o.main : null;
+return {pr, main, panno: o.panno ? readPanno(o.panno) : null, orders: {...readOrders(o.orders), ids: {}}, set: isObj(o.set) || {}, at: isDate(o.at) ? o.at : ''};
 };
 const exportRead = str => {
 const raw = typeof str === 'string' ? str.trim() : '', t = /^UZ\d+\./.test(raw) ? raw.replace(/\s+/g, '') : raw, m = /^UZ(\d+)\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/.exec(t), bad = {ok: false, why: 'bad'};
-const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+const obj = isObj;
 if (!m) {
 if (/^UZ\d+\./.test(t) && +/^UZ(\d+)/.exec(t)[1] > 3) return {ok: false, why: 'version'};
 let o = null; try { o = JSON.parse(t); } catch (e) { o = null; }
@@ -1894,11 +1910,8 @@ if (+m[1] !== 3) return +m[1] > 3 ? {ok: false, why: 'version'} : bad;
 const json = unb64(m[2]);
 if (json == null || hashStr(json).toString(36) !== m[3]) return bad;
 let o = null; try { o = JSON.parse(json); } catch (e) { o = null; }
-if (!obj(o) || o.v !== 3 || !obj(o.pr)) return bad;
-const pr = readProgress({...Object.fromEntries(PORT.map(k => [k, o.pr[k]])), v: 3, hard: obj(o.pr.hard) || {}});
-if (!pr) return bad;
-const main = obj(o.main) && o.main.mode === 'main' && restoreGame(o.main) ? o.main : null;
-return {ok: true, data: {pr, main, panno: o.panno ? readPanno(o.panno) : null, orders: {...readOrders(o.orders), ids: {}}, set: obj(o.set) || {}, at: isDate(o.at) ? o.at : ''}};
+const data = exportData(o);
+return data ? {ok: true, data} : bad;
 };
 const mainDone = o => { try { const g = restoreGame(o); return !!g && cleared(g.state); } catch (e) { return false; } };
 const summary = x => { const pr = x.pr, pts = points(pr); return {wins: Object.keys(pr.best).length, stars: starsOf(pr), points: pts, rank: rankOf(pts), next: pr.next, seals: Object.keys(pr.hard).length, marks: Object.keys(pr.marks).length, pieces: x.panno ? x.panno.got.length : 0, days: pr.days, main: x.main && !mainDone(x.main) ? x.main.lvl : null}; };
@@ -1942,6 +1955,16 @@ if (!r.ok) return r;
 const clean = isClean(cur);
 return {ok: true, data: r.data, mine: summary(cur), theirs: summary(r.data), after: summary(importApply(cur, r.data)), clean, both: !clean && !!(cur.main && r.data.main)};
 };
+const RU_LANGS = ['ru', 'be', 'kk', 'kz', 'uk', 'ua', 'uz'];
+const langCode = v => (typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '');
+const langOf = ({url, saved, sdk, nav} = {}) => {
+for (const v of [url, saved]) if (v === 'ru' || v === 'en') return v;
+const s = langCode(sdk);
+if (s) return RU_LANGS.includes(s) ? 'ru' : 'en';
+return RU_LANGS.includes(langCode(Array.isArray(nav) ? nav[0] : nav)) ? 'ru' : 'en';
+};
+const FUNNEL = ['game_start', 'level_start', 'level_win', 'dead_end', 'ad_interstitial', 'ad_rewarded', 'workshop_upgrade'];
+const funnelAdd = (list, ev, max = 400) => (FUNNEL.includes(ev && ev.e) ? [...(Array.isArray(list) ? list.filter(q => q && typeof q === 'object' && FUNNEL.includes(q.e)) : []), ev].slice(-max) : Array.isArray(list) ? list : []);
 const dayIn = (t, off = 0) => (Math.abs(t) < 8e15 ? new Date(t + off * 6e4).toISOString().slice(0, 10) : null);
 const sourceOf = ({utm, ref, host} = {}) => {
 const clean = v => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
@@ -1994,17 +2017,20 @@ if (status >= 200 && status < 300) return {ack: true, drop: false, fails: 0, siz
 if (status === 400) return n > 1 ? {ack: false, drop: false, fails, size: Math.ceil(n / 2), wait: 0} : {ack: true, drop: true, fails, size: 100, wait: 0};
 return {ack: false, drop: false, fails: fails + 1, size, wait: holdFor(status, retryAfter, fails + 1)};
 };
-return {jot, jotCut, readLog, pvKey, hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
+const PUB = {jot, jotCut, readLog, pvKey, hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
 slotSaves, RULES_V, rulesOf, dayIn, sourceOf, isTester, expPick, newExps, readExps, expAssign, expFields, winFacts, batch, acked, backoff, holdFor, holdLeft, lapse, trimQueue, posKey, sendPlan,
 solve, judge, hint, retreat, leftPairs, why, fresh, shelfPairs, shelfPlan, coverTwin, where,
 FAMILY, snap, CHAPTERS, LAST, HOME, homeBox, THEMES_ON, THEME_VARS, THEMES, TILE_VARS, themeCSS, ART_V, ART_NEW, artOf, setArt, chapterOf, chapterName, chapterAt, NORM, score, starNeed, RANKS, MARKS, MARKS_ALL, marksOf, firstTryRun, perfect, perfectMiss, perfectN, PROGRESS_V, newProgress, readProgress, passUpTo, catchUp, noteTry, points, rankOf, starsOf, recordWin, verOf,
 pannoCell, chapterPanno, WS_STAGE, WS_STEPS, wsStepOf, wsEarned, wsFresh, wsSee, wsCatch, finDue, seeFin, giftTable, seeChapter, gifts, TABLES, tableOf, themeOf, setDecor, setTable, setTheme, NAMES, readName, nameOf, nameText, nameStep, setName, STAR_ITEMS, readItems, campStars, starGrant, migrateProgress, sameProgress, nearGoal, personal,
-SERIES_GOAL, seriesGoal, seriesMore, twoPairs, exportPack, exportRead, summary, isClean, mergeProgress, importApply, importPlan,
+SERIES_GOAL, seriesGoal, seriesMore, twoPairs, exportPack, exportRead, exportObj, exportData, summary, isClean, mergeProgress, importApply, importPlan,
+langOf, FUNNEL, funnelAdd,
 GEN, FACES, BASE_FACES, POOL, CH_SUB, chapterPool, poolAt, ORD_SILS, ORD_SIL0, ORD_FROM, orderSil, orderSilOf, orderKey, deckSil, MAP_V, mapSize: (ver = MAP_V) => { const q = table(ver); return [q.map.length, q.tail.length, q.first]; }, dealMap, mapLevel, mapFor, pilotLevel, helpRules, readHelp, helpLeft, lostNow, lostRead, lostNote, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ORD_V, ORD_ITEMS, orderKey, orderFaces, orderDeal, bonusKey, bonusDeal, newBonus, readBonus, bonusDay, bonusOpen, bonusCan, bonusLive, bonusOffer, bonusGrant, bonusStart, bonusDone, bonusHalt, bonusClear, readOffers, newOrders, readOrders, orderItem, orderWin, orderDebt, owedList, owedOf, orderSeed, orderView, setOrn, mergeOrders, orderAccess, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, dayWins, week, WORDS, SAY, say,
 TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
 SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
+return PUB;
 })();
-(() => {
+let PF = { on: false, here: false, pending: false, lang: '', init: () => Promise.resolve({ cloud: null }), play() {}, ready() {} };
+const GAME = boot => {
 'use strict';
 const P = PURE, {clamp} = P, TH = P.tileH;
 const r1 = n => Math.round(n * 10) / 10;
@@ -2024,6 +2050,7 @@ del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} },
 };
 })();
 const parse = raw => { try { return JSON.parse(raw); } catch (e) { return null; } };
+const CLD = { seen: null, fresh: null, got: '' };
 const FLAGS = { v3: '1', send: '1' };
 const EXPS = {
 ws: { ver: 1, on: false, arms: { a: 1, b: 1 }, off: 'b' },
@@ -2038,9 +2065,25 @@ for (const q of (qs.get('flags') || '').split(',')) { const [k, v] = q.split(':'
 let DEBUG = false;
 if (FLAGS.v3 === 'half' && !/^[ab]$/.test(LS.get('tiles-v3') || '')) LS.set('tiles-v3', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
 const V3 = FLAGS.v3 === 'half' ? LS.get('tiles-v3') === 'b' : FLAGS.v3 !== '0', VER = V3 ? 3 : 2, SEND = FLAGS.send !== '0';
-const LANG = qs.get('lang') === 'en' ? 'en' : 'ru';
-root.lang = LANG;
-document.title = P.TXT[LANG].game; stage.setAttribute('aria-label', P.TXT[LANG].game);
+const navLangs = () => (navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
+const langNow = () => P.langOf({ url: qs.get('lang'), saved: LS.get('tiles-lang'), sdk: PF.lang, nav: navLangs() });
+let LANG = langNow();
+function langPaint() { root.lang = LANG; document.title = P.TXT[LANG].game; stage.setAttribute('aria-label', P.TXT[LANG].game); }
+langPaint();
+function setLang(l, keep = true) {
+if (l !== 'ru' && l !== 'en') return;
+if (keep) { LS.set('tiles-lang', l); if (qs.has('lang') && qs.get('lang') !== l) { qs.set('lang', l); try { history.replaceState(null, '', location.pathname + '?' + String(qs) + location.hash); } catch (e) {} } }
+if (l === LANG) return;
+LANG = l; langPaint();
+{ const q = document.getElementById('live'); if (q) q.textContent = ''; }
+if (!view || !game) return;
+tip = null; tipOn = '';
+for (const el of els.values()) delete el.dataset.a;
+relayout();
+if (card) drawCard(false);
+if (scr && scr !== 'home') redrawScreen();
+if (keep) LOG.add('lang_set', { lang: l }, true);
+}
 function t(key, vars = {}) {
 const v = {...vars};
 if (v.n != null && v.moves == null) v.moves = LANG === 'ru' ? P.plural(v.n, ['ход', 'хода', 'ходов']) : v.n === 1 ? 'move' : 'moves';
@@ -2597,7 +2640,7 @@ return s;
 const icon = (name, x, y, s, cls) => `<use href="#i-${name}" class="${cls}" x="${r1(x)}" y="${r1(y)}" width="${s}" height="${s}"/>`;
 function badge(cx, cy, v, r = 12) {
 let s = `<circle class="bdg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="2"/>`;
-s += `<text class="bdg-t w7" x="${cx}" y="${r1(cy + r * .42)}" font-size="${r1(r * 1.25)}" text-anchor="middle">${v}</text>`;
+s += v === 'ad' ? `<path class="bdg-t" d="M${r1(cx - r * .3)} ${r1(cy - r * .46)}L${r1(cx + r * .5)} ${cy}L${r1(cx - r * .3)} ${r1(cy + r * .46)}z"/>` : `<text class="bdg-t w7" x="${cx}" y="${r1(cy + r * .42)}" font-size="${r1(r * 1.25)}" text-anchor="middle">${v}</text>`;
 return s;
 }
 const head = o => `<g class="btn ${o.cls || ''}" role="button" tabindex="0" aria-label="${o.aria || o.label}"${o.on == null ? '' : ` aria-pressed="${!!o.on}"`} data-act="${o.act}">`;
@@ -2664,7 +2707,7 @@ const xs = pos.map(c => c.x * T / 2 - c.z * dx), ys = pos.map(c => c.y * H / 2 -
 return { dx, dy, x0, y0, w: Math.max(...xs) + T + th - x0, h: Math.max(...ys) + H + th - y0 };
 }
 const helpBtns = () => {
-const q = limDemo || helpNow(), B = (act, k, label) => ({ act, icon: act, label, ...(q[k] != null ? { badge: q[k], aria: t('leftN', { label, n: q[k] }) } : {}) });
+const q = limDemo || helpNow(), B = (act, k, label) => ({ act, icon: act, label, ...(q[k] != null ? { badge: q[k], aria: t('leftN', { label, n: q[k] }) } : act !== 'undo' && !limDemo && needAd(act) ? { badge: 'ad', aria: adLabel(act + 'Ad') } : {}) });
 return [B('undo', 'r', t('undo')), B('hint', 'h', t('hint')), B('shuffle', 'f', t('shuffle'))];
 };
 const HD = '<g class="hd">';
@@ -2975,7 +3018,7 @@ const made = [
 { T: 20, fs: 14, lh: 17, gap: 7, top: 14, tfs: 19, bh: 44, pad: 10 },
 ].map(L => {
 const pw = Math.ceil(L.T * 2.26 + 10), ph = TH(L.T) + L.T * .13 + 4, tr = room - pw - 12, foot = low ? L.bh : 44 + 8 + 2 * L.bh + 8, avail = h - 21 - L.top - L.tfs - L.gap * 2 - foot - L.pad;
-const v4 = V3 && (!cur || P.rulesOf(cur) >= 4), ord = ORD && mode === 'day' && !!(cur && cur.ov), items = Array.from({ length: n }, (_, i) => { const rows = wrap(t('how' + (i + 1) + (ord && i === 4 ? 'o' : V3 && i === 4 ? 'v' : v4 && i === 3 ? 'v' : v4 && i === 7 ? 'v4' : '')), L.fs, tr), S = Math.min(L.T, Math.floor((room / 6 - 4) / 1.29)), ex = i === 8 ? Math.ceil(TH(S) + .29 * S + 6) : 0; return { i, tk: 'how' + (i + 1) + (ord && i === 4 ? 'oT' : 'T'), rows, S, ex, h: Math.max(ph, L.lh + 2 + rows.length * L.lh) + ex }; }), pages = [[]];
+const v4 = V3 && (!cur || P.rulesOf(cur) >= 4), ord = ORD && mode === 'day' && !!(cur && cur.ov), items = Array.from({ length: n }, (_, i) => { const rows = wrap(t('how' + (i + 1) + (ord && i === 4 ? 'o' : V3 && i === 4 ? (PF.on ? 'a' : 'v') : v4 && i === 3 ? 'v' : v4 && i === 7 ? 'v4' : '')), L.fs, tr), S = Math.min(L.T, Math.floor((room / 6 - 4) / 1.29)), ex = i === 8 ? Math.ceil(TH(S) + .29 * S + 6) : 0; return { i, tk: 'how' + (i + 1) + (ord && i === 4 ? 'oT' : 'T'), rows, S, ex, h: Math.max(ph, L.lh + 2 + rows.length * L.lh) + ex }; }), pages = [[]];
 let used = 0;
 for (const it of items) { const q = pages[pages.length - 1], add = it.h + (q.length ? L.gap : 0); if (q.length && used + add > avail) { pages.push([it]); used = it.h; } else { q.push(it); used += add; } }
 const body = Math.max(...pages.map(q => q.reduce((a, it) => a + it.h, 0) + (q.length - 1) * L.gap));
@@ -3029,20 +3072,22 @@ let noMix = null, mixSame = false;
 function cardSpec(kind, st, res) {
 const A = (key, act, cls) => ({ label: t(key), act, cls }), T1 = s => ({ k: 'text', s }), got = panno.got.map(g => g.m);
 const hq = limDemo || helpNow(), ret = hq.r !== 0, cost = hq.r > 0 ? [T1(t('retCost', { m: hq.r - 1 }))] : hq.r === 0 ? [T1(t('retNone'))] : [];
-const slot = (kind === 'stuck' || kind === 'dead') && third(st), mix = noMix === st || hq.f === 0 ? [] : [A('shuffle', 'shuffleDo')];
-if (kind === 'stuck') return { title: t('stuck'), blocks: [T1(t(noMix === st ? (mixSame ? 'mixSame' : 'mixFail') : 'stuckWhy')), ...(st.prev ? cost : [])], acts: [...(st.prev && ret ? [A('stuckUndo', 'undo')] : []), ...(slot ? [A('more', 'moreDo')] : []), ...mix, ...(!slot || !mix.length ? [A('restart', 'restart')] : [])].map(a => (a.act === 'restart' && sure ? { ...a, label: t('sure') } : a)) };
-if (kind === 'dead' && slot) { const n = P.retreat(st); return { blocks: [{ k: 'big', s: t('deadMore').replace(/([.?!]) /g, '$1\n') }, ...(n ? cost : [])], acts: [A('moreDo', 'moreDo'), ...(n && ret ? [{ label: t('backN', { n }), act: 'back' }] : []), A('goOn', 'goon')] }; }
-if (kind === 'dead') { const n = P.retreat(st), go = n && ret; return { blocks: [{ k: 'big', s: (go ? t('dead', { n }) : t(mix.length ? 'deadEnd' : 'deadNo')).replace(/([.?!]) /g, '$1\n') }, ...(n ? cost : [])], acts: go ? [A('back', 'back'), A('goOn', 'goon')] : [...mix, { label: t(sure ? 'sure' : 'restart'), act: 'restart' }, A('goOn', 'goon')] }; }
+const adS = needAd('slot'), adF = needAd('shuffle'), adN = adS || adF || kind === 'askHint' ? { k: 'note', s: t('adNote') } : null;
+const slot = (kind === 'stuck' || kind === 'dead') && third(st), mix = noMix === st || hq.f === 0 ? [] : [A(adF ? 'shuffleAd' : 'shuffle', 'shuffleDo')];
+if (kind === 'stuck') return { title: t('stuck'), blocks: [T1(t(noMix === st ? (mixSame ? 'mixSame' : 'mixFail') : 'stuckWhy')), ...(st.prev ? cost : []), ...((slot && adS) || (mix.length && adF) ? [adN] : [])], acts: [...(st.prev && ret ? [A('stuckUndo', 'undo')] : []), ...(slot ? [A(adS ? 'moreAd' : 'more', 'moreDo')] : []), ...mix, ...(!slot || !mix.length ? [A('restart', 'restart')] : [])].map(a => (a.act === 'restart' && sure ? { ...a, label: t('sure') } : a)) };
+if (kind === 'dead' && slot) { const n = P.retreat(st); return { blocks: [{ k: 'big', s: t('deadMore').replace(/([.?!]) /g, '$1\n') }, ...(n ? cost : []), ...(adS ? [adN] : [])], acts: [A(adS ? 'moreAd' : 'moreDo', 'moreDo'), ...(n && ret ? [{ label: t('backN', { n }), act: 'back' }] : []), A('goOn', 'goon')] }; }
+if (kind === 'dead') { const n = P.retreat(st), go = n && ret; return { blocks: [{ k: 'big', s: (go ? t('dead', { n }) : t(mix.length ? 'deadEnd' : 'deadNo')).replace(/([.?!]) /g, '$1\n') }, ...(n ? cost : []), ...(!go && mix.length && adF ? [adN] : [])], acts: go ? [A('back', 'back'), A('goOn', 'goon')] : [...mix, { label: t(sure ? 'sure' : 'restart'), act: 'restart' }, A('goOn', 'goon')] }; }
 if (kind === 'lost') { const two = limDemo ? !!limDemo.two : P.lostRead(learn.lost, no()) >= 2; return { title: t('lostT'), blocks: [T1(t(P.stuck(st) ? 'lostStuck' : 'lostDead')), ...(two ? [T1(t('easyWhy'))] : [])], acts: two ? [A('lostUsual', 'lostAgain'), A('easyGo', 'easyGo'), A('home', 'home')] : [A('lostAgain', 'lostAgain'), A('home', 'home')] }; }
-if (kind === 'askMore') return { title: t('more'), blocks: [T1(t(V3 ? 'how5v' : 'how5'))], acts: [A('moreDo', 'moreDo'), A('notNow', 'close')] };
-if (kind === 'askShuffle') return { title: t('shuffle'), blocks: [T1(t('how6'))], acts: [A('shuffle', 'shuffleDo'), A('notNow', 'close')] };
+if (kind === 'askMore') return { title: t('more'), blocks: adS ? [T1(t('how5a')), adN] : [T1(t(V3 ? 'how5v' : 'how5'))], acts: [A(adS ? 'moreAd' : 'moreDo', 'moreDo'), A('notNow', 'close')] };
+if (kind === 'askShuffle') return { title: t('shuffle'), blocks: adF ? [T1(t('shuffleAdWhy')), adN] : [T1(t('how6'))], acts: [A(adF ? 'shuffleAd' : 'shuffle', 'shuffleDo'), A('notNow', 'close')] };
+if (kind === 'askHint') return { title: t('hint'), blocks: [T1(t('hintAdWhy')), adN], acts: [A('hintAd', 'hintDo'), A('notNow', 'close')] };
 if (kind === 'bad') return { blocks: [{ k: 'big', s: t('bad').replace(/([.?!]) /g, '$1\n') }], acts: [A('retry', 'retry'), A('fresh', 'fresh'), ...(held.mode === 'day' ? [{ label: say('toDeal', { n: lvl }), act: 'exit' }] : [])] };
 if (kind === 'order') {
 const d = utcDay(), v = P.orderView(orders, d), b = orderGame(), old = !!b && b.c.date !== d && !!b.state.prev, on = !!b && b.c.date === d && !!b.state.prev, od = !!oldDayGame();
 const line = (od ? t('ordOld') + ' ' : '') + (sharedDay && sharedDay !== d ? t(sharedDay > d ? 'ordLinkNew' : 'ordLink', { d: sharedDay.slice(0, 4) === d.slice(0, 4) ? day2(sharedDay).slice(0, 5) : day2(sharedDay) }) + ' ' : '') + (v.won ? t(v.open ? 'ordFree' : 'ordWonToday') + ' ' + t('ordBest', { n: v.best }) : v.reward === 'part' ? t('ordGive') : t('ordFree'));
 const pick = v.open ? { labels: [t('orn1'), t('orn2')], acts: ['orn1', 'orn2'], on: v.pick - 1 } : null, val = say('of', { n: v.parts, of: v.of });
 return { title: t('order'), blocks: [{ k: 'ws', parts: { n: v.parts, of: v.of }, at: front(), cap: t('ordFrame') + ': ' + val, name: t('ordFrame'), val, line, pick, label: t('ordScene'), alt: { k: 'text', s: t('ordFrame') + ': ' + val + '\n' + line }, opt: 3 }, RT.on && !v.won && !old ? { k: 'note', s: t('rateRule'), opt: 1 } : null],
-acts: [old ? { label: t('ordCont', { d: day2(b.c.date).slice(0, 5) }), act: 'orderGo' } : A(on ? 'ordResume' : v.won ? 'ordAgain' : 'ordStart', od ? 'orderNew' : 'orderGo'), ...(old ? [A('ordToday', 'orderNew')] : od ? [A('ordOldGo', 'dayOld')] : []), ...(demoBonus || P.bonusOpen(bonus) ? bonusBtn() : []), ...(navigator.share || navigator.clipboard ? [A(copied ? 'linkCopied' : 'share', 'share')] : []), ...(RT.isOpen(d) ? [A('boardB', 'rank')] : []), A(game && P.cleared(game) ? 'back' : 'toGame', 'close')] };
+acts: [old ? { label: t('ordCont', { d: day2(b.c.date).slice(0, 5) }), act: 'orderGo' } : A(on ? 'ordResume' : v.won ? 'ordAgain' : 'ordStart', od ? 'orderNew' : 'orderGo'), ...(old ? [A('ordToday', 'orderNew')] : od ? [A('ordOldGo', 'dayOld')] : []), ...(demoBonus || P.bonusOpen(bonus) ? bonusBtn() : []), ...(!PF.here && (navigator.share || navigator.clipboard) ? [A(copied ? 'linkCopied' : 'share', 'share')] : []), ...(RT.isOpen(d) ? [A('boardB', 'rank')] : []), A(game && P.cleared(game) ? 'back' : 'toGame', 'close')] };
 }
 if (kind === 'orderSwap') { const b = orderGame(), od = !!oldDayGame(); return { title: t('order'), blocks: [T1(od ? t('ordSwapOld') : t('ordSwap', { d: b ? day2(b.c.date).slice(0, 5) : '' }))], acts: [A(od ? 'ordStart' : 'ordToday', 'orderSwapDo'), ...(od ? [A('ordOldGo', 'dayOld')] : b ? [{ label: t('ordCont', { d: day2(b.c.date).slice(0, 5) }), act: 'orderGo' }] : []), A('cancel', 'orderBack')] }; }
 if (kind === 'panno') {
@@ -3084,7 +3129,7 @@ const o = q.ord || {}, d = utcDay(), v = P.orderView(orders, d), val = say('of',
 const line = pick ? t('ordReady') : v.open ? t('ordFree') : o.part ? t(v.of - v.parts === 1 ? 'ordLeft1' : 'ordLeft2') : t('ordWonToday');
 const rate = RT.line(res.id);
 return { title: t('ordDone'), row: true, home: true, blocks: [{ k: 'ws', parts: { n: v.parts, of: v.of, fresh: o.part || 0 }, at: front(), cap: t('ordFrame') + ': ' + val, name: t('ordFrame'), val, line, pick, label: t('ordScene'), alt: { k: 'text', s: t('ordFrame') + ': ' + val + '\n' + line }, opt: 3 },
-{ k: 'stars', n: sc.stars, opt: 2 }, { k: 'big', s: say('score', { n: sc.total }) + ' · ' + clockText(sc.sec) }, rate ? { k: 'note', s: rate } : null, news && { ...news, opt: 1 }, lost], acts: [{ label: say('toDeal', { n: lvl }), act: 'exit' }, ...bonusBtn(), ...(RT.isOpen(d) ? [A('boardB', 'rank')] : []), A(cur.date === d ? 'ordAgain' : 'ordNewDay', 'orderRe'), ...retry] };
+{ k: 'stars', n: sc.stars, opt: 2 }, { k: 'big', s: say('score', { n: sc.total }) + ' · ' + clockText(sc.sec) }, rate ? { k: 'note', s: rate } : null, bonusAdNote(), news && { ...news, opt: 1 }, lost], acts: [{ label: say('toDeal', { n: lvl }), act: 'exit' }, ...bonusBtn(), ...(RT.isOpen(d) ? [A('boardB', 'rank')] : []), A(cur.date === d ? 'ordAgain' : 'ordNewDay', 'orderRe'), ...retry] };
 }
 if (day) {
 const m = res.m, k = res.n, more = ORD ? T1(t('dayOldWin')) : k < P.ORDER.length ? T1(say('tomorrow', { b: P.ORDER[k] })) : m != null ? T1(t('edgeTip')) : null;
@@ -3170,7 +3215,7 @@ return scrHead(t('awards')) + `<div class="scr-in">${sum}${rank}${signs}${seals}
 }
 function dataHTML() {
 const sect = (name, ...ps) => `<section class="sec"><div class="sec-h"><h3>${name}</h3></div>${ps.map(p => `<p class="say">${p}</p>`).join('')}</section>`, sends = !!(SINK && SEND), uid = LS.get('tiles-uid');
-return scrHead(t('dataT')) + `<div class="scr-in told">${sect(t('dataHereT'), t('dataHere'))}${sect(t('dataSendT'), t(sends ? 'dataSendOn' : 'dataSendOff'), t('dataWhat'), t('dataNot'), ...(RT.on ? [t('dataRate')] : []))}${sect(t('dataWhyT'), t('dataWhy'))}${sect(t('dataKeepT'), t('dataKeep'))}${sect(t('dataIdT'), t('dataId'), uid ? `${t('dataYour')} <code>${uid}</code>` : '')}<button class="wide-b" data-scr="close">${t('toGame')}</button></div>`;
+return scrHead(t('dataT')) + `<div class="scr-in told">${sect(t('dataHereT'), t('dataHere'), ...(PF.on ? [t('cloudOn')] : []))}${sect(t('dataSendT'), t(sends ? 'dataSendOn' : 'dataSendOff'), t('dataWhat'), t('dataNot'), ...(RT.on ? [t('dataRate')] : []))}${sect(t('dataWhyT'), t('dataWhy'))}${sect(t('dataKeepT'), t('dataKeep'))}${sect(t('dataIdT'), t('dataId'), uid ? `${t('dataYour')} <code>${uid}</code>` : '')}<button class="wide-b" data-scr="close">${t('toGame')}</button></div>`;
 }
 const WSF = new Map();
 let wsTries = 0, wsTimer = 0, wsWant = null, wsAgain = false, wsFor = '';
@@ -3285,9 +3330,11 @@ const game1 = [B(t(SND.on() ? 'soundOn' : 'soundOff'), 'sound', ` aria-pressed="
 const look1 = [...(th.length > 1 ? [B(t(bright ? 'brightOn' : 'brightOff'), 'bright', ` aria-pressed="${bright}"`), B(t('themeBtn', { a: prog.theme === 'auto' || i < 0 ? t('themeAuto') : chapName(i) }), 'theme')] : []), ...(prog.best[5] ? [B(curtName(), 'curt')] : []), ...(ordFrame().gold >= 3 ? [B(t('ornBtn', { a: t('orn' + ordFrame().orn).toLowerCase() }), 'orn')] : [])];
 const tbs = tablesOpen(prog), who1 = V3 ? [B(t('nameBtn', { a: P.nameText(P.nameOf(prog, LS.get('tiles-uid') || ''), LANG) }), 'name')] : [];
 if (tbs.length > 1) look1.push(B(t('tableBtn', { a: say('table', { id: tableFor(prog) }) }), 'table'));
-const data1 = [B(t('dataT'), 'data'), B(t('move'), 'move'), ...(LOG.on ? [B(t(copied ? 'copied' : 'copyLog'), 'copyLog')] : [])];
+const data1 = [B(t('dataT'), 'data'), ...(PF.here ? [] : [B(t('move'), 'move')]), ...(LOG.on ? [B(t(copied ? 'copied' : 'copyLog'), 'copyLog')] : []), ...(FUN.on ? [B(t(funCopied ? 'funnelCopied' : 'funnelCopy'), 'copyFun')] : [])];
+const lang1 = [`<div class="mv-row lang-row">${[['ru', 'Русский'], ['en', 'English']].map(([l, name]) => `<button class="wide-b" data-scr="lang" data-v="${l}" lang="${l}" aria-pressed="${LANG === l}">${name}</button>`).join('')}</div>`];
+let buy1 = [];
 const sect = (name, list) => (list.length ? `<section class="sec"><div class="sec-h"><h3>${name}</h3></div><div class="set-l">${list.join('')}</div></section>` : '');
-return scrHead(t('settings')) + `<div class="scr-in">${sect(t('setGame'), game1)}${sect(t('setLook'), look1)}${sect(t('setWho'), who1)}${sect(t('setData'), data1)}<p class="set-foot">${t('trial') + (BUILD ? ' ' + BUILD : '')}</p></div>`;
+return scrHead(t('settings')) + `<div class="scr-in">${sect(t('setGame'), game1)}${sect(t('setLang'), lang1)}${sect(t('setLook'), look1)}${sect(t('setWho'), who1)}${sect(t('setBuy'), buy1)}${sect(t('setData'), data1)}<p class="set-foot">${(PF.on ? t('cloudOn') : t('trial')) + (BUILD ? ' ' + BUILD : '')}</p></div>`;
 }
 function nameHTML() {
 const v = P.nameOf(prog, LS.get('tiles-uid') || ''), L = P.NAMES[LANG], B = (a, key, val) => `<button class="wide-b" data-scr="${a}">${t(key, { a: val })}</button>`;
@@ -3395,7 +3442,9 @@ else if (a === 'look') { look = look === 'meet' ? 'spark' : 'meet'; LS.set('tile
 else if (a === 'bright') { bright = !bright; LS.set('tiles-bright', bright ? 'on' : 'off'); applyTheme(); LOG.add('theme_set', { theme: bright ? 'bright' : 'plain', from: 'settings' }); }
 else if (a === 'theme') { const l = ['auto', ...themesOpen()], to = l[(l.indexOf(prog.theme) + 1) % l.length]; readProg(); prog = P.setTheme(prog, to); saveProg(); applyTheme(); LOG.add('theme_set', { theme: to, from: 'settings' }); }
 else if (a === 'copyLog') { LOG.flush(); navigator.clipboard.writeText(LS.get('tiles-log') || '[]').then(() => { copied = true; redrawScreen(); }).catch(() => {}); return; }
-if (['sound', 'time', 'look', 'bright', 'theme'].includes(a)) return redrawScreen();
+else if (a === 'copyFun') { try { navigator.clipboard.writeText(FUN.dump()).then(() => { funCopied = true; redrawScreen(); }, () => {}); } catch (e) {} return; }
+else if (a === 'lang') return setLang(b.dataset.v);
+if (['sound', 'time', 'look', 'bright', 'theme'].includes(a)) { cloudPush(); return redrawScreen(); }
 }
 if (['path', 'awards', 'settings', 'data', 'move', 'name', 'table', 'rank'].includes(a) && a !== was) {
 scrY[was] = $scr.scrollTop; trail.push(was); trailF.push(a); LOG.add('nav', { to: a, ...(b.classList.contains('ws-hot') ? { by: 'scene' } : {}) }); openScreen(a);
@@ -3446,7 +3495,7 @@ let sureAll = false;
 let passing = null;
 let dealt = -1e4;
 let sure = 0;
-const menuCard = () => ['rules', 'settings', 'menu', 'panno', 'order', 'orderSwap', 'askMore', 'askShuffle'].includes(card);
+const menuCard = () => ['rules', 'settings', 'menu', 'panno', 'order', 'orderSwap', 'askMore', 'askShuffle', 'askHint'].includes(card);
 let skipDead = false;
 let limit = 3000;
 const THINK = 30;
@@ -3539,8 +3588,8 @@ let orders = loadOrders(), shownUtc = '', sharedDay = '';
 function loadBonus() { const raw = LS.get('tiles-bonus'); return P.readBonus(raw == null ? null : parse(raw) || 0); }
 let bonus = loadBonus(), OFFERS = P.readOffers(null), demoBonus = null;
 const saveBonus = () => LS.set('tiles-bonus', JSON.stringify(bonus));
-const offerSwitch = k => FORCE.offers === 'on' || OFFERS[k];
-const bonusLive = () => EXPS.bonus.on || FORCE.bonus != null;
+const offerSwitch = k => FORCE.offers === 'on' || (PF.on && k === 'video') || OFFERS[k];
+const bonusLive = () => PF.on || EXPS.bonus.on || FORCE.bonus != null;
 function bonusDayNote() { if (bonusLive() && mode !== 'train' && bonus.days.length < 2) { const q = P.bonusDay(bonus, utcDay()); if (q !== bonus) { bonus = q; saveBonus(); } } }
 function bonusBtn() {
 if (demoBonus) return [{ label: t(demoBonus === 'cont' ? 'bonusCont' : 'bonusGo'), act: 'bonus' }];
@@ -3549,9 +3598,9 @@ if (P.bonusOpen(bonus)) return [{ label: t(bonus.st === 'started' ? 'bonusCont' 
 if (!P.bonusLive(bonus, utcDay())) return [];
 return bonusSrc() === 'video' ? (videoCan() ? [{ label: t('bonusVideo'), act: 'bonus' }] : []) : offerSwitch('bonus') ? [{ label: t('bonusGo'), act: 'bonus' }] : [];
 }
-const bonusSrc = () => (EXP.get('bonus') === 'v' ? 'video' : 'free');
+const bonusSrc = () => (PF.on || EXP.get('bonus') === 'v' ? 'video' : 'free');
 let adOn = false;
-const ADS = (() => {
+const ADS_TEST = (() => {
 const kind = FORCE.ads || '';
 if (!/^(test|twice)$/.test(kind)) return null;
 return {
@@ -3572,36 +3621,53 @@ document.body.appendChild(box); on.open(); box.querySelector('button').focus();
 },
 };
 })();
-const videoCan = () => offerSwitch('video') && !!ADS && ADS.ready();
+let ADS_PF = null;
+const adsNow = () => ADS_TEST || (FORCE.ads === 'none' || !PF.on ? null : ADS_PF);
+const videoCan = () => offerSwitch('video') && !!adsNow() && adsNow().ready();
+const HOLD = new Set();
+let softP = false;
+function setHold(why, v) { if (v) HOLD.add(why); else HOLD.delete(why); if ((HOLD.size > 0) !== adOn) adHold(HOLD.size > 0); }
 function adHold(v) {
-adOn = v; SND.hush(v); document.body.classList.toggle('ad-on', v);
-for (const e of document.body.children) if (e.id !== 'ad' && e.id !== 'live' && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE') { if (v) { e.setAttribute('inert', ''); e.setAttribute('aria-hidden', 'true'); } else { e.removeAttribute('inert'); e.removeAttribute('aria-hidden'); } }
+if (v) tick();
+adOn = v; SND.hush(v || softP); document.body.classList.toggle('ad-on', v);
+for (const e of [stage, $scr]) { if (v) { e.setAttribute('inert', ''); e.setAttribute('aria-hidden', 'true'); } else { e.removeAttribute('inert'); e.removeAttribute('aria-hidden'); } }
+if (!v) {
+lastAct = Date.now();
+if (scr) stage.setAttribute('inert', '');
+else if (kb) { const b = card ? $card.querySelector('.btn.pri') : els.get(foc); if (b) b.focus({ preventScroll: true }); }
 }
+syncPlay();
+}
+function softPause(v) { if (softP === v) return; if (v) tick(); softP = v; SND.hush(adOn || softP); if (!v) lastAct = Date.now(); syncPlay(); }
+function syncPlay() { if (PF.on || PF.pending) PF.play(!!game && !held && !card && !scr && !adOn && !softP && !passing && !document.hidden && !P.cleared(game)); }
+const ownNode = n => !(n instanceof Node) || n === document || n === root || n === document.body || stage.contains(n) || $scr.contains(n) || (n instanceof Element && (n.id === 'safe' || n.id === 'live'));
 for (const k of ['pointerdown', 'pointerup', 'mousedown', 'click', 'keydown', 'keyup', 'touchstart']) document.addEventListener(k, e => {
+if (softP && !adOn && (k === 'pointerdown' || k === 'keydown') && ownNode(e.target)) softPause(false);
 if (!adOn) return;
-const box = document.getElementById('ad'), inside = box && e.target instanceof Node && box.contains(e.target);
+const box = document.getElementById('ad'), inside = (box && e.target instanceof Node && box.contains(e.target)) || !ownNode(e.target);
 if (k === 'keydown' && e.key === 'Tab' && box) { const l = [...box.querySelectorAll('button')], i = l.indexOf(document.activeElement); e.preventDefault(); e.stopPropagation(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); return; }
 if (!inside) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }
 else if (k === 'mousedown' && !(e.target.closest && e.target.closest('button'))) e.preventDefault();
 }, true);
 function videoGo() {
 if (adOn) return;
-const id = bonus.id, back = document.activeElement;
+const id = bonus.id, back = document.activeElement, ads = adsNow();
 if (!videoCan()) { if (card) drawCard(false); return setTip({ k: 'day', text: t('bonusNo') }); }
 let got = false, ended = false;
 const end = bad => {
-if (ended) return; ended = true; adHold(false);
+if (ended) return; ended = true; setHold('req', false);
 LOG.add(bad ? 'ad_error' : 'ad_close', { offer: id, reward: got });
+FUN.add('ad_rewarded', { place: 'bonus', outcome: got ? 'rewarded' : bad ? 'error' : 'closed' }); if (got) rewAt = Date.now();
 bonus = loadBonus();
 if (got && bonus.st === 'granted') return bonusBegin(utcDay());
 if (card) drawCard(false);
 if (back && back.isConnected && back.focus) back.focus();
 setTip({ k: 'day', text: t(bad ? 'adErr' : 'adNo') });
 };
-LOG.add('ad_request', { offer: id, provider: ADS.name });
-adHold(true);
+LOG.add('ad_request', { offer: id, provider: ads.name });
+setHold('req', true);
 try {
-ADS.show({
+ads.show({
 open: () => LOG.add('ad_open', { offer: id }),
 reward: key => {
 bonus = loadBonus();
@@ -3620,7 +3686,7 @@ if (!ORD || mode !== 'day' || !cur.ov || cur.bn || held) return;
 bonus = loadBonus();
 const d = utcDay();
 if (!P.bonusCan(bonus, { date: d, won: true, on: offerSwitch('bonus') || videoCan() })) return;
-const g = EXP.get('bonus'), src = g === 'v' ? 'video' : g === 'b' ? 'free' : '';
+const g = PF.on ? 'v' : EXP.get('bonus'), src = g === 'v' ? 'video' : g === 'b' ? 'free' : '';
 if (!src || !(src === 'video' ? videoCan() : offerSwitch('bonus'))) return;
 const q = P.bonusOffer(bonus, newId(), d);
 if (q === bonus) return;
@@ -3650,8 +3716,12 @@ begin({ mode: 'day', id: newId(), deck: q.deck, sil: 1, date: d, m: 0, ov: 1, bn
 if (fresh && !fails.game) { bonus = P.bonusStart(bonus, bonus.id, d); saveBonus(); }
 tried(d); LOG.add('bonus_start', { offer: bonus.id, source: bonus.src || 'free', again: !fresh }); LOG.add('board_start', { first: fresh, tries: tries(), bonus: 1 });
 }
+const adLabel = key => t(key).replace(/\s*\u25B6\uFE0E/, '');
+let bonusAdNote = () => null;
+let needAd = () => false, adMarks = () => {}, helpVideo = (place, go) => go(), between = go => go(), noAds = () => false, shopLoad = () => {}, buyNoAds = () => {}, cloudRec = () => null, cloudPush = () => {}, helpKeep = () => {}, helpDrop = () => {};
+let funCopied = false;
 function fetchOffers() {
-if (!ORD || !bonusLive() || !/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
+if (PF.on || PF.pending || !ORD || !bonusLive() || !/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
 const done = o => { OFFERS = P.readOffers(o); const q = P.bonusClear(bonus = loadBonus(), OFFERS.clear); if (q !== bonus) { bonus = q; saveBonus(); } };
 try { fetch('offers.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(done, () => done(null)); } catch (e) { done(null); }
 }
@@ -3659,7 +3729,8 @@ const saveOrders = () => wrote(LS.set('tiles-orders', JSON.stringify(orders)), '
 const ordFrame = () => (ORD ? { gold: (orders.parts.frame || []).length, orn: orders.pick.frame || 0 } : { gold: 0, orn: 0 });
 let SINK = '';
 let RATE = '';
-const OUT = (() => {
+let OUT = { send() {}, add() {} };
+OUT = (() => {
 let going = false, fails = 0, size = 100, hold = 0, timer = 0;
 const read = () => { const o = parse(LS.get('tiles-outbox')); return Array.isArray(o) ? o.filter(e => e && typeof e === 'object' && e.id) : []; }, write = l => LS.set('tiles-outbox', JSON.stringify(P.trimQueue(l, 2000)));
 const later = ms => { clearTimeout(timer); timer = setTimeout(() => { if (!document.hidden) send(); }, Math.max(0, ms) + 50); };
@@ -3689,12 +3760,36 @@ const rateLoad = () => {
 if (!RATE || RT.on || rateLoad.go) return;
 rateLoad.go = 1;
 const el = document.createElement('script'); el.src = 'rate.js' + (BUILD ? '?' + BUILD : ''); el.onerror = () => { rateLoad.go = 0; el.remove(); };
-el.onload = () => { RT = (window.tilesRate && window.tilesRate({ RATE, BUILD, wait: RT.wait, P, LS, parse, t, say, LANG, trail, utcDay, clockText, scrHead, redrawScreen, drawCard, live: () => ({ scr, card, cardAt, prog }) })) || RT; };
+el.onload = () => { RT = (window.tilesRate && window.tilesRate({ RATE, BUILD, wait: RT.wait, P, LS, parse, t, say, get LANG() { return LANG; }, trail, utcDay, clockText, scrHead, redrawScreen, drawCard, live: () => ({ scr, card, cardAt, prog }) })) || RT; };
 document.head.append(el);
 };
 rateLoad(); addEventListener('online', rateLoad);
 const jot = (k, ...a) => { if (cur && cur.lg) { tick(); cur.lg = P.jot(cur.lg, cur.ms || 0, k, ...a); } };
 const rateWon = sc => { if (RATE && cur.lg) RT.won(sc, cur, game, mode, no()); };
+const FUN = (() => {
+const KEY = 'uzorello-funnel', on = qs.get('analytics') === '1';
+const read = () => { const o = parse(LS.get(KEY)); return Array.isArray(o) ? o : []; };
+let goal = () => {};
+const put = (e, x) => { LS.set(KEY, JSON.stringify(P.funnelAdd(read(), { e, t: Date.now(), ...x }))); goal(e, x); };
+let begun = false;
+function add(e, x = {}) {
+if (!begun) { begun = true; put('game_start', { platform: PF.on ? 'platform' : 'web', lang: LANG }); }
+if (e === 'game_start' || mode === 'train') return;
+put(e, x);
+}
+const at = () => (mode === 'day' ? { n: 0, mode: cur && cur.bn ? 'bonus' : 'day' } : { n: no(), ...(mode === 'again' ? { mode: 'again' } : {}) });
+const dump = () => JSON.stringify({ v: 1, build: BUILD || 'dev', platform: PF.on ? 'platform' : 'web', lang: LANG, events: read() });
+if (on) window.uzorelloFunnel = dump;
+return {
+on, add, dump,
+note(e, x) {
+if (e === 'board_start') add('level_start', { ...at(), tries: x.tries || 1 });
+else if (e === 'board_win') add('level_win', { ...at(), stars: x.stars || 0, sec: x.sec != null ? x.sec : Math.round((x.ms || 0) / 1000), hints: x.hints || 0, shuffles: x.shuffles || 0, shelf_used: (x.shelf || 0) > 0 });
+else if (e === 'dead_end') add('dead_end', at());
+else if (e === 'ws_step') add('workshop_upgrade', { step: x.step });
+},
+};
+})();
 const LOG = (() => {
 let pend = [], timer = 0;
 const on = qs.has('log');
@@ -3716,6 +3811,7 @@ LS.set('tiles-seen', String(now)); OUT.send();
 },
 add(e, x = {}, bare = false) {
 if (mode === 'train' && e !== 'session_start' && e !== 'first_open') return;
+FUN.note(e, x);
 if (!LS.get('tiles-uid')) { LS.set('tiles-uid', newId()); this.add('first_open', { lang: LANG, tz: EXP.tz() }, true); }
 const now = Date.now(), inGame = !bare && !!(cur && game);
 pend.push({ e, id: newId(), u: LS.get('tiles-uid'), d: EXP.date(now), t: now, v: BUILD || 'dev', g: (V3 ? 'v3' : 'v2' + towers()) + (pannoOn ? '+panno' : ''), ...EXP.fields(), source: EXP.source(), platform: 'web',
@@ -3861,6 +3957,7 @@ if (bad && !fails[what]) LOG.add('save_error', { at: { game: 'ход', panno: '�
 fails[what] = bad;
 if (!saveBad()) hushed = false;
 if (was || bad) drawTip();
+if (ok) cloudPush();
 }
 function credit() {
 if (!cur || mode === 'train' || (result && result.id === cur.id)) return;
@@ -3876,7 +3973,7 @@ const v3 = V3 ? noteWin(all, fresh) : null;
 if (fresh && v3 && v3.sc && !v3.bonus) rateWon(v3.sc);
 if (!V3 && P.isHard(cur) && !progressRec().hard[lvl]) { dueSeals[lvl] = today(); saveSeals(); if (fresh) LOG.add('reward_granted', { kind: 'master' }); }
 result = { m: null, n: panno.got.length, ...r, id: cur.id, fresh, v3 };
-if (fresh) learnt(wonAs, cur.id);
+if (fresh) { learnt(wonAs, cur.id); helpDrop(); }
 if (fresh && !(r && r.again)) { if (cur.multi) partWin(P.partResult(game, cur)); LOG.add('board_win', { ...P.winFacts(all, { tries: tries(), stars: v3 ? v3.sc.stars : 0, help: rulesId() }), clean, perfect: !!(v3 && v3.pf), ms: Math.round(cur.ms || 0), pairs: allPairs(), shelf: all.s, shuffles: all.f, slot: all.c, hints: all.h, undos: all.u, tries: tries(), ...(v3 ? { score: v3.sc.total, stars: v3.sc.stars, sec: v3.sc.sec, norm: v3.sc.norm, series: v3.sc.ser, most: all.m, pace: v3.sc.pace } : {}) }); }
 }
 const scoreOf = all => P.score({ rv: P.rulesOf(cur), easy: !!cur.easy, r: all.r || all.rq, n: mode === 'day' ? 0 : no(), pairs: allPairs(), ser: all.e, h: all.h, s: all.s, f: all.f, ms: cur.ms, cls: P.isHard(cur) ? P.mapLevel(no(), P.verOf(cur.deck)).cls : 0 });
@@ -4063,7 +4160,8 @@ function baseTip() {
 if (saveBad() && !hushed) return { k: 'save', text: t(fails.game ? 'saveErr' : fails.panno ? 'saveErrP' : migDue ? 'migHold' : V3 ? 'saveErrR' : 'saveErrS'), act: 'resave' };
 if (pannoTold) return { k: 'pannoBad', text: t('pannoBad'), act: 'told' };
 if (!LS.ok() && !warned && mode !== 'train') return { k: 'store', text: t('noStore') };
-return mode === 'main' && !knew('first') && game && !P.cleared(game) && !held ? { k: 'first', text: t('first') } : null;
+if (mode === 'main' && !knew('first') && game && !P.cleared(game) && !held) return { k: 'first', text: t('first') };
+return mode === 'main' && no() === 2 && !knew('shelf2') && game && !P.cleared(game) && !held ? { k: 'shelf2', text: t('shelf2') } : null;
 }
 function drawTip(redraw) {
 if (!G || !game) return;
@@ -4087,7 +4185,7 @@ if (!game || card) return;
 if (!P.pairs(game).length) return lesson(true);
 const h = P.hint(game, limit, THINK), m = h.move, text = m.t === 'pair' ? say('hintPair', { a: face(m.a) }) : say('hintShelf', { a: face(m.a), at: P.where(game, m.a) });
 setTip({ k: 'hint', ids: m.t === 'pair' ? [m.a, m.b] : [m.a], slot: m.t === 'shelf', text: h.kind === 'mark' ? text : say(h.kind, { text }) });
-cur.h = (cur.h || 0) + 1; game = P.snap(game); jot('h'); save(); marks();
+cur.h = (cur.h || 0) + 1; game = P.snap(game); jot('h'); save(); marks(); adMarks();
 helped('hint', { sure: h.kind, move: m.t });
 if (m.t === 'shelf') LOG.add('advice_shown', { by: 'button', left: P.leftPairs(game) });
 }
@@ -4097,7 +4195,7 @@ if (!game || card || busy.size || leaving || fly || P.cleared(game) || P.stuck(g
 const key = P.posKey(game), epi = V3 && mode !== 'train' && (inTrain || learn).selfPick === key;
 const two = epi || (V3 && mode !== 'train' && !knew('selfPick')) ? (quiz && quiz.at === key ? quiz.ids : P.twoPairs(game, limit, THINK)) : [];
 const p = P.shelfPlan(game, limit, THINK, two), a = p ? p.a : game.tiles.findIndex((q, i) => P.open(game, i) && !game.shelf.includes(i));
-if (asked) { cur.h = (cur.h || 0) + 1; game = P.snap(game); jot('h'); save(); marks(); helped('hint', { sure: p && p.sure ? 'path' : 'maybe', move: 'shelf' }); }
+if (asked) { cur.h = (cur.h || 0) + 1; game = P.snap(game); jot('h'); save(); marks(); adMarks(); helped('hint', { sure: p && p.sure ? 'path' : 'maybe', move: 'shelf' }); }
 if (!p && !asked) return;
 if (!asked && V3 && mode !== 'train' && (epi || !knew('selfPick'))) {
 if (!epi) { learnt('selfPick', key); LOG.add('advice_shown', { by: 'auto', left: P.leftPairs(game), kind: two.length ? 'question' : 'self' }); }
@@ -4164,7 +4262,7 @@ if (best != null) { foc = best; sync(); focusTile(best); }
 }
 function tick() {
 const now = Date.now();
-if (cur && lastAct && !card && !scr) cur.ms = (cur.ms || 0) + P.lapse(now, lastAct);
+if (cur && lastAct && !card && !scr && !adOn && !softP) cur.ms = (cur.ms || 0) + P.lapse(now, lastAct);
 lastAct = now;
 }
 function poke() {
@@ -4256,7 +4354,7 @@ const winB = () => !!(V3 && mode === 'main' && result && result.v3 && result.v3.
 function win() {
 last = null;
 const had = result && result.id === cur.id;
-credit();
+credit(); cloudPush(true);
 if (mode !== 'day' && mode !== 'train' && P.lostRead(learn.lost, no())) learnt('lost', '');
 shelfWin = mode === 'main' && tally().s > 0 && (!knew('shelfWin') || learn.shelfWin === cur.id);
 if (shelfWin) learnt('shelfWin', cur.id);
@@ -4294,7 +4392,7 @@ function paired(was, a, b) {
 const back = was.shelf.includes(a) || was.shelf.includes(b);
 last = { t: 'pair', back, open: P.fresh(was, game) };
 if (idleSeen) learnt('idle');
-learnt('first'); if (back) learnt('back');
+learnt('first'); if (back) learnt('back'); if (mode === 'main' && no() === 2) learnt('shelf2');
 LOG.add('pair_removed', { shelf: back, left: P.leftPairs(game), k: P.moves(game).length }); bonusDayNote();
 if (V3 && mode === 'main' && no() <= P.LAST && !prog.best[no()] && P.leftPairs(game) * 4 <= game.tiles.length && FORCE.ws !== 'a') {
 const st = wsState({ ...prog, best: { ...prog.best, [no()]: { p: 0, s: 1 } } }), first = wsFor !== cur.id, wall = P.wsStepOf(no()) ? WS.WALL_AT[no()] || 0 : P.chapterOf(no()) > 0 && no() <= P.LAST ? 2 : 0;
@@ -4371,6 +4469,7 @@ const was = game; game = judged(next); sel = null; lift.delete(id); jot('s', id)
 last = { t: 'shelf', open: P.fresh(was, game) };
 const asked = quiz && quiz.at === P.posKey(was) ? { quiz: quiz.ids.includes(id) } : null;
 quiz = null; quizSaid = asked ? (asked.quiz ? 'twoYes' : 'twoNo') : null;
+if (mode === 'main' && no() === 2) learnt('shelf2');
 LOG.add('tile_shelved', { left: P.leftPairs(game), pair: P.pairs(game).some(p => p.some(i => last.open.includes(i))), k: P.moves(game).length, ...asked }); bonusDayNote();
 save(); drawTip();
 const to = slotPos(G, game.shelf.indexOf(id)), f = fly = { id };
@@ -4386,7 +4485,7 @@ setTimeout(() => { if (fly === f) { ground(); quiet(sync); } if (g === gen) sett
 function askRestart(all = false) {
 const now = Date.now(), first = !sure || sureAll !== all;
 if (first) sure = 0;
-if ((!game.prev && !(all && cur.multi.i)) || (sure && now - sure > 700)) { sure = 0; return all ? restartAll() : restart(); }
+if ((!game.prev && !(all && cur.multi.i)) || (sure && now - sure > 700)) { sure = 0; const go = all ? restartAll : restart; return game.prev || (all && cur.multi.i) ? between(go) : go(); }
 sure = now; sureAll = all;
 if (first) { drawCard(false); live.textContent = t(all ? 'sureFirst' : 'sure'); }
 }
@@ -4397,7 +4496,7 @@ if (name === 'curt1' || name === 'curt2') { if (card === 'done') { readProg(); c
 if (name === 'details') { if (card === 'done') { winView = 'score'; drawCard(false); } return; }
 if (name === 'order') { if (ORD && !held && (!card || card === 'menu' || card === 'done')) { const from = card === 'done' ? 'win' : card === 'menu' ? 'menu' : scr || 'game'; if (card) closeCard(); openOrder(from); } return; }
 if (name === 'orn1' || name === 'orn2') { if (card === 'done' || card === 'order') { orders = loadOrders(); const k = +name.slice(3), q = P.setOrn(orders, 'frame', k); if (q !== orders) { orders = q; saveOrders(); LOG.add('decor_selected', { kind: 'frame', value: k, from: card === 'done' ? 'win' : 'order' }); } drawCard(false); } return; }
-if (name === 'share') { if (card === 'order') shareOrder(); return; }
+if (name === 'share') { if (card === 'order' && !PF.here) shareOrder(); return; }
 if (name === 'rank') { if (RT.on && (card === 'done' || card === 'order')) { LOG.add('nav', { to: 'rank' }); openScreen('rank'); } return; }
 if (name === 'path' || name === 'awards') { if (!card || card === 'menu') { closeCard(); LOG.add('nav', { to: name }); openScreen(name); } return; }
 if (name === 'data') { if (card === 'settings') { closeCard(); LOG.add('nav', { to: 'data' }); openScreen('data'); } return; }
@@ -4416,16 +4515,16 @@ if (['askMore', 'askShuffle'].includes(card)) learnt(card);
 closeCard();
 const backTo = cardBack; cardBack = null;
 if (name === 'orderBack') { cardBack = backTo; return orderOn() ? openCard('order') : settle(); }
-if (backTo && !['try', 'day', 'claim', 'next', 'exit', 'moreDo', 'shuffleDo', 'orderGo', 'orderNew', 'orderSwapDo', 'dayOld', 'bonus'].includes(name)) { if (game && P.cleared(game)) settle(); trail.length = 0; trail.push(...backTo.slice(0, -1)); trailF.length = 0; trailF.push(...backTo.slice(0, -1).map(() => null)); return openScreen(backTo[backTo.length - 1], { re: true, focus: cardFocus }); }
+if (backTo && !['try', 'day', 'claim', 'next', 'exit', 'moreDo', 'shuffleDo', 'hintDo', 'orderGo', 'orderNew', 'orderSwapDo', 'dayOld', 'bonus'].includes(name)) { if (game && P.cleared(game)) settle(); trail.length = 0; trail.push(...backTo.slice(0, -1)); trailF.length = 0; trailF.push(...backTo.slice(0, -1).map(() => null)); return openScreen(backTo[backTo.length - 1], { re: true, focus: cardFocus }); }
 if (name === 'try') return train();
-if (!['moreDo', 'shuffleDo', 'day', 'claim', 'next', 'exit', 'orderGo', 'orderNew', 'orderSwapDo', 'dayOld', 'bonus'].includes(name)) return settle();
+if (!['moreDo', 'shuffleDo', 'hintDo', 'day', 'claim', 'next', 'exit', 'orderGo', 'orderNew', 'orderSwapDo', 'dayOld', 'bonus'].includes(name)) return settle();
 }
 if (held) { if (['retry', 'fresh', 'exit'].includes(name)) mend(name); return; }
 if (name === 'resave') { save(); if (pannoOn) savePanno(); if (fails.seal) saveSeals(); if (fails.orders) saveOrders(); if (!fails.orders && prog.owe) { const { owe: _o, ...p1 } = prog; prog = p1; saveProg(); } if (saveBad()) { hushed = true; if (!card) setTip({ k: 'saveNo', text: t('saveNo') }); } if (card) drawCard(false); return; }
 if (name === 'told') { pannoTold = false; return drawTip(); }
 if (name === 'exit') return leave();
-if (name === 'next') { if (game && P.cleared(game)) { if (mode === 'main') newLevel(nextN()); else if (mode === 'again') leave(); } return; }
-if (name === 'repeat') { if (game && P.cleared(game) && mode !== 'day') replay(no(), sameList()); return; }
+if (name === 'next') { if (game && P.cleared(game)) { if (mode === 'main') between(() => newLevel(nextN())); else if (mode === 'again') leave(); } return; }
+if (name === 'repeat') { if (game && P.cleared(game) && mode !== 'day') between(() => replay(no(), sameList())); return; }
 if (name === 'claim') return claim();
 if (name === 'day') return openDay();
 if (name === 'orderGo') return orderOn() ? orderGo() : undefined;
@@ -4433,9 +4532,9 @@ if (name === 'orderNew') return orderOn() ? openCard('orderSwap') : undefined;
 if (name === 'dayOld') { const b = oldDayGame(); if (b) { panno = loadPanno(); resume(b); } else settle(); return; }
 if (name === 'orderSwapDo') { if (orderOn()) { const b = orderGame(); const od = oldDayGame(); LOG.add('order_swap', { from: b ? b.c.date : od ? od.c.date : null, ...(od ? { old: 1 } : {}) }); startOrder(utcDay()); } return; }
 if (name === 'bonus') return bonusGo();
-if (name === 'orderRe') { if (ORD && mode === 'day' && !cur.bn && game && P.cleared(game)) { closeCard(); startOrder(utcDay()); } return; }
+if (name === 'orderRe') { if (ORD && mode === 'day' && !cur.bn && game && P.cleared(game)) between(() => { closeCard(); startOrder(utcDay()); }); return; }
 if (!game || card === 'done' || P.cleared(game)) return;
-if (name === 'lostAgain' || name === 'easyGo') { if (card === 'lost') retry(name === 'easyGo'); return; }
+if (name === 'lostAgain' || name === 'easyGo') { if (card === 'lost') between(() => retry(name === 'easyGo')); return; }
 if (card === 'lost') return;
 if (name === 'goon') { if (card === 'dead') { skipDead = true; closeCard(); think(); } return; }
 if (name === 'back') {
@@ -4448,13 +4547,12 @@ mixKept(s);
 return apply(s);
 }
 if (name === 'restart') return card ? askRestart() : restart();
-if (name === 'more') return card ? act('moreDo') : !canMore() ? undefined : knew('askMore') ? act('moreDo') : openCard('askMore');
-if (name === 'shuffle') return helpNow().f === 0 ? undefined : card ? act('shuffleDo') : knew('askShuffle') ? act('shuffleDo') : openCard('askShuffle');
+if (name === 'more') return card ? act('moreDo') : !canMore() ? undefined : knew('askMore') && !needAd('slot') ? act('moreDo') : openCard('askMore');
+if (name === 'shuffle') return helpNow().f === 0 ? undefined : card ? act('shuffleDo') : knew('askShuffle') && !needAd('shuffle') ? act('shuffleDo') : openCard('askShuffle');
 if (name === 'moreDo') {
 if (!canMore()) return;
-skipDead = false; game = judgedAll(P.widen(game)); helped('slot'); jot('c');
-save(); closeCard(); clearTip(); relayout(); settle();
-return;
+const open = () => { if (!canMore()) return; skipDead = false; game = judgedAll(P.widen(game)); helped('slot'); jot('c'); learnt('slot1'); save(); closeCard(); clearTip(); relayout(); settle(); };
+return needAd('slot') ? helpVideo('slot', open) : open();
 }
 if (name === 'undo') { if (game.prev && helpNow().r !== 0) { skipDead = false; cur.u = (cur.u || 0) + 1; cur.r = (cur.r || 0) + 1; helped('undo', { steps_rewound: 1 }); jot('u', 1); const to = P.undo(game); mixKept(to); apply(to); } return; }
 if (name === 'shuffleDo') {
@@ -4462,10 +4560,11 @@ if (helpNow().f === 0) return;
 let q = null;
 try { q = P.reshuffle(game, P.hashStr(cur.deck + ':' + game.shuffles)); } catch (e) { q = null; }
 if (!q || q.same) { noMix = game; mixSame = !!q; LOG.add('shuffle_failed', { left: P.leftPairs(game), same: mixSame }); if (card === 'stuck' || card === 'dead') { const k = card; closeCard(); openCard(k); } else { closeCard(); setTip({ k: 'mixFail', text: t(mixSame ? 'mixSame' : 'mixFail') }); } return; }
-skipDead = false; jot('f'); apply(q.state, true); helped('shuffle');
-return;
+const mix = () => { skipDead = false; jot('f'); apply(q.state, true); helped('shuffle'); };
+return needAd('shuffle') ? helpVideo('shuffle', mix) : mix();
 }
-if (name === 'hint' && !card && helpNow().h !== 0) showHint();
+if (name === 'hint' && !card && helpNow().h !== 0) return needAd('hint') ? openCard('askHint') : showHint();
+if (name === 'hintDo' && !card && helpNow().h !== 0) return needAd('hint') ? helpVideo('hint', showHint) : showHint();
 }
 function mixKept(to) { const d = game.shuffles - to.shuffles; if (d > 0) cur.xf = (cur.xf || 0) + d; }
 function apply(next, all) {
@@ -4480,6 +4579,7 @@ if (sel != null) lift.add(sel);
 closeCard();
 quiet(sync);
 popIn([...$board.children, ...$shelf.children].filter(el => (all && el.parentNode === $board) || !had.has(+el.dataset.id)));
+adMarks();
 settle();
 }
 function popIn(list) {
@@ -4499,7 +4599,7 @@ if (mode === 'again') home = lvl + mainDone();
 gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; last = null; tip = null; nope = false; foc = null; lift.clear(); shown = []; els.clear(); card = null; sure = 0; skipDead = false; shelfWin = false;
 $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; closeCard(); $card.innerHTML = '';
 for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
-relayout();
+relayout(); adMarks(true);
 if (!o.quiet) dealIn();
 if (keyOf(cur) && !held) { if (!o.keep) save(); LS.set('tiles-mode', cur.bn ? 'bonus' : mode); }
 lastAct = Date.now();
@@ -4542,7 +4642,7 @@ const key = triesKey(), [m, k] = String(learn[key] || '').split(':'); learnt(key
 if (V3 && mode !== 'day' && mode !== 'train' && Number.isInteger(n)) { readProg(); prog = P.noteTry(prog, n); saveProg(); }
 }
 function restartAll() {
-LOG.add('restart', { all: true });
+LOG.add('restart', { all: true }); helpKeep();
 openParts(no(), cur.multi.list, mode);
 tried(no()); LOG.add('board_start', { first: false, tries: tries() });
 }
@@ -4550,6 +4650,7 @@ function restart() {
 if (mode === 'train') return train();
 let r = game; while (r.prev) r = r.prev;
 LOG.add('restart', { left: P.leftPairs(game) });
+if (cur.cut || !(cur.multi && cur.multi.i)) helpKeep();
 if (cur.cut) return mode === 'again' ? openParts(no(), freshList(no()), mode) : newLevel(lvl);
 const m = cur.multi, part = m && m.i;
 begin({ ...cur, de: undefined, ls: undefined, ...(part ? { xs: (cur.xs || 0) + game.shelved, xf: (cur.xf || 0) + game.shuffles } : { ns: undefined, h: 0, u: 0, r: 0, rq: undefined, xs: 0, xf: 0, rv: P.RULES_V }), id: part ? cur.id : newId(), ms: part ? m.res[m.i - 1].t : 0, lg: part ? (cur.lg ? P.jot(P.jotCut(cur.lg, m.res[m.i - 1].t), m.res[m.i - 1].t, 'z') : undefined) : RATE ? [] : undefined }, judged(part ? (game.cap > 2 ? P.widen(partStart(cur)) : partStart(cur)) : P.start({ form: r.form, tiles: r.tiles }, slotsOf(cur)[0])));
@@ -4788,6 +4889,8 @@ if (V3 && !held && !qs.has('example') && (main ? P.cleared(main.state) : Object.
 if (V3 && LS.get('tiles-moved')) { LS.del('tiles-moved'); setTimeout(() => { if (scr === 'home') { trail.push('home'); trailF.push('settings'); } else if (scr) return; moveSt = { text: '', plan: null, msg: t('moveDone'), pick: 'auto', copied: 0 }; openScreen('move', { keep: true }); }, 0); }
 })();
 if (ORD && P.isDate(qs.get('order') || '') && !held) { sharedDay = qs.get('order'); setTimeout(() => { if (held || (card && card !== 'done')) return; const home = scr === 'home'; if (scr) closeScreen(true); if (card === 'done') closeCard(); if (home && orderOn()) { cardBack = ['home']; cardFocus = 'order'; } openOrder('link'); if (card !== 'order') cardBack = null; }, 0); }
+FUN.add('game_start');
+PF.ready(); syncPlay(); cloudPush();
 LOG.visit();
 setTimeout(fetchOffers, 1200);
 oweSettle();
@@ -4797,10 +4900,11 @@ if (qs.has('example') && !held) train();
 qs.delete('level'); qs.delete('example');
 try { history.replaceState(null, '', location.pathname + (String(qs) ? '?' + String(qs).replace(/=(?=&|$)/g, '') : '') + location.hash); } catch (e) {}
 }
-})();
+};
+if (window.YaGames) PF.init().then(GAME); else GAME({ cloud: null });
 </script>
 <script>(function(){
-var cur='be369f7';
+var cur='74775d9';
 function check(){
 fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
 var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;
