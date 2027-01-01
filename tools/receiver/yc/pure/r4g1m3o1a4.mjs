@@ -599,7 +599,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       migHold: 'Не хватает места, чтобы обновить запись прогресса. Прежняя запись цела. Нажмите сюда, чтобы повторить.', freeDeals: 'Свободные расклады',
       noHint: 'Без подсказок', noShelf: 'Без полки', noMix: 'Без перемешивания', total: 'Счёт', to2: 'До второй звезды', to3: 'До третьей звезды', kHard: 'Трудный расклад ×1,5', kTrial: 'Испытание ×2',
       free: 'Свободные расклады', now: 'Играете сейчас', nowShort: 'Сейчас', later: 'Ещё не открыт', starsT: 'Звёзды', sealsT: 'Печати мастера', marksT: 'Достижения', recsT: 'Рекорды', noRecs: 'Рекорды появятся после первой победы.', noRec: 'рекорда нет', fastT: 'Самые быстрые, по времени на пару', richT: 'Лучший счёт', allRecs: 'Все расклады', timeT: 'Время', tryT: 'Попытка', record: 'рекорд', trialT: 'Испытание', firstPiece: 'Первый узор панно',
-      copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда'},
+      copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда',
+      /* версия 1.0: площадки, ролики за помощь, язык, воронка */
+      setLang: 'Язык', shelf2: 'Если нужная плитка закрыта, отложите светлую на полку — потом соберёте пару.',
+      funnelCopy: 'Скопировать аналитику', funnelCopied: 'Аналитика скопирована'},
     en: {deal: 'No. {n} · {name}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot', moreShort: 'Slot', mixFail: 'Shuffling didn’t work. The board is unchanged.', mixSame: 'Nothing to shuffle: the tiles would land the same way.',
       dataT: 'What the game stores', dataHereT: 'On this device', dataHere: 'Your progress, awards, settings and the deal in play are kept in this browser’s storage. Clearing the site data erases them.',
       dataSendT: 'What is sent', dataSendOn: 'The game sends records of what happens in the deals.', dataSendOff: 'Right now the game sends nothing: the records stay on this device. When sending is on, the items listed below are sent.',
@@ -655,8 +658,15 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       migHold: 'Not enough space to update the progress record. The old record is safe. Tap here to try again.', freeDeals: 'Free deals',
       noHint: 'No hints', noShelf: 'No shelf', noMix: 'No shuffles', total: 'Score', to2: 'To the second star', to3: 'To the third star', kHard: 'Hard deal ×1.5', kTrial: 'Trial ×2',
       free: 'Free deals', now: 'Playing now', nowShort: 'Now', later: 'Not open yet', starsT: 'Stars', sealsT: 'Master seals', marksT: 'Achievements', recsT: 'Records', noRecs: 'Records will appear after your first win.', noRec: 'no record', fastT: 'Fastest, by time per pair', richT: 'Best score', allRecs: 'All deals', timeT: 'Time', tryT: 'Attempt', record: 'record', trialT: 'Trial', firstPiece: 'First panel tile',
-      copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here'},
+      copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here',
+      setLang: 'Language', shelf2: 'If a tile is blocked, park a light tile on the shelf to match it later.',
+      funnelCopy: 'Copy analytics', funnelCopied: 'Analytics copied'},
   };
+  /*<pf>*/
+  /* тексты, которые игрок видит только на площадке: видео за помощь, покупка, облачная запись */
+  Object.assign(TXT.ru, {adWait: 'Секунду, идёт загрузка…', bonusAd: 'Видео — короткий рекламный ролик. Досмотрите его до конца, и расклад откроется.', moreAd: 'Открыть место за видео \u25B6\uFE0E', hintAd: 'Подсказка за видео \u25B6\uFE0E', shuffleAd: 'Перемешать за видео \u25B6\uFE0E', adNote: 'Это короткий рекламный ролик. Досмотрите его до конца — и помощь ваша.', how5a: 'Ещё одно место до конца расклада. Само расширение полки очков не отнимает.', hintAdWhy: 'Бесплатная подсказка этого расклада уже использована. Ещё одна — за видео.', shuffleAdWhy: 'Бесплатное перемешивание этого расклада уже использовано. Ещё одно — за видео. Плитки на полке останутся.', adSkip: 'Видео не досмотрено: помощь не выдана. Игра продолжается.', adFree: 'Видео сейчас недоступно. Помощь выдана бесплатно.', adLate: 'Видео досмотрено: расклад открыт.', setBuy: 'Покупки', noAdsBtn: 'Отключить рекламу между раскладами', noAdsPrice: 'Отключить рекламу между раскладами · {p}', noAdsOn: 'Реклама между раскладами отключена', noAdsFail: 'Покупка не завершена. Попробуйте позже.', cloudOn: 'Прогресс хранится в вашем профиле на площадке.'});
+  Object.assign(TXT.en, {adWait: 'One moment, loading…', bonusAd: 'The video is a short ad. Watch it to the end and the deal opens.', moreAd: 'Open the slot for a video \u25B6\uFE0E', hintAd: 'Hint for a video \u25B6\uFE0E', shuffleAd: 'Shuffle for a video \u25B6\uFE0E', adNote: 'It is a short video ad. Watch it to the end and the help is yours.', how5a: 'One more slot until the end of this deal. Opening it does not cost you any points.', hintAdWhy: 'The free hint for this deal is used. One more is for a video.', shuffleAdWhy: 'The free shuffle for this deal is used. One more is for a video. Tiles on the shelf stay.', adSkip: 'The video was not finished: no help this time. The game goes on.', adFree: 'No video is available right now. The help is free this time.', adLate: 'The video was watched: the deal is open.', setBuy: 'Purchases', noAdsBtn: 'Remove ads between deals', noAdsPrice: 'Remove ads between deals · {p}', noAdsOn: 'Ads between deals are off', noAdsFail: 'The purchase was not completed. Try again later.', cloudOn: 'Your progress is kept in your profile on the platform.'});
+  /*</pf>*/
   /* Слова рисунков по номерам MOTIFS. Русский: кто, кого, под кем, «снимите …», род (m, f, n, p — только множественное). Английский: один, много. */
   const WORDS = {
     ru: [['ромашка', 'ромашку', 'ромашкой', 'две ромашки', 'f'], ['ключ', 'ключ', 'ключом', 'два ключа', 'm'], ['тюльпан', 'тюльпан', 'тюльпаном', 'два тюльпана', 'm'], ['птица', 'птицу', 'птицей', 'двух птиц', 'f'],
@@ -1862,17 +1872,30 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   /* JSON одними знаками ASCII: всё остальное — \uXXXX */
   const ascii = v => JSON.stringify(v).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   const PORT = ['best', 'hard', 'pts', 'day', 'days', 'marks', 'next', 'tries', 'theme', 'table', 'decor', 'seen', 'name', 'items'];
-  const exportPack = (x, date = '') => {
+  /* данные переноса объектом: из них собирается и строка переноса, и облачная запись площадки */
+  const exportObj = (x, date = '') => {
     const pr = Object.fromEntries(PORT.map(k => [k, x.pr[k]])), main = x.main && x.main.mode === 'main' ? x.main : null;
     const ord = readOrders(x.orders && typeof x.orders === 'object' ? x.orders : {best: x.pr.day ? {[x.pr.day.d]: x.pr.day.p} : {}}), orders = {v: 1, best: ord.best, n: ord.n, parts: ord.parts, pick: ord.pick};
-    const json = ascii({v: 3, at: date, pr, main, panno: x.panno || null, orders, set: x.set || {}});
+    return {v: 3, at: date, pr, main, panno: x.panno || null, orders, set: x.set || {}};
+  };
+  const exportPack = (x, date = '') => {
+    const json = ascii(exportObj(x, date));
     return 'UZ3.' + b64(json) + '.' + hashStr(json).toString(36);
+  };
+  const isObj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+  /* проверить данные переноса (объект версии 3) и привести к рабочему виду; null — не читаются */
+  const exportData = o => {
+    if (!isObj(o) || o.v !== 3 || !isObj(o.pr)) return null;
+    const pr = readProgress({...Object.fromEntries(PORT.map(k => [k, o.pr[k]])), v: 3, hard: isObj(o.pr.hard) || {}});
+    if (!pr) return null;
+    const main = isObj(o.main) && o.main.mode === 'main' && restoreGame(o.main) ? o.main : null;
+    return {pr, main, panno: o.panno ? readPanno(o.panno) : null, orders: {...readOrders(o.orders), ids: {}}, set: isObj(o.set) || {}, at: isDate(o.at) ? o.at : ''};
   };
   /* Прочитать строку: { ok: true, data } или { ok: false, why: 'bad' — повреждена или не та, 'version' — записана более новой игрой }.
      Читается и запись первой версии (одна партия без рекордов): она открывается ходом на своём номере */
   const exportRead = str => {
     const raw = typeof str === 'string' ? str.trim() : '', t = /^UZ\d+\./.test(raw) ? raw.replace(/\s+/g, '') : raw, m = /^UZ(\d+)\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/.exec(t), bad = {ok: false, why: 'bad'};
-    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+    const obj = isObj;
     if (!m) {
       if (/^UZ\d+\./.test(t) && +/^UZ(\d+)/.exec(t)[1] > 3) return {ok: false, why: 'version'};
       let o = null; try { o = JSON.parse(t); } catch (e) { o = null; }
@@ -1883,11 +1906,8 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     const json = unb64(m[2]);
     if (json == null || hashStr(json).toString(36) !== m[3]) return bad;
     let o = null; try { o = JSON.parse(json); } catch (e) { o = null; }
-    if (!obj(o) || o.v !== 3 || !obj(o.pr)) return bad;
-    const pr = readProgress({...Object.fromEntries(PORT.map(k => [k, o.pr[k]])), v: 3, hard: obj(o.pr.hard) || {}});
-    if (!pr) return bad;
-    const main = obj(o.main) && o.main.mode === 'main' && restoreGame(o.main) ? o.main : null;
-    return {ok: true, data: {pr, main, panno: o.panno ? readPanno(o.panno) : null, orders: {...readOrders(o.orders), ids: {}}, set: obj(o.set) || {}, at: isDate(o.at) ? o.at : ''}};
+    const data = exportData(o);
+    return data ? {ok: true, data} : bad;
   };
   /* сводка профиля для экрана подтверждения: пройдено, звёзды, очки, звание, следующий номер, печати, знаки, узоры панно, дни заказов, номер начатой партии */
   /* начатая партия уже разобрана: в сводке она не «начата» */
@@ -1946,6 +1966,47 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     const clean = isClean(cur);
     return {ok: true, data: r.data, mine: summary(cur), theirs: summary(r.data), after: summary(importApply(cur, r.data)), clean, both: !clean && !!(cur.main && r.data.main)};
   };
+
+  /* ---------- площадка: язык, показы и облачная запись ---------- */
+  /* Язык игрока. Порядок: адрес (?lang=), выбор в «Настройках», язык площадки, основной язык браузера. Русский — для ru, be, kk, uk, uz
+     (у VK это ещё ua и kz); любой другой язык — английский. Площадка ответила — браузер уже не спрашивается */
+  const RU_LANGS = ['ru', 'be', 'kk', 'kz', 'uk', 'ua', 'uz'];
+  const langCode = v => (typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '');
+  const langOf = ({url, saved, sdk, nav} = {}) => {
+    for (const v of [url, saved]) if (v === 'ru' || v === 'en') return v;
+    const s = langCode(sdk);
+    if (s) return RU_LANGS.includes(s) ? 'ru' : 'en';
+    return RU_LANGS.includes(langCode(Array.isArray(nav) ? nav[0] : nav)) ? 'ru' : 'en';
+  };
+  /*<pf>*/
+  /* Показ между раскладами: только на площадке, никогда на №1–2 и в примере, не раньше 180 с от начала сеанса и от прошлого показа,
+     не раньше 60 с после досмотренного ролика за помощь; купленное отключение убирает его совсем.
+     s: { on, noAds, n — номер расклада, с которого уходят, mode, start — начало сеанса, last — прошлый показ, rewarded — последний досмотренный ролик } */
+  const AD_GAP = 180000, AD_AFTER_REWARD = 60000, AD_FREE_LEVELS = 2;
+  const adGate = (s, now) => !!s && !!s.on && !s.noAds && s.mode !== 'train' && Number.isInteger(s.n) && s.n > AD_FREE_LEVELS
+    && now - s.start >= AD_GAP && now - (s.last || 0) >= AD_GAP && now - (s.rewarded || 0) >= AD_AFTER_REWARD;
+  /* Помощь за ролик: третье место полки (slot), подсказка (hint), перемешивание (shuffle). На №1–2 и в примере всё бесплатно.
+     Место: первое открытие в жизни игрока (учебное) бесплатно, known — оно уже было. Подсказка и перемешивание: одно на расклад бесплатно;
+     used — сколько взято в раскладе, paid — сколько из них за ролик. Помощь с запасом по правилам класса (limited) роликом не закрывается */
+  const adNeed = ({on, kind, n, mode, used = 0, paid = 0, known = true, limited = false} = {}) => {
+    if (!on || limited || mode === 'train' || !(Number.isInteger(n) && n > AD_FREE_LEVELS)) return false;
+    if (kind === 'slot') return !!known;
+    return kind === 'hint' || kind === 'shuffle' ? used - paid >= 1 : false;
+  };
+  /* Облачная запись площадки: { v, ts — когда записана, d — те же данные, что в строке переноса, noAds — показы между раскладами отключены покупкой }.
+     cloudRead: null — записи нет или она не читается; { newer: true } — записана более новой игрой (в неё не пишем); иначе { data, noAds, ts } */
+  const CLOUD_V = 1;
+  const cloudPack = (x, ts, more = {}) => ({v: CLOUD_V, ts: Number.isFinite(ts) ? ts : 0, d: exportObj(x, ''), ...(more.noAds ? {noAds: 1} : {})});
+  const cloudRead = o => {
+    if (!isObj(o) || !Number.isInteger(o.v) || o.v < 1) return null;
+    if (o.v > CLOUD_V || (isObj(o.d) && o.d.v > 3)) return {newer: true};
+    const data = exportData(o.d);
+    return data ? {data, noAds: o.noAds === 1, ts: Number.isFinite(o.ts) ? o.ts : 0} : null;
+  };
+  /*</pf>*/
+  /* Локальный буфер воронки: последние max событий; событие — { e, t, ...поля } */
+  const FUNNEL = ['game_start', 'level_start', 'level_win', 'dead_end', 'ad_interstitial', 'ad_rewarded', 'workshop_upgrade'];
+  const funnelAdd = (list, ev, max = 400) => (FUNNEL.includes(ev && ev.e) ? [...(Array.isArray(list) ? list.filter(q => q && typeof q === 'object' && FUNNEL.includes(q.e)) : []), ev].slice(-max) : Array.isArray(list) ? list : []);
 
   /* ---------- события, эксперименты и очередь отправки (ТЗ 3.2, §8 и §9) ---------- */
   /* Дата события — по часам пояса первого визита (off — минут к востоку от UTC): поездка и перевод часов не двигают день игрока */
@@ -2027,15 +2088,25 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     return {ack: false, drop: false, fails: fails + 1, size, wait: holdFor(status, retryAfter, fails + 1)};
   };
 
-  return {jot, jotCut, readLog, pvKey, hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
+  const PUB = {jot, jotCut, readLog, pvKey, hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
     slotSaves, RULES_V, rulesOf, dayIn, sourceOf, isTester, expPick, newExps, readExps, expAssign, expFields, winFacts, batch, acked, backoff, holdFor, holdLeft, lapse, trimQueue, posKey, sendPlan,
     solve, judge, hint, retreat, leftPairs, why, fresh, shelfPairs, shelfPlan, coverTwin, where,
     FAMILY, snap, CHAPTERS, LAST, HOME, homeBox, THEMES_ON, THEME_VARS, THEMES, TILE_VARS, themeCSS, ART_V, ART_NEW, artOf, setArt, chapterOf, chapterName, chapterAt, NORM, score, starNeed, RANKS, MARKS, MARKS_ALL, marksOf, firstTryRun, perfect, perfectMiss, perfectN, PROGRESS_V, newProgress, readProgress, passUpTo, catchUp, noteTry, points, rankOf, starsOf, recordWin, verOf,
     pannoCell, chapterPanno, WS_STAGE, WS_STEPS, wsStepOf, wsEarned, wsFresh, wsSee, wsCatch, finDue, seeFin, giftTable, seeChapter, gifts, TABLES, tableOf, themeOf, setDecor, setTable, setTheme, NAMES, readName, nameOf, nameText, nameStep, setName, STAR_ITEMS, readItems, campStars, starGrant, migrateProgress, sameProgress, nearGoal, personal,
-    SERIES_GOAL, seriesGoal, seriesMore, twoPairs, exportPack, exportRead, summary, isClean, mergeProgress, importApply, importPlan,
+    SERIES_GOAL, seriesGoal, seriesMore, twoPairs, exportPack, exportRead, exportObj, exportData, summary, isClean, mergeProgress, importApply, importPlan,
+    langOf, FUNNEL, funnelAdd,
     GEN, FACES, BASE_FACES, POOL, CH_SUB, chapterPool, poolAt, ORD_SILS, ORD_SIL0, ORD_FROM, orderSil, orderSilOf, orderKey, deckSil, MAP_V, mapSize: (ver = MAP_V) => { const q = table(ver); return [q.map.length, q.tail.length, q.first]; }, dealMap, mapLevel, mapFor, pilotLevel, helpRules, readHelp, helpLeft, lostNow, lostRead, lostNote, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ORD_V, ORD_ITEMS, orderKey, orderFaces, orderDeal, bonusKey, bonusDeal, newBonus, readBonus, bonusDay, bonusOpen, bonusCan, bonusLive, bonusOffer, bonusGrant, bonusStart, bonusDone, bonusHalt, bonusClear, readOffers, newOrders, readOrders, orderItem, orderWin, orderDebt, owedList, owedOf, orderSeed, orderView, setOrn, mergeOrders, orderAccess, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, dayWins, week, WORDS, SAY, say,
     TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
     SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
+  /*<pf>*/
+  /* Бесплатные подсказка и перемешивание — по одной на расклад, а не на попытку. map помнит по одному раскладу на режим (key):
+     «номер|подсказок|перемешиваний» — сколько помощи потрачено до «Начать заново». Другой режим чужую запись не трогает */
+  const helpUsed = (map, key, id) => { const [n, h, f] = String((isObj(map) || {})[key] || '').split('|'); return n === String(id) ? {h: +h || 0, f: +f || 0} : {h: 0, f: 0}; };
+  const helpAdd = (map, key, id, h, f) => { const w = helpUsed(map, key, id); return {...(isObj(map) || {}), [key]: [id, w.h + (h > 0 ? h : 0), w.f + (f > 0 ? f : 0)].join('|')}; };
+  const helpDone = (map, key) => { const o = {...(isObj(map) || {})}; delete o[key]; return o; };
+  Object.assign(PUB, {AD_GAP, AD_AFTER_REWARD, AD_FREE_LEVELS, adGate, adNeed, CLOUD_V, cloudPack, cloudRead, helpUsed, helpAdd, helpDone});
+  /*</pf>*/
+  return PUB;
 })();
 export { PURE };
-export const KEY = "r4g1m3o1a4", SHA = "1311248796acb6f1beb450e60ccf13b3608265f54970edef30f22616e8eeda1c";
+export const KEY = "r4g1m3o1a4", SHA = "e669a0e9dec364ffa34f5d77fe2e5460989c6bd935e462d3281c68089d9881f0";

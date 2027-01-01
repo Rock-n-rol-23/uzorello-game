@@ -2476,6 +2476,29 @@ async def s_perfecthard(b, e):
     g, c = await opened(b, e, 393, 641, q='?level=10', ls=PF_LS(10, [])); l = await g.ev('PURE.solve(__tiles.state(),200000).moves'); need(any(m['t'] != 'pair' for m in l), '№10: решатель с полкой обошёлся без неё — сценарий устарел')
     await g.ev("__tiles.play(PURE.solve(__tiles.state(),200000).moves);0"); t = await pf_card(g); p = await prog(g)
     need('pf' not in p['best']['10'] and p['best']['10']['s'] == 3 and 'Для идеального расклада — без полки' in ' '.join(t) and 'Идеальный расклад' not in t, f'№10 с полкой: {p["best"]["10"]} {t}'); await c.close()
+# ---------- площадка: макет SDK ставится в страницу до кода игры, и исходная страница ведёт себя как сборка для площадки ----------
+MOCK_SDK = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mock-sdk.js'), encoding='utf-8').read()
+async def s_pfbonus(b, e):
+    """Площадка: «Ещё один расклад» после заказа дня открывается за видео площадки; на карточке сказано, что это рекламный ролик; на время показа звук и ввод остановлены; доступ даёт только досмотренное видео, закрытое раньше времени его не даёт"""
+    g, c, first = await offered(b, e, q='?level=6', init=MOCK_SDK); need(await g.ev('__tiles.pf.on') and not first, 'площадка не ответила или предложение пришло в первый активный день'); t = await g.text()
+    need('Ещё 12 пар за видео' in t and 'рекламный ролик' in t, 'карточка: ' + t); need((await bon(g))['st'] == 'offered' and await g.ev("__mock.log.filter(x=>x==='adv.rew').length") == 0, 'показ начался без согласия')
+    o = await ords(g); pr = await prog(g)
+    await g.click('#g-card [data-act="bonus"]'); await g.until("!!document.getElementById('mock-ad')", what='видео площадки'); h = await g.ev("__tiles.ad()"); need(h['on'] and h['hushed'], 'звук или ввод не остановлены: ' + str(h))
+    await g.until("__tiles.mode()==='day'&&!__tiles.card()&&__tiles.cur().bn===1", what='бонус после видео площадки'); await g.wait(400); h = await g.ev("__tiles.ad()"); need(not h['on'] and not h['hushed'], 'после видео игра не восстановлена: ' + str(h))
+    b2 = await bon(g); need(b2['st'] == 'started' and b2['src'] == 'video' and len(b2['keys']) == 1 and await g.ev("__mock.log.filter(x=>x==='adv.rew').length") == 1, str(b2))
+    fun = [x for x in json.loads(await g.ls('uzorello-funnel')) if x['e'] == 'ad_rewarded']; need(len(fun) == 1 and fun[0]['place'] == 'bonus' and fun[0]['outcome'] == 'rewarded', 'воронка: ' + str(fun))
+    await g.ev("__tiles.play(PURE.solve(__tiles.state(),200000).moves)"); await g.until("__tiles.card()==='done'", what='победа в бонусе'); need(await ords(g) == o and (await prog(g))['pts'] == pr['pts'], 'бонус изменил раму или очки'); await c.close()
+    # видео закрыто раньше времени: доступа нет, предложение остаётся
+    g, c, _ = await offered(b, e, q='?level=6', init=MOCK_SDK, ls="({...(" + (BEST % 6) + "),'mock-sdk':{ads:'skip'}})"); need(await g.ev("__mock.opt.ads") == 'skip', 'макет площадки не настроен')
+    await g.click('#g-card [data-act="bonus"]'); await g.until("__mock.log.includes('adv.rew')&&!document.getElementById('mock-ad')&&!__tiles.ad().on", what='конец показа'); await g.wait(300)
+    need((await bon(g))['st'] == 'offered' and await g.ls('tiles-bonus-game') is None and (await g.st())['card'] == 'done' and await g.ev(HASB), 'закрытое видео выдало доступ: ' + str(await bon(g))); await c.close()
+    # видео открылось позже, чем игра ждёт ответа: игра отпущена с отказом, а досмотренное видео всё равно открывает расклад — один раз и без нового показа
+    g, c, _ = await offered(b, e, q='?level=6', init=MOCK_SDK, ls="({...(" + (BEST % 6) + "),'mock-sdk':{ads:'late'}})"); need(await g.ev("__mock.opt.ads") == 'late', 'макет площадки не настроен'); await g.ev("__tiles.pf.patience.rew=400")
+    await g.click('#g-card [data-act="bonus"]'); await g.until("__mock.log.includes('adv.rew')&&!__tiles.ad().on", what='игра отпущена без ответа площадки'); need((await bon(g))['st'] == 'offered' and not await g.ev("!!document.getElementById('mock-ad')"), 'доступ выдан до показа: ' + str(await bon(g)))
+    await g.until("!!document.getElementById('mock-ad')", what='опоздавшее видео'); need((await g.ev('__tiles.ad()'))['on'], 'опоздавшее видео не остановило игру')
+    await g.until("!document.getElementById('mock-ad')&&!__tiles.ad().on", what='конец опоздавшего видео'); await g.wait(200); b3 = await bon(g); need(b3['st'] == 'granted' and b3['src'] == 'video' and len(b3['keys']) == 1, 'опоздавшая награда не выдана: ' + str(b3))
+    need('расклад открыт' in await g.ev("document.getElementById('live').textContent"), 'нет сообщения об открытом раскладе'); await g.wait(400)
+    await g.click('#g-card [data-act="bonus"]'); await g.until("__tiles.mode()==='day'&&!__tiles.card()&&__tiles.cur().bn===1", what='бонус после опоздавшего видео'); need(await g.ev("__mock.log.filter(x=>x==='adv.rew').length") == 1, 'потребовался второй показ'); await c.close()
 # Движок браузера: TILES_BROWSER=chromium|webkit|firefox (по умолчанию chromium). Все три стоят вместе с Playwright
 ENGINE = os.environ.get('TILES_BROWSER', 'chromium')
 if ENGINE not in ('chromium', 'webkit', 'firefox'): sys.exit('TILES_BROWSER: chromium, webkit или firefox')

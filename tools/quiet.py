@@ -7,7 +7,12 @@
     усиления с нулевой громкостью, а <audio> и <video> играют с выключенным звуком. Код игры идёт по тем же веткам
     (звук «включён», контекст создан, ноты ставятся), настройка «Звук» и её проверки не меняются — до динамиков ничего не доходит.
 window.__quiet считает подключения к выходу: routed — сколько прошло через глухой узел; по нему сценарий quiet в e2e.py
-проверяет, что звук игры действительно перехвачен."""
+проверяет, что звук игры действительно перехвачен.
+
+Язык браузера по умолчанию русский (LOCALE): игра выбирает язык по браузеру, а сценарии проверок написаны по русским подписям.
+Сценарий, которому нужен другой язык, передаёт свой locale в new_context или new_page."""
+
+LOCALE = 'ru-RU'
 
 MUTE = r'''(()=>{
   if (window.__quiet) return;
@@ -40,11 +45,13 @@ async def launch(p, engine='chromium', **k):
     ctx, page = b.new_context, b.new_page
 
     async def new_context(*a, **kw):
+        kw.setdefault('locale', LOCALE)
         c = await ctx(*a, **kw)
         await c.add_init_script(MUTE)
         return c
 
     async def new_page(*a, **kw):
+        kw.setdefault('locale', LOCALE)
         g = await page(*a, **kw)
         await g.add_init_script(MUTE)
         return g

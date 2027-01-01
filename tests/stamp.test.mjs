@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stampPage} from '../tools/stamp.mjs';
+import {stampPage, ADS_OK} from '../tools/stamp.mjs';
 import {PURE} from './pure.mjs';
 
 const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -11,7 +11,8 @@ test('выкладка: отладки нет, отметка сборки и п
   assert.ok(!/__tiles|debug>/.test(p));
   assert.match(p, /<meta name="tiles-build" content="abc1234 /); assert.match(p, /og:image" content="https:\/\/example\.test\/x\/share\.jpg"/);
   assert.equal(p.split('</body>').length, 2);
-  assert.ok(!/\/\*|<!--|план \d|реклам|Яндекс|израз[ец]/i.test(p), 'комментарии не попадают в публичную страницу');
+  /* честные слова для игрока о видео за помощь (ADS_OK) в странице есть; всё остальное с этим корнем — служебная заметка */
+  assert.ok(!/\/\*|<!--|план \d|реклам|Яндекс|израз[ец]/i.test(p.replace(ADS_OK, '')), 'комментарии не попадают в публичную страницу');
 });
 test('выкладка: все скрипты страницы разбираются', () => {
   for (const m of stampPage(src, o).matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
@@ -29,8 +30,13 @@ test('выкладка: отступы строк убираются, и это 
 });
 test('выкладка: страница без title не принимается', () => { assert.throws(() => stampPage('<body></body>', o)); });
 test('выкладка: без комментариев правила работают так же', () => {
-  const pure = new Function(stampPage(src, o).match(/const PURE = [\s\S]*?\n\}\)\(\);(?=\n\(\(\) => \{\n'use strict';)/)[0] + '; return PURE;')();
-  assert.deepEqual(Object.keys(pure), Object.keys(PURE)); assert.deepEqual(pure.TXT, PURE.TXT);
+  const pure = new Function(stampPage(src, o).match(/const PURE = [\s\S]*?\n\}\)\(\);(?=\nlet PF = \{)/)[0] + '; return PURE;')();
+  /* страница для сети отличается от исходной только тем, что нужно одним сборкам площадок: правилами показов и облачной записи и их текстами */
+  const PF_ONLY = ['AD_GAP', 'AD_AFTER_REWARD', 'AD_FREE_LEVELS', 'adGate', 'adNeed', 'CLOUD_V', 'cloudPack', 'cloudRead', 'helpUsed', 'helpAdd', 'helpDone'];
+  assert.deepEqual(Object.keys(pure), Object.keys(PURE).filter(k => !PF_ONLY.includes(k))); assert.deepEqual(Object.keys(PURE).filter(k => !(k in pure)), PF_ONLY);
+  const pfText = src.match(/Object\.assign\(TXT\.ru, \{([^\n]*)\}\);\n/)[1], gone = l => Object.keys(PURE.TXT[l]).filter(k => !(k in pure.TXT[l]));
+  for (const l of ['ru', 'en']) { for (const k in pure.TXT[l]) assert.deepEqual(pure.TXT[l][k], PURE.TXT[l][k], l + '.' + k); for (const k of gone(l)) assert.ok(pfText.includes(k + ': '), 'из страницы для сети пропал текст ' + l + '.' + k); }
+  assert.deepEqual(gone('ru'), gone('en')); assert.ok(gone('ru').length >= 10 && !gone('ru').includes('setLang') && !gone('ru').includes('shelf2'), 'язык и подсказка о полке остаются в странице для сети');
   for (let n = 1; n <= 12; n++) for (const f of ['base', 'tall']) {
     const a = PURE.start(PURE.dealLevel(n, f)), b = pure.start(pure.dealLevel(n, f));
     assert.deepEqual(b, a); assert.deepEqual(pure.solve(b, 3000), PURE.solve(a, 3000));

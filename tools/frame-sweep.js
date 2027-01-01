@@ -40,7 +40,7 @@ window.sweepFrames = async function (step = 24, extra = [], opts = {}) {
   const gapOf = (a, b) => Math.max(a.x - b.r, b.x - a.r, a.y - b.b, b.y - a.b);
 
   const L = document.documentElement.lang, S = (k, v) => PURE.say(L, k, v), X = PURE.TXT[L], day = (l1, l2, o) => ({ day: { m: 23, l1, l2, ratio: S('ratio', { n: 7 }), aria: l1, act: 'panno', ...o } });
-  const tips = [X.first, X.top, X.side, X.other, X.shelfAny, X.put, X.put + ' ' + X.putDay, X.noStore, X.saveErr, X.saveNo, X.otherTab, X.dayNoDeal, S('shelf', { a: 14, at: 'bl', b: 14 }), S('path', { text: S('hintShelf', { a: 14, at: 'bl' }) }), S('maybe', { text: S('shelf', { a: 14, at: 'bl', b: 14 }) }), S('hintPair', { a: 14 }), S('take', { a: 14 }), S('back', { a: 14 }), S('cover', { a: 14 }), S('opened', { list: [14, 12, 15] }),
+  const tips = [X.first, X.top, X.side, X.other, X.shelfAny, X.shelf2, ...(X.adSkip ? [X.adSkip, X.adFree] : []), X.put, X.put + ' ' + X.putDay, X.noStore, X.saveErr, X.saveNo, X.otherTab, X.dayNoDeal, S('shelf', { a: 14, at: 'bl', b: 14 }), S('path', { text: S('hintShelf', { a: 14, at: 'bl' }) }), S('maybe', { text: S('shelf', { a: 14, at: 'bl', b: 14 }) }), S('hintPair', { a: 14 }), S('take', { a: 14 }), S('back', { a: 14 }), S('cover', { a: 14 }), S('opened', { list: [14, 12, 15] }),
     X.selfPick, X.twoQ, X.twoYes, X.twoNo, X.migHold, S('serMore', { f: 5 }), S('serMore', { f: 1 }), S('serGoal', { n: 3 }), S('serDone', { n: 3 })];
   const SCENES = {
     plain: () => ({ day: null }), day: () => day(S('dayTile', { a: 23 }), S('have', { n: 6 }), { act: 'day', two: true, wait: true }), got: () => day(X.gotToday, X.full), gift: () => day(S('giftTile', { a: 17 }), X.giftLine, { wait: true }),
@@ -156,6 +156,14 @@ window.sweepCards = async function (step = 48) {
     subs.sort((a, b) => b.length - a.length);
     const sub = str => ({ ...v3.win, blocks: v3.win.blocks.map((b, i) => (i === 0 && b && b.k === 'text' ? { ...b, s: str } : b)) });
     v3.winLong = sub(subs[0]); v3.winLong1 = sub(subs.find(q => q.length <= 30) || subs[subs.length - 1]); }
+  /* площадка: помощь за видео — третье место, перемешивание, подсказка; остановка и тупик с подписью о ролике; «Ещё 12 пар за видео» на победе заказа */
+  if (X.adNote) { const ad = { k: 'note', s: X.adNote };
+    Object.assign(v3, { moreAd: { title: X.more, blocks: [text(X.how5a), ad], acts: A('moreAd', 'notNow') }, mixAd: { title: X.shuffle, blocks: [text(X.shuffleAdWhy), ad], acts: A('shuffleAd', 'notNow') },
+      hintAd: { title: X.hint, blocks: [text(X.hintAdWhy), ad], acts: A('hintAd', 'notNow') }, stuckAd: { title: X.stuck, blocks: [text(X.stuckWhy), ad], acts: A('stuckUndo', 'moreAd', 'shuffleAd') },
+      deadAd: { blocks: [{ k: 'big', s: two(X.deadMore) }, ad], acts: A('moreAd', 'goOn') }, endAd: { blocks: [{ k: 'big', s: two(X.deadEnd) }, ad], acts: A('shuffleAd', 'restart', 'goOn') } });
+    /* с рейтингом не сочетается: в сборках площадок рейтинга нет (rate.js туда не попадает) */
+    if (v3.orderWinBonus && !v3.orderWinBonus.acts.some(a => a.act === 'rank')) { const q = v3.orderWinBonus, i = q.blocks.findIndex(b => b && b.k === 'big');
+      v3.orderWinBonusAd = { ...q, blocks: [...q.blocks.slice(0, i + 1), { k: 'note', s: X.bonusAd }, ...q.blocks.slice(i + 1)], acts: q.acts.map(a => (a.act === 'bonus' ? { ...a, label: X.bonusVideo } : a)) }; } }
   const kinds = {
     rules: 'rules', settings: 'settings', menu: 'menu', ...v3,
     done: { top: [3, 0, 16], title: X.done, blocks: [text(X.deal.replace('{n}', 128).replace('{name}', 'Крепость') + '\n' + X.shelfWin), lost], acts: A('next') },
