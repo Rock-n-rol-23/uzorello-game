@@ -6450,12 +6450,17 @@ function leave() {
 
 stage.addEventListener('pointerdown', () => { kb = false; });
 let drag = null, dragged = false;
+const dropDrag = () => {
+  if (drag) { drag.el.classList.remove('drag'); drag.el.style.transform = ''; }
+  drag = null; dragged = false;
+};
 stage.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'mouse' || e.button !== 0 || !game || card || scr) return;
   const tile = e.target.closest && e.target.closest('.tile[data-id]');
   if (!tile) return;
   const id = +tile.dataset.id;
   if (!P.open(game, id) || game.shelf.includes(id)) return;
+  dragged = false;
   drag = { id, x: e.clientX, y: e.clientY, el: tile };
 });
 stage.addEventListener('pointermove', e => {
@@ -6471,8 +6476,12 @@ stage.addEventListener('pointerup', e => {
   q.el.classList.remove('drag'); q.el.style.transform = '';
   if (!dragged) return;
   const hit = document.elementFromPoint(e.clientX, e.clientY), cell = hit && hit.closest && hit.closest('rect.slot[data-cell]');
-  if (cell && +cell.dataset.cell >= game.shelf.length) { sel = q.id; tapSlot(+cell.dataset.cell); }
+  if (cell && +cell.dataset.cell >= game.shelf.length) { sel = q.id; tapSlot(+cell.dataset.cell); setTimeout(() => { dragged = false; }, 0); return; }
+  if ((hit && q.el.contains(hit)) || Math.hypot(e.clientX - q.x, e.clientY - q.y) <= 24) { press(q.el); setTimeout(() => { dragged = false; }, 0); return; }
+  dragged = false;
 });
+stage.addEventListener('pointercancel', e => { if (!e.pointerType || e.pointerType === 'mouse') dropDrag(); });
+stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') dropDrag(); });
 stage.addEventListener('click', e => {
   SND.wake(true);
   if (stale()) return;
