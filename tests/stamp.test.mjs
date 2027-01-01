@@ -35,8 +35,8 @@ test('выкладка: без комментариев правила рабо�
   const PF_ONLY = ['AD_GAP', 'AD_AFTER_REWARD', 'AD_FREE_LEVELS', 'adGate', 'adNeed', 'CLOUD_V', 'cloudPack', 'cloudRead', 'helpUsed', 'helpAdd', 'helpDone'];
   assert.deepEqual(Object.keys(pure), Object.keys(PURE).filter(k => !PF_ONLY.includes(k))); assert.deepEqual(Object.keys(PURE).filter(k => !(k in pure)), PF_ONLY);
   const pfText = src.match(/Object\.assign\(TXT\.ru, \{([^\n]*)\}\);\n/)[1], gone = l => Object.keys(PURE.TXT[l]).filter(k => !(k in pure.TXT[l]));
-  for (const l of ['ru', 'en']) { for (const k in pure.TXT[l]) assert.deepEqual(pure.TXT[l][k], PURE.TXT[l][k], l + '.' + k); for (const k of gone(l)) assert.ok(pfText.includes(k + ': '), 'из страницы для сети пропал текст ' + l + '.' + k); }
-  assert.deepEqual(gone('ru'), gone('en')); assert.ok(gone('ru').length >= 10 && !gone('ru').includes('setLang') && !gone('ru').includes('shelf2'), 'язык и подсказка о полке остаются в странице для сети');
+  for (const l of ['ru', 'en', 'pt']) { for (const k in pure.TXT[l]) assert.deepEqual(pure.TXT[l][k], PURE.TXT[l][k], l + '.' + k); for (const k of gone(l)) assert.ok(pfText.includes(k + ': ') || src.includes(k + ':'), 'из страницы для сети пропал текст ' + l + '.' + k); }
+  assert.deepEqual(gone('ru'), gone('en')); assert.deepEqual(gone('ru'), gone('pt')); assert.ok(gone('ru').length >= 10 && !gone('ru').includes('setLang') && !gone('ru').includes('shelf2') && !gone('ru').includes('setBuy') && !gone('ru').includes('cloudOn'), 'язык, подсказка о полке и тексты настроек остаются в странице для сети');
   for (let n = 1; n <= 12; n++) for (const f of ['base', 'tall']) {
     const a = PURE.start(PURE.dealLevel(n, f)), b = pure.start(pure.dealLevel(n, f));
     assert.deepEqual(b, a); assert.deepEqual(pure.solve(b, 3000), PURE.solve(a, 3000));

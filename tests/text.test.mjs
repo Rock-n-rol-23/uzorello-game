@@ -5,7 +5,8 @@ import {PURE} from './pure.mjs';
 test('словари: ключи совпадают, пустых строк нет, подстановки одни и те же', () => {
   const slots = s => (s.match(/\{\w+\}/g) || []).sort().join();
   assert.deepEqual(Object.keys(PURE.TXT.ru).sort(), Object.keys(PURE.TXT.en).sort());
-  for (const k of Object.keys(PURE.TXT.ru)) { assert.ok(PURE.TXT.ru[k] && PURE.TXT.en[k], k); assert.equal(slots(PURE.TXT.ru[k]), slots(PURE.TXT.en[k]), k); assert.ok(!/[а-яё]/i.test(PURE.TXT.en[k]), k); }
+  assert.deepEqual(Object.keys(PURE.TXT.ru).sort(), Object.keys(PURE.TXT.pt).sort());
+  for (const k of Object.keys(PURE.TXT.ru)) { assert.ok(PURE.TXT.ru[k] && PURE.TXT.en[k] && PURE.TXT.pt[k], k); assert.equal(slots(PURE.TXT.ru[k]), slots(PURE.TXT.en[k]), k); assert.equal(slots(PURE.TXT.ru[k]), slots(PURE.TXT.pt[k]), k); assert.ok(!/[а-яё]/i.test(PURE.TXT.en[k]), k); assert.ok(!/[а-яё]/i.test(PURE.TXT.pt[k]), k); }
 });
 test('тексты ТЗ дословно', () => {
   const T = PURE.TXT.ru;
@@ -25,8 +26,9 @@ test('счётчик пар: одна пара — «осталась»', () => 
 });
 test('фразы: одни и те же в обоих языках, для всех рисунков без пропусков', () => {
   assert.deepEqual(Object.keys(PURE.SAY.ru), Object.keys(PURE.SAY.en));
-  const N = PURE.WORDS.ru.length; assert.equal(PURE.WORDS.en.length, N); assert.ok(N === PURE.FACES || N === 24);
-  for (const l of ['ru', 'en']) for (const k of Object.keys(PURE.SAY[l])) for (let m = 0; m < N; m++) for (const at of ['tl', 'mm', 'br', 'tm', 'mr'])
+  assert.deepEqual(Object.keys(PURE.SAY.ru), Object.keys(PURE.SAY.pt));
+  const N = PURE.WORDS.ru.length; assert.equal(PURE.WORDS.en.length, N); assert.equal(PURE.WORDS.pt.length, N); assert.ok(N === PURE.FACES || N === 24);
+  for (const l of ['ru', 'en', 'pt']) for (const k of Object.keys(PURE.SAY[l])) for (let m = 0; m < N; m++) for (const at of ['tl', 'mm', 'br', 'tm', 'mr'])
     { const v = PURE.say(l, k, {a: m, b: m, n: 3, i: 2, of: 3, at, list: [m], st: 'top', text: 'Пример', date: '2026-12-22', win: true, r: m % 5, f: m % 6, k: PURE.MARKS[m % PURE.MARKS.length], to: 2 + m % 2, miss: [['hint', 'mix'], ['ret'], ['easy']][m % 3], goal: ['star', 'panno', 'rank'][m % 3], ch: m % 4, left: 1 + m, id: ['plank', 'oak', 'gzhel', 'khokhloma', 'gorodets'][m % 5], step: PURE.WS_STEPS[m % 28].id, v: m % 3, wins: m, stars: m, points: 100 * m, next: m + 1, seals: m, marks: m, pieces: m, main: m % 2 ? m : null}); assert.ok(v && !/undefined|null|NaN|  /.test(v), l + k + m + ': ' + v); }
 });
 test('русские падежи: образцы по родам', () => {

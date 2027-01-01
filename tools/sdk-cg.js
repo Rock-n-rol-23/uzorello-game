@@ -90,7 +90,8 @@
       uzorello: opt.ads === false ? {adGap: 0, wait: {full: ASK, rew: ASK}, ads: false} : {adGap: 0, wait: {full: ASK, rew: ASK}},
       features: {
         LoadingAPI: {ready: function () { quiet(function () { cg.game.loadingStop(); }); }},
-        GameplayAPI: {start: function () { want = true; sync(); }, stop: function () { want = false; sync(); }}
+        GameplayAPI: {start: function () { want = true; sync(); }, stop: function () { want = false; sync(); }},
+        Happy: {ping: function () { quiet(function () { cg.game.happytime(); }); }}
       },
       adv: {
         showFullscreenAdv: function (o) { ad('midgame', o && o.callbacks); },

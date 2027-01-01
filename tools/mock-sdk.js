@@ -81,6 +81,12 @@
     },
     on(name, fn) { (handlers[name] = handlers[name] || []).push(fn); },
     off(name, fn) { handlers[name] = (handlers[name] || []).filter(f => f !== fn); },
+    isAvailableMethod(name) { log.push('avail:' + name); return Promise.resolve(name.indexOf('leaderboards.') === 0); },
+    leaderboards: {
+      setScore(name, score) { log.push('lb.set:' + name + ':' + score); try { localStorage.setItem('mock-lb', JSON.stringify({name, score, rank: 4})); } catch (e) {} return Promise.resolve(); },
+      getPlayerEntry(name) { log.push('lb.get:' + name); try { const q = JSON.parse(localStorage.getItem('mock-lb') || 'null'); if (q && q.name === name) return Promise.resolve({score: q.score, rank: q.rank}); } catch (e) {} return Promise.reject(Object.assign(new Error('нет записи'), {code: 'LEADERBOARD_PLAYER_NOT_PRESENT'})); },
+    },
+    getLeaderboards() { log.push('getLeaderboards'); return Promise.resolve({setLeaderboardScore(name, score) { return ysdk.leaderboards.setScore(name, score); }, getLeaderboardPlayerEntry(name) { return ysdk.leaderboards.getPlayerEntry(name); }}); },
     getPayments() { log.push('getPayments'); return Promise.resolve(payments); },
     getPlayer(o) {
       log.push('getPlayer' + (o && o.scopes === false ? ':noscopes' : ''));

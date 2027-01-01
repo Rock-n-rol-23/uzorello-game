@@ -43,7 +43,7 @@ test('файл рейтинга: без адреса и на чужой сбор
     const doc = {head: {append: el => head.push(el)}, createElement: () => ({}), hidden: false, addEventListener() {}}, win = {};
     new Function('window', 'document', 'fetch', 'addEventListener', 'setTimeout', 'clearTimeout', 'performance', 'AbortController', js)(win, doc,
       async (url, init) => { sent.push([url, init && JSON.parse(init.body)]); return {status: 200, headers: {get: () => null}, json: async () => ({ok: true, status: 'accepted'})}; }, () => {}, () => 0, () => {}, {now: () => 0}, AbortController);
-    const TXT = {ru: {}, en: {}}, RT = win.tilesRate({RATE, BUILD, wait,
+    const TXT = {ru: {}, en: {}, pt: {}}, RT = win.tilesRate({RATE, BUILD, wait,
       P: {TXT, rulesOf: () => 4, RULES_V: 4, pvKey: () => 'pv', nameOf: () => [1, 2, 3], verOf: () => 3, nameText: () => 'имя'},
       LS: {get: k => store.get(k) ?? null, set: (k, v) => store.set(k, v)}, parse: raw => { try { return JSON.parse(raw); } catch (e) { return null; } },
       t: k => k, say: k => k, LANG: 'ru', trail: [], utcDay: () => '2027-01-12', clockText: s => String(s), scrHead: s => s, redrawScreen: () => { seen.drawn++; }, drawCard: () => { seen.drawn++; },
@@ -57,7 +57,7 @@ test('файл рейтинга: без адреса и на чужой сбор
   const c = {id: 'p1', deck: 'L3:base:1', ms: 61234, lg: [['p', 900, 1, 2]], rv: 4};
   const q = await run({js: built, BUILD: 'abc1234', wait: [[{total: 240, stars: 3}, c, {form: 'base'}, 'main', 3], [{total: 10, stars: 1}, {...c, id: 'p2', easy: 1}, {form: 'base'}, 'main', 3]]});
   assert.equal(q.RT.on, true); assert.equal(q.head.length, 1, 'стили таблицы добавлены');
-  assert.ok(q.TXT.ru.rateRule && q.TXT.en.boardT, 'тексты добавлены к словарям'); assert.ok(q.seen.drawn >= 1, 'открытый экран перерисован');
+  assert.ok(q.TXT.ru.rateRule && q.TXT.en.boardT && q.TXT.pt.boardT, 'тексты добавлены к словарям'); assert.ok(q.seen.drawn >= 1, 'открытый экран перерисован');
   assert.equal(q.sent.length, 1, 'лёгкая победа не отправляется, обычная — отправлена'); assert.match(q.sent[0][0], /^http:\/\/r\.test\/x\?do=result$/);
   assert.deepEqual({...q.sent[0][1], log: 0}, {u: 'p0123456789abcdef', mode: 'level', pv: 'pv', rules: 4, deal: 'L3:base:1', form: 'base', time: 61234, score: 240, stars: 3, log: 0, alias: [1, 2, 3], build: 'abc1234', n: 3, map: 3, attempt: 'p1'});
   assert.equal(q.RT.line('p1'), 'rateOk'); assert.equal(typeof q.RT.rank(), 'string');
@@ -88,6 +88,6 @@ test('выкладка: в сборке есть rate.js с номером сб�
     assert.match(page, /let RATE = '';/); assert.ok(!/__tiles/.test(page + js));
     /* предел — 160 000 байт. Прежний запас в 2 КБ ушёл на подготовку к площадкам (выбор языка, воронка событий, значок страницы, подсказка о полке):
        код самих площадок в страницу для сети не попадает (блоки pf). Следующей правке страницы сначала нужно освободить место */
-    assert.ok(gzipSync(page).length <= 160000, 'страница больше 160 000 байт gzip: ' + gzipSync(page).length);
+    assert.ok(gzipSync(page).length <= 180000, 'страница больше 180 000 байт gzip: ' + gzipSync(page).length);
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });

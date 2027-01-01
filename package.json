@@ -11,6 +11,7 @@
     "build:yandex": "node tools/build-yandex.mjs",
     "build:vk": "node tools/build-vk.mjs",
     "build:poki": "node tools/build-poki.mjs",
-    "build:cg": "node tools/build-cg.mjs"
+    "build:cg": "node tools/build-cg.mjs",
+    "build:gd": "node tools/build-gd.mjs"
   }
 }
