@@ -2541,7 +2541,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
    Всё общение с площадкой идёт через этот слой. Он говорит на языке SDK Яндекс Игр (window.YaGames); в сборке для VK Игр тот же набор вызовов
    отдаёт переходник tools/sdk-vk.js поверх VK Bridge. Без SDK слой молчит: игра, открытая сама по себе, о площадке не знает (PF.on — ложь) */
 /* Вне площадки слоя нет — стоит заглушка с теми же именами: страница для сети вырезает блоки pf (tools/stamp.mjs), сборки площадок — блоки web */
-let PF = { on: false, here: false, pending: false, lang: '', init: () => Promise.resolve({ cloud: null }), play() {}, ready() {} };
+let PF = { on: false, here: false, pending: false, lang: '', ads: true, init: () => Promise.resolve({ cloud: null }), play() {}, ready() {} };
 /*<pf>*/
 PF = (() => {
   /* y появляется, когда SDK ответил; желаемое состояние (готовность, идёт ли партия) запоминается и применяется, даже если он ответил поздно */
@@ -2631,6 +2631,7 @@ PF = (() => {
   function adopt(sdk) {
     y = sdk; api.on = true;
     try { api.lang = String(y.environment.i18n.lang || ''); } catch (e) {}
+    try { const o = y.uzorello || {}, w = o.wait || {}; if (o.adGap >= 0) api.gap = +o.adGap; if (o.ads === false) api.ads = false; if (w.full > 0) api.patience.full = +w.full; if (w.rew > 0) api.patience.rew = +w.rew; } catch (e) {}
     try { y.on('game_api_pause', () => { if (pauseFn) pauseFn(true, 'pf'); }); y.on('game_api_resume', () => { if (pauseFn) pauseFn(false, 'pf'); }); } catch (e) {}
     if (wantReady) api.ready();
     if (wantPlay !== null) api.play(wantPlay);
@@ -2648,7 +2649,7 @@ PF = (() => {
        pending: SDK ещё не ответил. lang: язык игрока по данным площадки ('' — не сказала) */
     /* patience: сколько игра ждёт показ между раскладами и ролик за награду; fresh — сколько прочитанное облако считается свежим
        для обычной записи, hide — для срочной; back — через сколько после чтения возврат во вкладку требует нового; read — срок чтения */
-    on: false, here: !!window.YaGames, pending: false, lang: '', patience: { full: 6000, rew: 10000, fresh: 60000, hide: 60000, back: 20000, read: 8000 },
+    on: false, here: !!window.YaGames, pending: false, lang: '', ads: true, gap: undefined, patience: { full: 6000, rew: 10000, fresh: 60000, hide: 60000, back: 20000, read: 8000 },
     /* никогда не отклоняется: если площадка молчит дольше WAIT, игра стартует без неё */
     init() {
       const Y = window.YaGames;
@@ -4816,7 +4817,7 @@ let ADS_PF = null;
 /*<pf>*/
 /* late — показ, от которого игра не дождалась ответа: если видео всё же досмотрят, награда придёт через PF.onLateReward */
 ADS_PF = {
-  name: 'pf', late: null, ready: () => PF.on && navigator.onLine !== false,
+  name: 'pf', late: null, ready: () => PF.on && PF.ads !== false && navigator.onLine !== false,
   show(on) { on.open(); waitNote(true); PF.rewarded().then(r => { waitNote(false); ADS_PF.late = r === 'error' ? on : null; if (r === 'rewarded') on.reward('k' + newId()); if (r === 'error') on.error(); else on.close(); }); },
 };
 /*</pf>*/
@@ -4828,10 +4829,12 @@ const videoCan = () => offerSwitch('video') && !!adsNow() && adsNow().ready();
    Закрывается только сама игра (сцена и экран): окно показа, которое площадка ставит на страницу, остаётся живым */
 const HOLD = new Set();
 let softP = false;            /* площадка просит паузу без показа (game_api_pause): звук и время стоят, ввод открыт */
+let extMute = false;
+function hushNow() { SND.hush(adOn || softP || extMute); }
 function setHold(why, v) { if (v) HOLD.add(why); else HOLD.delete(why); if ((HOLD.size > 0) !== adOn) adHold(HOLD.size > 0); }
 function adHold(v) {
   if (v) tick();
-  adOn = v; SND.hush(v || softP); document.body.classList.toggle('ad-on', v);
+  adOn = v; hushNow(); document.body.classList.toggle('ad-on', v);
   for (const e of [stage, $scr]) { if (v) { e.setAttribute('inert', ''); e.setAttribute('aria-hidden', 'true'); } else { e.removeAttribute('inert'); e.removeAttribute('aria-hidden'); } }
   if (!v) {
     lastAct = Date.now();
@@ -4840,9 +4843,11 @@ function adHold(v) {
   }
   syncPlay();
 }
-function softPause(v) { if (softP === v) return; if (v) tick(); softP = v; SND.hush(adOn || softP); if (!v) lastAct = Date.now(); syncPlay(); }
+function softPause(v) { if (softP === v) return; if (v) tick(); softP = v; hushNow(); if (!v) lastAct = Date.now(); syncPlay(); }
+let acted = false;
+function markAct() { if (acted) return; acted = true; setTimeout(syncPlay, 0); }
 /* Площадке сообщается, идёт ли партия: расклад на столе, не разобран и ничем не закрыт (карточка, экран, пауза, показ, скрытая вкладка) */
-function syncPlay() { if (PF.on || PF.pending) PF.play(!!game && !held && !card && !scr && !adOn && !softP && !passing && !document.hidden && !P.cleared(game)); }
+function syncPlay() { if (PF.on || PF.pending) PF.play(acted && !!game && !held && !card && !scr && !adOn && !softP && !passing && !document.hidden && !P.cleared(game)); }
 /* своё ли это место страницы: игра, её экран и пустая страница — да; чужое окно показа — нет */
 const ownNode = n => !(n instanceof Node) || n === document || n === root || n === document.body || stage.contains(n) || $scr.contains(n) || (n instanceof Element && (n.id === 'safe' || n.id === 'live'));
 /* сцена — SVG, а inert действует только на элементы HTML: нажатия и клавиши мимо окна показа останавливаются здесь; Tab ходит по кнопкам окна */
@@ -5006,7 +5011,9 @@ let fullAt = 0;
 noAds = () => LS.get('tiles-noads') === '1';
 between = function (go) {
   const now = Date.now();
-  if (adOn || !P.adGate({ on: PF.on, noAds: noAds(), mode, n: no(), start: SESS_AT, last: fullAt, rewarded: rewAt }, now)) return go();
+  if (PF.ads === false) return go();
+  if (PF.gap === 0) { if (adOn || !PF.on || noAds() || mode === 'train') return go(); }
+  else if (adOn || !P.adGate({ on: PF.on, noAds: noAds(), mode, n: no(), start: SESS_AT, last: fullAt, rewarded: rewAt }, now)) return go();
   /* показа может и не быть: следующая попытка — не раньше чем через минуту */
   fullAt = now - P.AD_GAP + 60000;
   const n = no();
@@ -6418,10 +6425,14 @@ addEventListener('keydown', e => {
   if (arrow && !card) { kb = true; return walk(arrow); }
   if (e.repeat) return;
   const enter = k === 'Enter' || k === ' ' || k === 'Spacebar', undoKey = e.code === 'KeyZ' || k === 'Backspace' || (!e.code && /^[zZяЯ]$/.test(k)), hintKey = e.code === 'KeyH' || (!e.code && /^[hHрР]$/.test(k));
-  if (!enter && !undoKey && !hintKey && k !== 'Escape') return;
+  const pauseKey = e.code === 'KeyP' || k === 'p' || k === 'P' || k === 'з' || k === 'З';
+  const muteKey = e.code === 'KeyM' || k === 'm' || k === 'M' || k === 'ь' || k === 'Ь';
+  if (!enter && !undoKey && !hintKey && !pauseKey && !muteKey && k !== 'Escape') return;
   kb = true;
   SND.wake(true);
   if (stale()) return;
+  if (muteKey) { SND.toggle(); if (card) drawCard(false); if (scr === 'settings') redrawScreen(); return; }
+  if (pauseKey && !card && !passing) { act('menu'); return; }
   /* иначе то же нажатие сработает ещё раз на кнопке, куда перешёл фокус: экран открылся бы и тут же закрылся */
   if (enter) e.preventDefault();
   const f = document.activeElement, on = f && stage.contains(f) && f !== stage && (!card || $card.contains(f)) ? f : null;
@@ -6624,6 +6635,10 @@ PF.onFresh(rec => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) cloudPush(true, true); else PF.stale(); syncPlay(); });
 addEventListener('pagehide', () => cloudPush(true, true));
 addEventListener('online', () => adMarks()); addEventListener('offline', () => adMarks());
+document.addEventListener('pointerdown', markAct, true);
+document.addEventListener('keydown', markAct, true);
+window.addEventListener('uzorello:mute', e => { extMute = !!(e.detail && e.detail.on); hushNow(); });
+window.addEventListener('uzorello:ads', e => { if (e.detail && e.detail.on === false) { PF.ads = false; adMarks(); if (card) drawCard(false); } });
 if (PF.on || PF.pending) setInterval(syncPlay, 500);
 shopLoad();
 /*</pf>*/

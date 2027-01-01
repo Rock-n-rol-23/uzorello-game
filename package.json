@@ -9,6 +9,8 @@
     "phone": "node tools/serve.mjs . 8780 --lan",
     "bot": "node tools/bot.mjs",
     "build:yandex": "node tools/build-yandex.mjs",
-    "build:vk": "node tools/build-vk.mjs"
+    "build:vk": "node tools/build-vk.mjs",
+    "build:poki": "node tools/build-poki.mjs",
+    "build:cg": "node tools/build-cg.mjs"
   }
 }

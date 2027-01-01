@@ -88,7 +88,7 @@ test('библиотека VK Bridge лежит в репозитории без
   assert.match(read('tools/build-vk.mjs'), /715c31f8794386a5701786e67a3d9d244890ac43e34e7a16a871b0eaf3d01f97/, 'сборка сверяет ту же сумму');
 });
 
-test('ключи сборки: покупка и счётчик включаются только явно', () => {
+test('ключи сборки: покупка, счётчик и Basic включаются только явно', () => {
   const plain = platformPage(src, SDK, {build: 't'});
   assert.ok(!plain.includes('UZORELLO_IAP=') && !plain.includes('metrika') && !plain.includes('UZORELLO_VK_ITEMS='));
   const iap = platformPage(src, SDK, {build: 't', iap: true});
@@ -97,7 +97,9 @@ test('ключи сборки: покупка и счётчик включают
   assert.ok(ym.includes('window.UZORELLO_YM_ID=12345;') && ym.includes('https://mc.yandex.ru/metrika/tag.js'), 'счётчик включён номером');
   const vk = platformPage(src, SDK, {build: 't', iap: true, vkItems: [{id: 'noAds', price: ''}]});
   assert.ok(vk.includes('window.UZORELLO_VK_ITEMS=[{"id":"noAds","price":""}];'));
-  for (const bad of [['tools/build-yandex.mjs', '--prod'], ['tools/build-yandex.mjs', '--ym=abc'], ['tools/build-vk.mjs', '--ym=1']]) {
+  const basic = platformPage(src, SDK, {build: 't', ads: false});
+  assert.ok(basic.includes('<script>window.UZORELLO_ADS=false;</script>\n' + SDK));
+  for (const bad of [['tools/build-yandex.mjs', '--prod'], ['tools/build-yandex.mjs', '--ym=abc'], ['tools/build-vk.mjs', '--ym=1'], ['tools/build-poki.mjs', '--basic'], ['tools/build-cg.mjs', '--iap']]) {
     const r = spawnSync('node', bad, {cwd: root, encoding: 'utf8'});
     assert.equal(r.status, 2, bad.join(' ')); assert.match(r.stderr, /сборка остановлена/);
   }
