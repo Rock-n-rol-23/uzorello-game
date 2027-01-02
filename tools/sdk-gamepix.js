@@ -121,10 +121,18 @@
       getPlayer: function () { return Promise.resolve(player); }
     };
     if (!gpx) sdk.uzorello.ads = false;
-    quiet(function () { gpx.events.on('pause', onPause); });
-    quiet(function () { gpx.events.on('resume', onResume); });
-    quiet(function () { gpx.events.on('soundOff', function () { silent = true; mute(true); }); });
-    quiet(function () { gpx.events.on('soundOn', function () { silent = false; mute(held); }); });
+    /* SDK v3 зовёт GamePix.on.<имя>, а если там не функция — GamePix.<имя>; без них пишет «has not been declared».
+       Подписка events.on срабатывает вместе с ними, поэтому здесь её нет: один сигнал — один вызов */
+    var declared = {
+      pause: onPause,
+      resume: onResume,
+      soundOff: function () { silent = true; mute(true); },
+      soundOn: function () { silent = false; mute(held); }
+    };
+    Object.keys(declared).forEach(function (name) {
+      quiet(function () { if (!gpx.on || typeof gpx.on !== 'object') gpx.on = {}; gpx.on[name] = declared[name]; });
+      quiet(function () { gpx[name] = declared[name]; });
+    });
     loading(10);
 
     return {
