@@ -9,7 +9,7 @@ const py = spawnSync('python3', ['-c', 'from playwright.sync_api import sync_pla
 if (py.status !== 0) throw new Error('для проверки мыши нужен Python Playwright: python3 -m pip install playwright && python3 -m playwright install chromium\n' + (py.stderr || py.stdout));
 
 const run = (...a) => execFileSync('node', a, {cwd: root, encoding: 'utf8'});
-run('tools/build-yandex.mjs');
+run('tools/build-yandex.mjs', '--dev');
 run('tools/build-vk.mjs');
 run('tools/build-cg.mjs');
 run('tools/build-poki.mjs');
