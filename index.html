@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Узорелло — найди пару</title>
-<meta name="tiles-build" content="88c2004 2027-01-02T03:30:37Z">
+<meta name="tiles-build" content="f18027a 2027-01-02T17:20:36Z">
 <meta name="robots" content="noindex">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
@@ -5010,7 +5010,7 @@ try { history.replaceState(null, '', location.pathname + (String(qs) ? '?' + Str
 if (window.YaGames) PF.init().then(GAME); else GAME({ cloud: null });
 </script>
 <script>(function(){
-var cur='88c2004';
+var cur='f18027a';
 function check(){
 fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
 var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;
