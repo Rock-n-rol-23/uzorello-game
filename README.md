@@ -60,13 +60,14 @@ npm start
 | `npm run build:gd` | Архив для GameDistribution: `dist/uzorello-gd.zip` |
 | `npm run build:gamepix` | Архив для GamePix: `dist/uzorello-gamepix.zip` |
 | `GAMEMONETIZE_GAME_ID=… npm run build:gamemonetize` | Архив для GameMonetize: `dist/uzorello-gamemonetize.zip` |
+| `npm run build:gamepush` | Архив для GamePush: `dist/uzorello-gamepush.zip` (нужны `GAMEPUSH_PROJECT_ID` и `GAMEPUSH_PUBLIC_TOKEN`) |
 
-Сценарии в настоящем браузере лежат в `tools/e2e.py`, `tools/sweep.py`, `tools/speed.py` и `tools/e2e-pf.py`
-(сборки площадок). Им нужны Python и Playwright. Браузер они открывают без звука через `tools/quiet.py`.
+Сценарии в настоящем браузере лежат в `tools/e2e.py`, `tools/sweep.py`, `tools/speed.py`, `tools/e2e-pf.py`
+(сборки площадок) и `tools/e2e-gamepush.py` (сборка для GamePush). Им нужны Python и Playwright. Браузер они открывают без звука через `tools/quiet.py`.
 
 ## Сборки для площадок
 
-Игра умеет работать внутри Яндекс Игр, «VK Игр», CrazyGames, Poki, GameDistribution, GamePix и GameMonetize: видео за помощь, показ между раскладами, облачная запись
+Игра умеет работать внутри Яндекс Игр, «VK Игр», CrazyGames, Poki, GameDistribution, GamePix, GameMonetize и GamePush: видео за помощь, показ между раскладами, облачная запись
 прогресса, пауза по сигналу площадки, язык игрока. Всё общение с площадкой идёт через один слой в `index.html`;
 на обычной странице он молчит.
 
@@ -83,6 +84,9 @@ npm start
 - `npm run build:gamemonetize` собирает `dist/uzorello-gamemonetize.zip`. Идентификатор игры берётся из `GAMEMONETIZE_GAME_ID` или ключа `--game-id=…`;
   без него архив называется `uzorello-gamemonetize-NO-ID.zip` и для загрузки не годится. SDK подключается с адреса площадки,
   переходник — `tools/sdk-gamemonetize.js`. Подробности — в `docs/gamemonetize.md`.
+- `GAMEPUSH_PROJECT_ID=… GAMEPUSH_PUBLIC_TOKEN=… npm run build:gamepush` собирает `dist/uzorello-gamepush.zip`. Загрузчик SDK GamePush
+  стоит перед `</body>`, переходник — `tools/sdk-gamepush.js`. Без идентификаторов получается пробный `dist/uzorello-gamepush-NO-ID.zip`,
+  загружать его нельзя. Настройка панели, язык по площадкам и облачное поле `progress` описаны в `docs/gamepush.md`.
 - Из сборок площадок вырезаны запрос `offers.json`, отправка событий, загрузка `rate.js` и самообновление
   страницы: внешних запросов в них нет.
 - Ключ `--dev` кладёт рядом сборку с макетом площадки (`dist/yandex-dev`, `dist/vk-dev`) для проверки в браузере.

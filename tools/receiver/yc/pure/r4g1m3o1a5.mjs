@@ -2070,8 +2070,8 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   const RU_LANGS = ['ru', 'be', 'kk', 'kz', 'uk', 'ua', 'uz'];
   const langCode = v => (typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '');
   const langPick = v => { const s = langCode(v); return s === 'pt' ? 'pt' : RU_LANGS.includes(s) ? 'ru' : s ? 'en' : ''; };
-  const langOf = ({url, saved, sdk, nav} = {}) => {
-    for (const v of [url, saved]) if (v === 'ru' || v === 'en' || v === 'pt') return v;
+  const langOf = ({lock, url, saved, sdk, nav} = {}) => {
+    for (const v of [lock, url, saved]) if (v === 'ru' || v === 'en' || v === 'pt') return v;
     return langPick(sdk) || langPick(Array.isArray(nav) ? nav[0] : nav) || 'en';
   };
   /*<pf>*/
@@ -2205,4 +2205,4 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   return PUB;
 })();
 export { PURE };
-export const KEY = "r4g1m3o1a5", SHA = "d2caa399c3f7d680fd9bd6c84f75a3b15c367e77cf589d948970005b50d1d89f";
+export const KEY = "r4g1m3o1a5", SHA = "e2c945637392edfb3235472f2d72324eb93b09133cd096e87f16864ffffaaedc";
