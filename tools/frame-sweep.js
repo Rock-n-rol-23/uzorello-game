@@ -24,7 +24,7 @@
    - два элемента рамки накладываются (с бейджами и подписями);
    - бейдж кнопки накладывается на её подпись, подпись ближе 4 к краю своей кнопки;
    - цель меньше 44 на 44, текст мельче 14;
-   - подсказка заходит на поле, полку или «Отмену», её текст ближе 4 к краю;
+   - подсказка заходит на поле, полку, «Отмену» или название расклада, её текст ближе 4 к краю;
    - плитка общей формы и формы, выбранной игрой, меньше 40. Высокая форма, взятая принудительно ('tall'), бывает мельче:
      так выглядит поворот телефона посреди расклада, плитка там 28–35 и нарушением не считается. */
 window.sweepFrames = async function (step = 24, extra = [], opts = {}) {
@@ -99,6 +99,7 @@ window.sweepFrames = async function (step = 24, extra = [], opts = {}) {
       if (m < edge - .1) fails.push(`${at}: подсказка у края ${Math.round(m)}`);
       if (gapOf(box, board) < lapMin) fails.push(`${at}: подсказка на поле, заход ${Math.round(-gapOf(box, board))}`);
       for (const e of svg.querySelectorAll('rect.slot, g.btn[data-act="undo"]')) if (!e.closest('.tile') && gapOf(box, R(e)) < lapMin) fails.push(`${at}: подсказка закрывает ${name(e)}`);
+      for (const e of svg.querySelectorAll('.head')) if (gapOf(box, R(e)) < lapMin) fails.push(`${at}: подсказка закрывает название`);
       for (const e of svg.querySelectorAll('.tip text')) { const r = R(e), q = Math.min(r.x - box.x, box.r - r.r, r.y - box.y + 3, box.b - r.b + 3); low('labelInside', q, at + ': подсказка'); if (q < (small ? 0 : 3)) fails.push(`${at}: текст подсказки «${e.textContent.slice(0, 14)}» у края, ${Math.round(q * 10) / 10}`); }
       if (svg.querySelectorAll('.tip text').length && tip.split(' ').length > svg.querySelector('.tip').textContent.split(' ').length + svg.querySelectorAll('.tip text').length) cut++;
     }

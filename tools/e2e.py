@@ -59,6 +59,7 @@ class G:
             else: await s.click(('#g-card ' if await s.ev('__tiles.card()') else '#g-frame ') + '[data-act="home"]')
             await s.until("__tiles.scr()==='home'", what='мастерская'); return await s.tap(a)
         if a in ('rules', 'settings') and not await s.ev('__tiles.card()') and not await s.ev(f"!!document.querySelector('#g-frame [data-act=\"{a}\"]')"): await s.act('menu')
+        if not await s.ev('__tiles.card()') and await s.ev(f"(e=>!!e&&!e.getClientRects().length&&!!document.querySelector('#g-tip .over'))(document.querySelector('#g-frame [data-act=\"{a}\"]'))"): await s.click('#g-tip .tip'); await s.wait(150)
         await s.click(('#g-card ' if await s.ev('__tiles.card()') else '#g-frame ') + f'[data-act="{a}"]')
     async def tile(s, i): await s.click(f'.tile[data-id="{i}"]')
     async def wait(s, ms): await s.p.wait_for_timeout(ms)
