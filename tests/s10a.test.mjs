@@ -64,7 +64,7 @@ test('идеальный расклад не меняет счёт, звёзды
   assert.deepEqual(strip(a.pr), strip(b.pr)); assert.equal(P.points(a.pr), P.points(b.pr)); assert.deepEqual([a.up, a.quick, a.star, a.rank], [b.up, b.quick, b.star, b.rank]);
   const q = {n: 9, pairs: 18, ser: 3, h: 0, s: 0, f: 0, r: 0, ms: 60000, cls: 0};
   assert.equal(P.score(q).stars, 3); assert.equal('pf' in P.score(q), false);
-  assert.equal(P.pvKey(), 'r' + P.RULES_V + 'g' + P.GEN + 'm' + P.MAP_V + 'o' + P.ORD_V + 'a' + P.ART_V); assert.equal(P.pvKey(), 'r4g1m3o1a4', 'ключ версий: правила прежние, рисунки версии 4 (цветные торцы)');
+  assert.equal(P.pvKey(), 'r' + P.RULES_V + 'g' + P.GEN + 'm' + P.MAP_V + 'o' + P.ORD_V + 'a' + P.ART_V); assert.equal(P.pvKey(), 'r4g1m3o1a5', 'ключ версий: правила прежние, рисунки версии 5 (золотой ключ, плитки под замком и морозные)');
 });
 
 test('сохранение, перенос и слияние: отметка читается только как 1, переживает экспорт и импорт, при слиянии не теряется', () => {

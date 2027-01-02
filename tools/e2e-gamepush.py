@@ -51,7 +51,7 @@ class Game:
         if mock: self.store['mock-gamepush'] = json.dumps(mock)
         self.errs, self.reqs = [], []
 
-    async def open(self):
+    async def open(self, home=False):
         w, h = self.size
         self.ctx = await self.b.new_context(viewport={'width': w, 'height': h}, has_touch=self.touch, is_mobile=self.touch, locale=self.locale)
         p = self.p = await self.ctx.new_page()
@@ -82,6 +82,7 @@ class Game:
         if self.url == DEV: await self.until("typeof __tiles==='object'&&__tiles.state()", 15000)
         else: await self.f.wait_for_selector('#g-board .tile', timeout=15000)
         self.took = time.time() - t
+        if not home and await self.ev("!!document.querySelector('#scr [data-scr=\"play\"]')"): await self.play()
         return self
 
     async def ev(self, js): return await self.f.evaluate(js)
@@ -103,6 +104,14 @@ class Game:
         q = await self.ev(f"(sel=>{{const e=document.querySelector(sel);if(!e)return null;e.scrollIntoView({{block:'center'}});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})({json.dumps(sel)})")
         if not q: raise RuntimeError('на экране нет ' + sel)
         await self.hit(*q)
+    async def play(self):
+        await self.tap('play')
+        await self.until("!document.querySelector('#scr [data-scr=\"play\"]')", what='поле после мастерской')
+    async def locks(self, what):
+        await self.until("__tiles.level()===4&&__tiles.card()==='fxLock'", what='карточка о замках на №4')
+        check(await self.ev("document.querySelectorAll('#g-card .fx-demo .tile').length") == 4, what + ': карточка о замках без картинки')
+        await self.fits(what + ' карточка о замках'); await self.click('#g-card [data-act="close"]')
+        await self.until('!__tiles.card()', what='№4 после карточки о замках')
     async def move(self):
         m = next(m for m in await self.ev('PURE.solve(__tiles.state(),20000).moves') if m['t'] == 'pair')
         n = (await self.st())['n']
@@ -132,12 +141,16 @@ class Game:
 async def sizes(b):
     for w, h, touch in SIZES:
         tag = f'{w}x{h} ' + ('касания' if touch else 'мышь')
-        g = await Game(b, (w, h), touch, store=LEARN).open()
+        g = await Game(b, (w, h), touch, store=LEARN).open(home=True)
         check(await g.ev('window.top!==window.self'), tag + ': игра не в рамке')
         await g.wait(500)
+        x = await g.ev("({scr:__tiles.scr(),ch:document.querySelectorAll('#scr .way-ch li').length,plan:document.querySelectorAll('#scr .home-plan li').length})")
+        check(x['scr'] == 'home' and (x['ch'] == 4 or h < 700), f'{tag}: новичка встречает не мастерская: {x}')
+        await g.fits(tag + ' мастерская', True); await g.shot(f'{w}x{h}-home')
         check(await g.ev("__tiles.pf.on&&__mock.log.includes('gameStart')"), tag + ': SDK не принят')
         check(not await g.ev(SHOWS), tag + ': реклама при запуске')
         check(not await g.ev(LINKS), tag + f': внешние ссылки {await g.ev(LINKS)}')
+        await g.play(); await g.wait(400); check(not await g.ev(SHOWS), tag + ': реклама при выходе из мастерской')
         await g.fits(tag + ' расклад'); await g.move(); await g.move(); await g.shot(f'{w}x{h}-play')
         await g.wait(600); check(await g.ev("__mock.log.includes('gameplayStart')"), tag + ': площадке не сообщено о начале партии')
         await g.settings(); await g.fits(tag + ' настройки', True); await g.shot(f'{w}x{h}-settings')
@@ -155,7 +168,7 @@ async def inter(b):
         tag = f'показ между раскладами {size[0]}x{size[1]}'
         g = await Game(b, size, touch, q='level=3', store=LEARN, mock={'type': 'OK'}).open()
         await g.quick(); await g.wait(400); await g.click('#g-card [data-act="next"]')
-        await g.until('__tiles.level()===4&&!__tiles.card()', what='№4'); check(not await g.ev(SHOWS), tag + ': показ в первые 180 с сеанса')
+        await g.locks(tag); check(not await g.ev(SHOWS), tag + ': показ в первые 180 с сеанса')
         await g.ev("window.name='200000'")
         await g.quick(); await g.wait(400); check(not await g.ev(SHOWS), tag + ': показ без перехода'); await g.click('#g-card [data-act="next"]')
         await g.until("!!document.getElementById('mock-ad')", 6000, 'показ после №4')
@@ -181,7 +194,7 @@ async def rew(b):
         await g.until('__tiles.state().cap===3&&!__tiles.ad().on', what='третье место после видео'); await g.wait(1300)
         s = await g.st(); check(s['cap'] == 3 and await g.ev(SHOWS) == ['show:rewarded'], f'{tag}: награда не одна: {s}')
         check(not s['ad']['on'] and not s['ad']['soft'] and not s['ad']['hushed'], f'{tag}: после видео игра не продолжилась: {s}')
-        await g.quick(); await g.wait(400); await g.click('#g-card [data-act="next"]'); await g.until('__tiles.level()===4&&!__tiles.card()', what='№4')
+        await g.quick(); await g.wait(400); await g.click('#g-card [data-act="next"]'); await g.locks(tag)
         check(await g.ev(SHOWS) == ['show:rewarded'], tag + ': показ между раскладами сразу после видео')
         print(tag + ': сошлось', flush=True); await g.close(tag)
     g = await Game(b, (375, 667), True, q='level=3', store=LEARN).open()
@@ -207,7 +220,7 @@ async def noad(b):
         if s['card']: await g.ev("__tiles.card()")
         await g.quick() if not s['card'] else None
         if not s['card']:
-            await g.wait(400); await g.click('#g-card [data-act="next"]'); await g.until('__tiles.level()===4&&!__tiles.card()&&!__tiles.ad().on', 8000, '№4: переход без рекламы не задерживается')
+            await g.wait(400); await g.click('#g-card [data-act="next"]'); await g.locks(tag); check(not (await g.st())['ad']['on'], tag + ': переход на №4 без рекламы задержан')
         await g.close(tag)
     print('отказ рекламы: сошлось', flush=True)
 

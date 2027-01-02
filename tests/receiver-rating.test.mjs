@@ -56,9 +56,9 @@ async function win(m, u, took = 60 * SEC, x = {}) {
 }
 /* столько чужих результатов, все медленнее 60 с */
 async function crowd(m, n, took = i => (90 + i) * SEC, from = 0) { for (let i = from; i < from + n; i++) { const t = m.clock.t, r = await win(m, 'other-' + i, took(i)); assert.equal(r.status, 'accepted', JSON.stringify(r)); m.clock.t = t; } }
-const levelDeal = (n, form) => { const list = P.dealParts(n, form, {ver: P.MAP_V, pool: P.poolAt(n)}); return {list, deal: list.map(p => p.deck).join('+'), map: P.verOf(list[0].deck)}; };
+const levelDeal = (n, form, fx = false) => { const list = P.dealParts(n, form, {ver: P.MAP_V, pool: P.poolAt(n), fx}); return {list, deal: list.map(p => p.deck).join('+'), map: P.verOf(list[0].deck)}; };
 function levelBody(u, n, form, x = {}) {
-  const {list, deal, map} = levelDeal(n, form), cap = P.mapLevel(n, map).cap[0], log = [];
+  const {list, deal, map} = levelDeal(n, form, !!x.fx), cap = P.mapLevel(n, map).cap[0], log = [];
   let ms = 0, ser = 0, shelved = 0, pairs = 0;
   list.forEach((part, i) => { if (i) log.push(['n', ms]); const g = play(P.startPart(part, cap), {step: x.step ?? 2 * SEC, from: ms}); log.push(...g.log); ms = g.ms; ser += g.s.ser; shelved += g.s.shelved; pairs += g.s.tiles.length / 2; });
   const L = P.mapLevel(n, map), time = x.time ?? ms, sc = P.score({rv: P.RULES_V, easy: false, r: 0, n, pairs, ser, h: 0, s: shelved, f: 0, ms: time, cls: L.hard ? L.cls : 0});
@@ -670,4 +670,18 @@ test('S8f: место за дату уже есть — опоздавшая и�
   /* у кого места нет, причины прежние */
   const st3 = await m.post('start', startBody('placed-2', {restart: true}));
   assert.equal(st3.ok, false, 'старт на закрытую дату не выдаётся: ' + JSON.stringify(st3));
+});
+
+test('особые плитки: сервер принимает расклад №4 с замками и №13 с морозными плитками, а расклад прежней сборки без них — тоже', async () => {
+  const m = make({perMinute: 1e6});
+  for (const n of [4, 13]) {
+    const form = P.mapLevel(n).variants[0].form, withFx = levelBody('fx' + n, n, form, {fx: true}), plain = levelBody('old' + n, n, form);
+    assert.ok(/:x1$/.test(withFx.deal), withFx.deal); assert.ok(!/:x1/.test(plain.deal), plain.deal);
+    for (const body of [withFx, plain]) { const r = await m.post('result', body); assert.equal(r.code, 200, JSON.stringify(r)); assert.notEqual(r.reason, 'deal', JSON.stringify(r)); assert.notEqual(r.reason, 'log', JSON.stringify(r)); assert.notEqual(r.status, 'rejected', JSON.stringify(r)); }
+  }
+  const form = P.mapLevel(4).variants[0].form, bad = levelBody('cheat', 4, form, {fx: true}), part = P.dealParts(4, form, {pool: P.poolAt(4), fx: true})[0], lk = part.lk[0];
+  const st = P.startPart(part, 2), twin = st.tiles.findIndex((t, i) => i !== lk && t.face === st.tiles[lk].face);
+  bad.log = [['p', 2000, lk, twin], ...bad.log.map(a => [a[0], a[1] + 2000, ...a.slice(2)])]; bad.attempt = 'cheat-1';
+  const r = await m.post('result', bad);
+  assert.notEqual(r.status, 'accepted', 'пара с плиткой под замком до ключей — не ход: ' + JSON.stringify(r));
 });

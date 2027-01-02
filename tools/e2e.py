@@ -99,11 +99,15 @@ class G:
         await s.p.goto(url); await s.wait(ms)
         if not home: await s.back()
     async def ls(s, k): return json.loads(await s.ev(f"JSON.stringify(localStorage.getItem('{k}'))"))
-async def opened(b, errs, w=375, h=812, q='', ls=None, init='', ctx=None, home=False, until='load', **k):
+# особые плитки (под замком, морозные) и карточки знакомства с ними проверяет свой сценарий (fx=True)
+# прежние сценарии проверяют свою механику на прежних раздачах: особые плитки у них выключены переключателем (?flags=fx:0 дописывается к адресу до запуска игры)
+FX_SEEN = "(()=>{try{const u=new URL(location.href),f=u.searchParams.get('flags')||'';if(!/(^|,)fx:/.test(f)){u.searchParams.set('flags',f?f+',fx:0':'fx:0');history.replaceState(null,'',u)}}catch(e){}})();if(!sessionStorage.zfx){sessionStorage.zfx=1;try{const o=JSON.parse(localStorage.getItem('tiles-learn')||'{}');o.fxLock=1;o.fxIce=1;localStorage.setItem('tiles-learn',JSON.stringify(o))}catch(e){}}"
+async def opened(b, errs, w=375, h=812, q='', ls=None, init='', ctx=None, home=False, until='load', fx=False, **k):
     k_home = home; c = ctx or await b.new_context(viewport={'width': w, 'height': h}, **k)
     g = await c.new_page(); g.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await g.add_init_script(CLOCK + init)
     if ls: await g.add_init_script("if(!sessionStorage.z){sessionStorage.z=1;const o=(" + ls + ");for(const k in o)localStorage.setItem(k,typeof o[k]=='string'?o[k]:JSON.stringify(o[k]))}")
+    if not fx: await g.add_init_script(FX_SEEN)
     await g.goto(BASE + q, wait_until=until); await g.wait_for_timeout(500)
     # вернувшегося игрока без начатой партии встречает мастерская: прежние сценарии идут с неё на поле главной кнопкой
     if not k_home and await g.evaluate("!document.getElementById('scr').hidden"): await G(g).tap('play'); await g.wait_for_timeout(250)
@@ -972,13 +976,13 @@ async def s_q33(b, e):
     await g.tap('settings'); await g.wait(420); await g.tap('curt'); await g.wait(250); need((await prog(g))['decor']['curtains'] == 0, 'в настройках занавески не меняются'); await g.p.keyboard.press('Escape'); await g.wait(420)
     await g.tap('play'); await g.wait(300); need(await g.scr() is None and (await g.st())['lvl'] == 6, 'после выбора занавесок игра не продолжается'); await c.close()
 async def s_ws11(b, e):
-    """WS-11: до половины первого расклада страница не запрашивает иллюстрации мастерской; к карточке победы они уже есть"""
+    """WS-11: первый экран — мастерская, поэтому при запуске запрошена только её исходная стена; иллюстрации шага карточки победы — не раньше половины первого расклада; к карточке победы они уже есть"""
     c = await b.new_context(viewport={'width': 390, 'height': 844}); seen = []; c.on('request', lambda r: seen.append(r.url.split('/')[-1]) if '/ws/' in r.url else None)
-    g, _ = await opened(b, e, 390, 844, ctx=c); await g.wait(900); need((await g.st())['lvl'] == 1 and not seen, f'при первом запуске запрошены иллюстрации: {seen[:3]}')
+    g, _ = await opened(b, e, 390, 844, ctx=c); await g.wait(900); base = len(seen); need((await g.st())['lvl'] == 1 and 0 < base <= 4 and all(x.endswith('-0.webp') for x in seen), f'при первом запуске запрошена не только исходная стена: {seen[:6]}')
     moves = await g.ev('PURE.solve(__tiles.state(),20000).moves'); pairs = [m for m in moves if m['t'] == 'pair']; first = None
     for i, m in enumerate(moves):
         await (g.pair(m['a'], m['b']) if m['t'] == 'pair' else g.shelf(m['a']))
-        if seen and first is None: first = sum(1 for x in moves[:i + 1] if x['t'] == 'pair')
+        if len(seen) > base and first is None: first = sum(1 for x in moves[:i + 1] if x['t'] == 'pair')
     need(first is not None and first * 2 >= len(pairs), f'иллюстрации запрошены после {first} пар из {len(pairs)}: раньше половины или никогда')
     await g.won(b=True); await g.until("!document.querySelector('#g-card svg.ws-off')", what='сцена на карточке победы'); await c.close()
 async def s_back2(b, e):
@@ -1254,12 +1258,12 @@ async def s_order(b, e):
     t = await g.text(); need('1 из 3' in t, t); await g.act('exit'); await g.wait(700); s = await g.st(); need(s['mode'] == 'main' and s['lvl'] == 6, str(s))
     ev = await logs(g); need(len([x for x in ev if x['e'] == 'order_win']) == 2 and len([x for x in ev if x['e'] == 'reward_granted' and x.get('kind') == 'frame_part']) == 1, 'события заказа'); await c.close()
 async def s_q34(b, e):
-    """Q-34, DY-01, UI-16: в варианте а заказ открывается после №5, в варианте б — после №2; после перезапуска на следующую дату с начатым основным полем группа и позиция на месте, метка у «Домой» ведёт к заказу"""
-    for arm, at in (('a', 5), ('b', 2)):
+    """Q-34, DY-01, UI-16: заказ открывается после №1 у всех (группа проверки daily ни на что не влияет); после перезапуска на следующую дату с начатым основным полем группа и позиция на месте, метка у «Домой» ведёт к заказу"""
+    for arm, at in (('a', 5), ('b', 2)):   # at — сколько раскладов пройти до перезапуска
         g, c = await opened(b, e, q='?flags=daily:' + arm, ls=LEARNT)
         for n in range(1, at + 1):
-            need(await g.ev(BDG) == 0 or n > 1, f'{arm}: метка на №1'); need(not await g.ev("PURE.orderAccess(PURE.readProgress(JSON.parse(localStorage.getItem('tiles-progress')))||PURE.newProgress(),null,'%s')" % arm), f'{arm}: доступ до №{at} (на №{n})')
-            await g.solve(); await g.won(b=True); has = await g.ev("!!document.querySelector('#g-card [data-act=order]')"); need(has == (n == at), f'{arm}: действие «Заказ дня» на победе №{n}: {has}')
+            need(await g.ev(BDG) == 0 or n > 1, f'{arm}: метка на №1'); need(await g.ev("PURE.orderAccess(PURE.readProgress(JSON.parse(localStorage.getItem('tiles-progress')))||PURE.newProgress(),null)") == (n > 1), f'{arm}: доступ к заказу на №{n}')
+            await g.solve(); await g.won(b=True); has = await g.ev("!!document.querySelector('#g-card [data-act=order]')"); need(has, f'{arm}: нет действия «Заказ дня» на победе №{n}')
             if n == 5: need(await g.ev("document.querySelectorAll('#g-card [data-act^=curt]').length") == 2, 'а: на победе №5 пропал выбор занавесок')
             await g.act('next'); await g.wait(700)
         if arm == 'a':
@@ -1269,8 +1273,9 @@ async def s_q34(b, e):
         need(json.loads(await g.ls('tiles-experiments')).get('a') == x0.get('a'), f'{arm}: группа изменилась'); need(await g.ev(BDG) > 0, f'{arm}: нет метки у «Домой»')
         await g.click('#g-frame [data-act="home"]'); await g.until("__tiles.scr()==='home'", what='мастерская'); need(await g.ev("!!document.querySelector('#scr [data-scr=order] .dot')"), f'{arm}: у заказа нет метки'); await g.tap('order'); await g.until("__tiles.card()==='order'", what='карточка заказа')
         await g.act('close'); await g.wait(450); need(await g.scr() == 'home', f'{arm}: карточка заказа не вернула в мастерскую'); await c.close()
-    g, c = await opened(b, e, ls=LEARNT); await g.solve(); await g.won(b=True); await g.act('next'); await g.wait(700); await g.solve(); await g.won(b=True); need(not await g.ev("!!document.querySelector('#g-card [data-act=order]')"), 'а: после №2 есть кнопка заказа'); await g.act('next'); await g.wait(700)
-    await g.act('home'); await g.wait(450); need(not await g.ev("!!document.querySelector('#scr [data-scr=order]')"), 'а: после №2 заказ в мастерской'); await c.close()
+    g, c = await opened(b, e, ls=LEARNT); await g.solve(); await g.won(b=True); await g.act('next'); await g.wait(700); await g.solve(); await g.won(b=True); need(await g.ev("!!document.querySelector('#g-card [data-act=order]')"), 'после №2 на победе нет кнопки заказа'); await g.act('next'); await g.wait(700)
+    await g.act('home'); await g.wait(450); need(await g.ev("!!document.querySelector('#scr [data-scr=order]:not(.ord-lock)')"), 'после №2 заказ в мастерской закрыт'); await c.close()
+    g, c = await opened(b, e, home=True); need(await g.scr() == 'home' and await g.ev("!!document.querySelector('#scr [data-scr=order].ord-lock')") and '№1' in await g.ev("document.querySelector('#scr [data-scr=order]').textContent"), 'новичок: заказ дня не показан на первом экране с пометкой «после №1»'); await c.close()
 async def s_q35(b, e):
     """Q-35, DY-02, MP-08: общая раздача не зависит от прежнего панно, языка, темы, размера окна и поворота: совпадают имя раздачи, позиции, рисунки, серии и очки при тех же ходах"""
     out = []
@@ -1342,7 +1347,7 @@ async def s_ordold(b, e):
 async def s_ordlink(b, e):
     """TM-11: ссылка на заказ несёт только дату; старая ссылка открывает сегодняшний заказ с объяснением; без доступа ссылка заказ не открывает"""
     g, c = await opened(b, e, q='?level=6&order=2026-01-05', ls=BEST % 6); await g.until("__tiles.card()==='order'", what='карточка заказа по ссылке'); t = await g.text(); need('05.01' in t and 'сегодняшний' in t, 'объяснение старой ссылки: ' + t); await c.close()
-    g, c = await opened(b, e, q='?order=2026-01-05', ls=LEARNT); await g.wait(300); s = await g.st(); need(s['card'] is None and s['mode'] == 'main' and 'после расклада №5' in await g.text('#g-tip'), 'ссылка обошла порог: ' + str(s)); await c.close()
+    g, c = await opened(b, e, q='?order=2026-01-05', ls=LEARNT); await g.wait(300); s = await g.st(); need(s['card'] is None and s['mode'] == 'main' and 'после расклада №1' in await g.text('#g-tip'), 'ссылка обошла порог: ' + str(s)); await c.close()
 # --- проверки 4А, 4Б и 4В (ТЗ 3.2): включаются только адресом ?flags=returns:b, deals:b, klass:b ---
 FACE4 = "JSON.stringify([__tiles.cur().deck,__tiles.state().tiles.map(t=>t.face),__tiles.state().cap,__tiles.rules(),__tiles.help(),!!document.querySelector('#g-frame [data-act=more]')])"
 BDG4 = "[...document.querySelectorAll('#g-frame g.btn')].filter(b=>['undo','hint','shuffle'].includes(b.dataset.act)).map(b=>[b.dataset.act,(b.querySelector('.bdg-t')||{}).textContent||null,b.classList.contains('dim')])"
@@ -1761,7 +1766,7 @@ async def s_tiles3(b, e):
     """TL-04…TL-08, MP-07: новый расклад главы 2–4 раздаётся с узорами главы и кромкой главы на каждой плитке; глава 1 — без кромки и узоров глав; партия сборки 82728b3 продолжается со своими лицами, ходами и прежними рисунками без кромки и доигрывается до победы; доля пятна новых рисунков 35–55 %"""
     for n, tag, ch in ((12, ':c2', 'gzhel'), (30, ':c3', 'khokhloma'), (45, ':c4', 'gorodets')):
         g, c = await opened(b, e, 390, 844, q=f'?level={n}', ls=LEARNT); await g.settled(); q = await g.ev(TILES3)
-        need(q['deck'].endswith(tag) and q['av'] == 4 and q['own'] and all(43 + 8 * (int(tag[2]) - 2) <= f < 51 + 8 * (int(tag[2]) - 2) for f in q['own']), f'№{n}: раздача без узоров своей главы: ' + str(q))
+        need(q['deck'].endswith(tag) and q['av'] == 5 and q['own'] and all(43 + 8 * (int(tag[2]) - 2) <= f < 51 + 8 * (int(tag[2]) - 2) for f in q['own']), f'№{n}: раздача без узоров своей главы: ' + str(q))
         need(len(q['ed']) == q['tiles'] and set(q['ed']) == {'#e-' + ch} and not q['old'] and not q['lost'] and q['theme'] == ch, f'№{n}: кромка или рисунки: ' + str({**q, 'ed': len(q['ed'])}))
         # кромка не ловит нажатия и не похожа на выбор: выбранная плитка одна, подсказка подсвечивает ровно пару
         a, z = (await g.ev('PURE.pairs(__tiles.state())[0]'))[:2]; await g.tile(a); need(await g.ev('__tiles.sel()') == a and await g.ev("document.querySelectorAll('.tile.sel').length") == 1, f'№{n}: выбор плитки с кромкой'); await g.tile(a)
@@ -1770,11 +1775,11 @@ async def s_tiles3(b, e):
             need(q2['deck'].endswith(tag) and len(q2['ed']) == q2['tiles'] and not q2['lost'], 'второе поле без кромки: ' + str({**q2, 'ed': len(q2['ed'])})); await g.solve(); await g.won(True)
             # перезапуск страницы посреди партии главы: лица и кромка те же
             await c.close(); g, c = await opened(b, e, 390, 844, q=f'?level={n}', ls=LEARNT); await g.pair(*(await g.ev('PURE.pairs(__tiles.state())[0]'))[:2]); f0 = await g.ev(FACES); await g.reload(); await g.settled(); q3 = await g.ev(TILES3)
-            need(await g.ev(FACES) == f0 and len(q3['ed']) == q3['tiles'] and q3['av'] == 4, 'после перезапуска партия главы изменилась: ' + str({**q3, 'ed': len(q3['ed'])}))
+            need(await g.ev(FACES) == f0 and len(q3['ed']) == q3['tiles'] and q3['av'] == 5, 'после перезапуска партия главы изменилась: ' + str({**q3, 'ed': len(q3['ed'])}))
         if n == 45:
             cov = await g.ev(COVER3); bad = {k: v for k, v in cov.items() if not 34.5 <= v <= 55.5}; need(len(cov) == 28 and not bad, 'доля пятна вне 35–55 %: ' + str(bad))
         await c.close()
-    g, c = await opened(b, e, 390, 844, q='?level=6', ls=LEARNT); await g.settled(); q = await g.ev(TILES3); need(not q['ed'] and not q['own'] and ':c' not in q['deck'] and q['av'] == 4, 'глава 1 с кромкой или узорами глав: ' + str(q)); await c.close()
+    g, c = await opened(b, e, 390, 844, q='?level=6', ls=LEARNT); await g.settled(); q = await g.ev(TILES3); need(not q['ed'] and not q['own'] and ':c' not in q['deck'] and q['av'] == 5, 'глава 1 с кромкой или узорами глав: ' + str(q)); await c.close()
     fix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tests', 'fixtures', 'main-82728b3.json'), encoding='utf-8'))['games']
     for n in ('12', '30'):
         rec = fix[n]; ls = "{...(" + (BEST % int(n)) + "),'tiles-main':" + json.dumps(json.dumps(rec)) + "}"
@@ -2415,7 +2420,7 @@ async def s_edges(b, e):
     """S10b: новая партия получает рисунки версии 4 — торец каждой плитки в краске её семьи с ритмом насечек этой семьи (сверка с art/edges.mjs) во всех четырёх палитрах и с «Яркими плитками», торец закрытой плитки затемнён на 0,12; партия сборки 2b8fa6f (версия 3) открывается и доигрывается с прежним глиняным торцом, следующая — уже с цветным"""
     for n, th, w, h in ((6, 'pech', 393, 641), (12, 'gzhel', 393, 641), (30, 'khokhloma', 844, 390), (45, 'gorodets', 393, 641), (45, 'gorodets', 1280, 720)):
         g, c = await opened(b, e, w, h, q=f'?level={n}', ls=LEARNT); await g.settled(); await g.wait(700); q = await g.ev(EDGE)
-        need(q['av'] == 4 and q['a4'] and q['theme'] == th and q['n'] >= 30 and q['lock'] > 10 and q['fams'] >= 5 and not q['bad'], f'№{n} {w}×{h}: торцы не по семье: ' + str(q))
+        need(q['av'] == 5 and q['a4'] and q['theme'] == th and q['n'] >= 30 and q['lock'] > 10 and q['fams'] >= 5 and not q['bad'], f'№{n} {w}×{h}: торцы не по семье: ' + str(q))
         if n == 12:
             await g.ev("document.documentElement.dataset.tiles='pech'"); q = await g.ev(EDGE); need(not q['bad'], '«Яркие плитки» в «Гжели»: оттенки торца не из «Печи»: ' + str(q))
         if n == 6:   # плитка на полке и выбранная плитка: торец тот же
@@ -2432,7 +2437,7 @@ async def s_edges(b, e):
             await g.reload(); await g.settled(); q = await g.ev(EDGE_OLD); need(q['av'] == 3 and not q['a4'] and q['cuts'] == 0 and q['clay'], 'после перезапуска у партии версии 3 новый торец: ' + str(q))
             await g.solve(); await g.won(True); need(await g.ev("!document.documentElement.classList.contains('a4')&&!document.querySelector('.t-fn,.t-fg')"), 'карточка победы партии версии 3 с новым торцом')
             await g.click('#g-card [data-act="next"]'); await g.until("__tiles.level()===31&&!__tiles.card()&&__tiles.state().tiles.length>0", what='№31 после партии версии 3'); await g.settled(); await g.wait(700); q = await g.ev(EDGE)
-            need(q['av'] == 4 and q['a4'] and not q['bad'], 'следующая партия после версии 3 без цветного торца: ' + str(q))
+            need(q['av'] == 5 and q['a4'] and not q['bad'], 'следующая партия после версии 3 без цветного торца: ' + str(q))
         await c.close()
 async def s_edgelearn(b, e):
     """S10b: где игрок узнаёт соответствие «семья — торец»: подсказка о серии и индикатор серии в шапке показывают плитку семьи с толстым торцом её краски и ритма; в «Как играть» — статья и шесть образцов с подписями для экранного диктора, образцы целиком в карточке в окнах 393×641, 320×484 и 568×282; у партии версии 3 статьи нет"""
@@ -2500,6 +2505,32 @@ async def s_pfbonus(b, e):
     await g.until("!document.getElementById('mock-ad')&&!__tiles.ad().on", what='конец опоздавшего видео'); await g.wait(200); b3 = await bon(g); need(b3['st'] == 'granted' and b3['src'] == 'video' and len(b3['keys']) == 1, 'опоздавшая награда не выдана: ' + str(b3))
     need('расклад открыт' in await g.ev("document.getElementById('live').textContent"), 'нет сообщения об открытом раскладе'); await g.wait(400)
     await g.click('#g-card [data-act="bonus"]'); await g.until("__tiles.mode()==='day'&&!__tiles.card()&&__tiles.cur().bn===1", what='бонус после опоздавшего видео'); need(await g.ev("__mock.log.filter(x=>x==='adv.rew').length") == 1, 'потребовался второй показ'); await c.close()
+async def s_fxfirst(b, e):
+    """Первые минуты: новичка встречает мастерская с целью, главами, планом обновок и заказом дня «после №1»; победа №1 называет обновку и открывает заказ; на №4 — карточка-картинка о замках, плитка под замком не берётся до пары золотых ключей, пара их открывает, отмена запирает снова, перезагрузка партию не меняет"""
+    g, c = await opened(b, e, 390, 844, q='?lang=ru', home=True, fx=True); need(await g.scr() == 'home', 'новичка встречает не мастерская')
+    h = await g.ev("({way:!!document.querySelector('#scr .home-way'),chips:document.querySelectorAll('#scr .way-ch li').length,plan:document.querySelectorAll('#scr .home-plan li').length,ord:!!document.querySelector('#scr [data-scr=order].ord-lock'),play:document.querySelector('#scr .home-play').textContent,scroll:document.getElementById('scr').scrollHeight>innerHeight+1})")
+    need(h['way'] and h['chips'] == 4 and h['plan'] == 2 and h['ord'] and '№1' in h['play'] and not h['scroll'], 'первый экран: ' + str(h))
+    await g.tap('play'); await g.wait(400); need(await g.scr() is None and (await g.st())['lvl'] == 1, 'кнопка «Играть №1» не ведёт на поле')
+    await g.solve(); await g.won(b=True); need(await g.ev("!!document.querySelector('#g-card [data-act=order]')") and 'Новое в мастерской' in await g.text(), 'победа №1: нет заказа дня или подписи об обновке: ' + await g.text()); await c.close()
+    g, c = await opened(b, e, 390, 844, q='?level=4&lang=ru', ls=LEARNT, fx=True); await g.until("__tiles.card()==='fxLock'", what='карточка о замках на №4')
+    need(await g.ev("document.querySelectorAll('#g-card .fx-demo .tile').length") == 4 and not await g.ev("[...document.querySelectorAll('#g-card text')].some(t=>+t.getAttribute('font-size')<14)"), 'карточка о замках: не картинка из четырёх плиток или мелкий текст')
+    await g.click('#g-card [data-act="close"]'); await g.until("!__tiles.card()", what='карточка о замках закрыта'); await g.wait(200)
+    q = await g.ev("(()=>{const s=__tiles.state(),lk=s.tiles.filter(t=>t.lock).map(t=>t.id),keys=s.tiles.filter(t=>t.face===PURE.KEY).map(t=>t.id),top=lk.find(i=>PURE.why(s,i)==='lock');return {lk,keys,top:top==null?null:top,tied:document.querySelectorAll('#g-board .tile.tied').length,deck:__tiles.cur().deck}})()")
+    need(len(q['lk']) == 3 and len(q['keys']) == 2 and q['tied'] == 3 and q['deck'].endswith(':x1') and q['top'] is not None, '№4: замки и ключи: ' + str(q))
+    await g.tile(q['top']); await g.wait(250); need((await g.st())['sel'] is None and 'под замком' in await g.text('#g-tip'), 'плитка под замком выбралась или нет подсказки: ' + await g.text('#g-tip'))
+    await g.pair(*q['keys']); await g.wait(700); need(await g.ev("document.querySelectorAll('#g-board .tile.tied').length") == 0 and await g.ev(f"PURE.open(__tiles.state(),{q['top']})"), 'после пары ключей замки не открылись')
+    await g.click('#g-frame [data-act="undo"]'); await g.wait(400); need(await g.ev("document.querySelectorAll('#g-board .tile.tied').length") == 3, 'отмена не вернула замки')
+    await g.reload(); await g.wait(300); need(not await g.ev('__tiles.card()') and await g.ev("document.querySelectorAll('#g-board .tile.tied').length") == 3 and await g.ev("__tiles.cur().deck") == q['deck'], 'после перезагрузки партия с замками не та или карточка показана снова')
+    await g.solve(); await g.won(b=True); await c.close()
+    g, c = await opened(b, e, 390, 844, q='?level=4&flags=fx:0', ls=LEARNT, fx=True); await g.wait(300); need(not await g.ev('__tiles.card()') and not await g.ev("__tiles.state().tiles.some(t=>t.lock||t.ice)") and await g.ev("__tiles.cur().deck") == 'm3:3:base:12:11', 'переключатель fx:0 не убрал особые плитки'); await c.close()
+async def s_fxice(b, e):
+    """Морозные плитки с №13: карточка-картинка один раз, замёрзшая плитка не берётся и оттаивает, когда убрана плитка рядом; расклад проходится до победы на компьютере"""
+    g, c = await opened(b, e, 1440, 900, q='?level=13&lang=en', ls="{'tiles-learn':{first:1,idle:1,other:1,top:1,side:1,level:12,fxLock:1}}", fx=True); await g.until("__tiles.card()==='fxIce'", what='карточка о морозе на №13')
+    need(await g.ev("document.querySelectorAll('#g-card .fx-demo .tile').length") == 4, 'карточка о морозе: не картинка'); await g.click('#g-card [data-act="close"]'); await g.until("!__tiles.card()", what='карточка о морозе закрыта'); await g.wait(200)
+    f = await g.ev("(()=>{const s=__tiles.state(),ic=s.tiles.filter(t=>t.ice).map(t=>t.id),id=ic.find(i=>PURE.why(s,i)==='ice');return {ic,id:id==null?null:id,near:id==null?[]:PURE.blockers(s.tiles,s.gone,id),frost:document.querySelectorAll('#g-board .tile.frost').length}})()")
+    need(len(f['ic']) >= 1 and f['frost'] == len(f['ic']) and f['id'] is not None and f['near'], '№13: морозные плитки: ' + str(f))
+    await g.tile(f['id']); await g.wait(250); need((await g.st())['sel'] is None and 'frozen' in await g.text('#g-tip'), 'замёрзшая плитка выбралась или нет подсказки: ' + await g.text('#g-tip'))
+    await g.solve(); await g.won(b=True); need(not await g.ev("__tiles.state().tiles.some((t,i)=>!__tiles.state().gone[i])"), 'расклад с морозом не разобран'); await c.close()
 # Движок браузера: TILES_BROWSER=chromium|webkit|firefox (по умолчанию chromium). Все три стоят вместе с Playwright
 ENGINE = os.environ.get('TILES_BROWSER', 'chromium')
 if ENGINE not in ('chromium', 'webkit', 'firefox'): sys.exit('TILES_BROWSER: chromium, webkit или firefox')

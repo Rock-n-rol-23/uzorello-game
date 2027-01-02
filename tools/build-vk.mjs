@@ -4,7 +4,7 @@
    --iap        включить покупку «без рекламы между раскладами» (товар noAds должен быть заведён в кабинете VK вместе с сервером уведомлений)
    В страницу встраиваются библиотека VK Bridge 3.1.0 (tools/vendor, пакет @vkontakte/vk-bridge из npm, лицензия MIT — tools/vendor/vk-bridge-LICENSE)
    и переходник tools/sdk-vk.js: внешних запросов у игры нет. Счётчика в сборке для VK нет. Что вырезается — см. tools/build-lib.mjs */
-import {root, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -20,7 +20,7 @@ try { new Function(shim); } catch (e) { throw new Error('tools/sdk-vk.js без 
 const src = read('index.html'), o = {build: buildId(), stamp: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), iap: f.iap, vkItems: f.iap ? [{id: 'noAds', price: ''}] : null};
 const page = platformPage(src, '<script>' + bridge + '</script>\n<script>' + shim + '</script>', o);
 
-for (const p of ['dist/vk', 'dist/vk-dev', 'dist/uzorello-vk.zip']) rmSync(root + p, {recursive: true, force: true});
+for (const p of ['dist/vk', 'dist/vk-dev', 'dist/uzorello-vk.zip']) rmSync(outRoot() + p, {recursive: true, force: true});
 const n = putDir('dist/vk', page);
 const list = zipDir('dist/vk', 'dist/uzorello-vk.zip');
 if (f.dev) putDir('dist/vk-dev', platformPage(src, '<script src="mock-vk.js"></script>\n<script src="sdk-vk.js"></script>', {...o, dev: true}), {'mock-vk.js': 'tools/mock-vk.js', 'sdk-vk.js': 'tools/sdk-vk.js'});

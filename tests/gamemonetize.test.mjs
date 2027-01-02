@@ -5,8 +5,10 @@ import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {PURE as P} from './pure.mjs';
+import {tempBuildRoot} from './helpers.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const built = tempBuildRoot();
 globalThis.__shimTest = true;
 await import('../tools/sdk-gamemonetize.js');
 const make = globalThis.__gamemonetizeShim;
@@ -252,7 +254,7 @@ test('пауза началась до подписки игры: звук вы�
 });
 
 const src = readFileSync(root + 'index.html', 'utf8');
-const read = f => readFileSync(root + f, 'utf8');
+const read = f => readFileSync((f.startsWith('dist/') ? built : root) + f, 'utf8');
 const from = src.indexOf('\nPF = (() => {'), to = src.indexOf('/*</pf>*/', from);
 assert.ok(from > 0 && to > from, 'слой площадки в index.html не найден');
 const PF_CODE = src.slice(from, to);
@@ -353,7 +355,7 @@ test('в странице: тег SDK не загрузился — показо
   assert.deepEqual(sent.slice(2), ['uzorello:ads:true', 'uzorello:ads:false']);
 });
 
-const zipList = f => execFileSync('unzip', ['-Z1', root + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const zipList = f => execFileSync('unzip', ['-Z1', built + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 const build = (args = [], env = {}) => {
   const e = Object.assign({}, process.env, env); if (!('GAMEMONETIZE_GAME_ID' in env)) delete e.GAMEMONETIZE_GAME_ID;
@@ -384,12 +386,12 @@ test('сборка GameMonetize: настройки, переходник и з�
   assert.deepEqual(urls, ['http://www.w3.org/2000/svg', 'https://api.gamemonetize.com/sdk.js']);
   for (const m of out.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(m[1]);
   assert.equal(read('index.html'), before, 'исходник не изменён');
-  assert.ok(!existsSync(root + 'dist/uzorello-gamemonetize.zip'));
+  assert.ok(!existsSync(built + 'dist/uzorello-gamemonetize.zip'));
   assert.deepEqual(zipList('dist/uzorello-gamemonetize-NO-ID.zip'), ['icon-192.png', 'index.html', ...ws].sort());
-  assert.ok(readFileSync(root + 'dist/uzorello-gamemonetize-NO-ID.zip').length < 70 * 1024 * 1024);
+  assert.ok(readFileSync(built + 'dist/uzorello-gamemonetize-NO-ID.zip').length < 70 * 1024 * 1024);
   const d = read('dist/gamemonetize-dev/index.html');
   assert.ok(d.includes('src="sdk-gamemonetize.js"') && d.includes('js.src="mock-gamemonetize.js"') && !d.includes('api.gamemonetize.com'));
-  assert.ok(existsSync(root + 'dist/gamemonetize-dev/sdk-gamemonetize.js') && existsSync(root + 'dist/gamemonetize-dev/mock-gamemonetize.js'));
+  assert.ok(existsSync(built + 'dist/gamemonetize-dev/sdk-gamemonetize.js') && existsSync(built + 'dist/gamemonetize-dev/mock-gamemonetize.js'));
 });
 
 test('идентификатор GameMonetize: переменная, ключ главнее, предупреждения нет; странный не принимается; старые архивы убираются', () => {
@@ -397,14 +399,14 @@ test('идентификатор GameMonetize: переменная, ключ г
   let r = build([], {GAMEMONETIZE_GAME_ID: A});
   assert.equal(r.status, 0, r.stderr); assert.equal(r.stderr, '');
   assert.ok(read('dist/gamemonetize/index.html').includes(`"gameId":"${A}"`));
-  assert.ok(existsSync(root + 'dist/uzorello-gamemonetize.zip') && !existsSync(root + 'dist/uzorello-gamemonetize-NO-ID.zip'), 'с идентификатором архив один и с обычным именем');
+  assert.ok(existsSync(built + 'dist/uzorello-gamemonetize.zip') && !existsSync(built + 'dist/uzorello-gamemonetize-NO-ID.zip'), 'с идентификатором архив один и с обычным именем');
   r = build(['--game-id=' + B], {GAMEMONETIZE_GAME_ID: A});
   assert.ok(read('dist/gamemonetize/index.html').includes(`"gameId":"${B}"`));
   for (const bad of ['"><script>', 'a b', 'a.b', 'я', 'a'.repeat(65)]) assert.notEqual(build(['--game-id=' + bad]).status, 0, bad);
   for (const key of ['--ym=12345', '--iap', '--basic', '--нет']) assert.notEqual(build([key]).status, 0, key);
   assert.ok(read('dist/gamemonetize/index.html').includes(`"gameId":"${B}"`), 'неудачная сборка прежнюю не портит');
   assert.equal(build().status, 0);
-  assert.ok(!existsSync(root + 'dist/uzorello-gamemonetize.zip') && existsSync(root + 'dist/uzorello-gamemonetize-NO-ID.zip'), 'без идентификатора прежний архив убран');
+  assert.ok(!existsSync(built + 'dist/uzorello-gamemonetize.zip') && existsSync(built + 'dist/uzorello-gamemonetize-NO-ID.zip'), 'без идентификатора прежний архив убран');
 });
 
 test('обычные сборки о GameMonetize не знают: в исходнике и в сборках других площадок его нет', () => {

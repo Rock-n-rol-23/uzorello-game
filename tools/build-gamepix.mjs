@@ -1,4 +1,4 @@
-import {root, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
@@ -23,7 +23,7 @@ function build() {
   const src = read('index.html'), o = {build: buildId(), stamp: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), sdk: [SDK_URL]};
   const page = titled(platformPage(src, CONFIG + '\n<script src="' + SDK_URL + '"></script>\n<script>' + shim + '</script>', o));
 
-  for (const p of ['dist/gamepix', 'dist/uzorello-gamepix.zip'].concat(f.dev ? ['dist/gamepix-dev'] : [])) rmSync(root + p, {recursive: true, force: true});
+  for (const p of ['dist/gamepix', 'dist/uzorello-gamepix.zip'].concat(f.dev ? ['dist/gamepix-dev'] : [])) rmSync(outRoot() + p, {recursive: true, force: true});
   const n = putDir('dist/gamepix', page);
   const list = zipDir('dist/gamepix', 'dist/uzorello-gamepix.zip');
   if (f.dev) putDir('dist/gamepix-dev', titled(platformPage(src, CONFIG + '\n<script src="mock-gamepix.js"></script>\n<script src="sdk-gamepix.js"></script>', {...o, dev: true, sdk: []})), {'mock-gamepix.js': 'tools/mock-gamepix.js', 'sdk-gamepix.js': 'tools/sdk-gamepix.js'});

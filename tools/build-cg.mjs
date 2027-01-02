@@ -1,4 +1,4 @@
-import {root, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 
 const f = flags();
@@ -14,7 +14,7 @@ const name = f.basic ? 'cg-basic' : 'cg', zip = 'dist/uzorello-' + name + '.zip'
 const src = read('index.html'), o = {build: buildId(), stamp: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), ads: f.basic ? false : undefined, sdk: [SDK_URL]};
 const page = platformPage(src, SDK + '\n<script>' + shim + '</script>', o);
 
-for (const p of ['dist/' + name, zip].concat(f.dev ? ['dist/cg-dev'] : [])) rmSync(root + p, {recursive: true, force: true});
+for (const p of ['dist/' + name, zip].concat(f.dev ? ['dist/cg-dev'] : [])) rmSync(outRoot() + p, {recursive: true, force: true});
 const n = putDir('dist/' + name, page);
 const list = zipDir('dist/' + name, zip);
 if (f.dev) putDir('dist/cg-dev', platformPage(src, '<script src="mock-cg.js"></script>\n<script src="sdk-cg.js"></script>', {...o, dev: true, sdk: []}), {'mock-cg.js': 'tools/mock-cg.js', 'sdk-cg.js': 'tools/sdk-cg.js'});

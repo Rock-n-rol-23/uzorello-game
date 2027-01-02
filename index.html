@@ -110,6 +110,14 @@ svg { display: block; }
 .s3 { stroke: var(--mot3); }
 .cut { fill: var(--cut); }
 .cl { fill: none; stroke: var(--cut); stroke-linecap: round; stroke-linejoin: round; }
+.fx-lk, .fx-ic { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 280ms ease-out, transform 340ms cubic-bezier(.2, .8, .3, 1); }
+.fx-lk { transform: translateY(-9px) rotate(-14deg) scale(1.25); }
+.fx-ic { transform: scale(1.14); }
+.tied .fx-lk, .frost .fx-ic { opacity: 1; transform: none; transition-duration: 0ms; }
+.keyt .t-line { stroke: var(--gl3); stroke-width: 2.4px; }
+.fx-arrow { fill: none; stroke: var(--card-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fx-new .ti { animation: fx-new 2200ms var(--ease-in-out) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fx-new { 0%, 55%, 100% { transform: none; } 70% { transform: scale(1.08); } }
 .t-dim { fill: var(--t-dim); opacity: 0; transition: opacity var(--dur-long) linear; }
 .lock .t-dim { opacity: var(--da, var(--t-dim-a)); }
 /* торец закрытой плитки затемнён слабее лица: краска семьи должна читаться и под тенью верхней плитки */
@@ -351,6 +359,10 @@ svg { display: block; }
 .ws-sl { animation: ws-sl 260ms var(--ease-out) both; }
 @keyframes ws-sl { from { transform: translateX(var(--sx0)); } to { transform: translateX(var(--sx1)); } }
 @keyframes ws-in { from { opacity: 0; } to { opacity: 1; } }
+.ws-band { fill: #1b1410; opacity: .8; }
+.ws-band-k { fill: #f4c95d; font-weight: 700; }
+.ws-band-t { fill: #fff6e6; font-weight: 600; }
+.ws-new.in { animation: ws-in 500ms ease-out 700ms both; }
 .home-side { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; flex: none; }
 .home.wide .home-side { width: var(--cw); }
 .home-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; height: 28px; }
@@ -362,11 +374,41 @@ svg { display: block; }
 .home-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .home-nav button { grid-column: span 3; }
 .home-nav.n5 button:nth-child(-n+3), .home-nav.n6 button { grid-column: span 2; font-size: 15px; }
-.home-nav button.ord-lock { white-space: normal; font-size: 12px; line-height: 1.15; padding: 4px 4px; }
+.scr .home-nav button.ord-lock { white-space: normal; font-size: 14px; line-height: 1.15; padding: 4px 6px; }
+.scr .home.big .home-nav button.ord-lock { font-size: 17px; }
 .scr .home-nav button, .scr .seg button { position: relative; height: 48px; border-radius: 12px; background: var(--chip); border: 1.2px solid var(--chip-line); color: var(--chip-ink); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 0 6px; white-space: nowrap; }
 .dot { position: absolute; top: 7px; right: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--badge); border: 1.5px solid var(--badge-ink); }
 .sec-h h3 .dot { position: static; display: inline-block; margin-left: 8px; vertical-align: middle; }
 .home-goal b { font-weight: 700; }
+.home-way { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.way-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; height: 20px; font-size: 15px; line-height: 20px; }
+.way-top b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.way-top span { font-weight: 600; color: var(--g-ink2); white-space: nowrap; }
+.way-bar { height: 8px; border-radius: 4px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--chip-line); overflow: hidden; flex: none; }
+.way-bar i { display: block; height: 100%; border-radius: 4px; background: var(--sel); }
+.way-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.way-ch li { --c: #3d8a63; display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 30px; min-width: 0; padding: 0 6px 0 6px; border-radius: 9px; border: 1.2px solid var(--chip-line); border-left: 4px solid var(--c); font-size: 14px; line-height: 18px; }
+.way-ch.two li { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; height: 42px; }
+.way-ch li.ch-gzhel { --c: #4f86e0; } .way-ch li.ch-khokhloma { --c: #d8402c; } .way-ch li.ch-gorodets { --c: #e39a2d; }
+.way-ch li.now { background: var(--chip); border-color: var(--g-ink2); border-left-color: var(--c); }
+.way-ch li.lock b, .way-ch li.lock span { opacity: .66; }
+.way-ch b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.way-ch span { font-weight: 600; color: var(--g-ink2); white-space: nowrap; flex: none; }
+.home-plan { flex: none; display: flex; flex-direction: column; gap: 4px; }
+.home-plan h3 { font-size: 15px; line-height: 20px; font-weight: 700; margin: 0; }
+.home-plan ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.home-plan li { display: flex; align-items: center; gap: 10px; height: 38px; min-width: 0; }
+.home-plan li b { flex: none; min-width: 54px; height: 28px; padding: 0 8px; border-radius: 14px; border: 1.2px solid var(--chip-line); background: var(--chip); color: var(--chip-ink); font-size: 14px; line-height: 26px; font-weight: 700; text-align: center; white-space: nowrap; }
+.home-plan li span { font-size: 14px; line-height: 18px; font-weight: 600; color: var(--g-ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+.home.big .home-way { gap: 8px; }
+.home.big .way-top { height: 24px; font-size: 18px; line-height: 24px; }
+.home.big .way-ch { gap: 8px; }
+.home.big .way-ch li { height: 36px; padding: 0 10px; font-size: 16px; line-height: 20px; }
+.home.big .home-plan { gap: 6px; }
+.home.big .home-plan h3 { font-size: 18px; line-height: 24px; }
+.home.big .home-plan li { height: 44px; }
+.home.big .home-plan li b { font-size: 15px; min-width: 60px; height: 30px; line-height: 28px; border-radius: 15px; }
+.home.big .home-plan li span { font-size: 15px; line-height: 20px; }
 .ws-hot { position: absolute; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
 .scr .ws-hot:focus-visible { outline-offset: -4px; }
 /* стрелки смены стены: на полу у левого края сцены, поверх предметов; зоны предметов под них подрезаются */
@@ -413,7 +455,8 @@ svg { display: block; }
   .sel .ti, .tile.free:not(.sel):hover .ti, .btn[data-act]:active .b-in { transform: none; }
   .gone .ti { animation-name: gone-still; }
   .hint .t-ring, .hint .t-ring2 { animation: none; opacity: 1; }
-  .shake .ti, .in .ti, .scrim.enter, .card-g.enter { animation: none; }
+  .shake .ti, .in .ti, .scrim.enter, .card-g.enter, .fx-new .ti { animation: none; }
+  .fx-lk, .fx-ic { transform: none; transition: opacity 200ms linear; }
   .blk .t-ring, .blk .t-ring2 { animation-duration: 900ms; }
   .burst { display: none; }
   .slot.hint, .tip.enter, .pass.enter { animation: none; }
@@ -469,9 +512,19 @@ const PURE = (() => {
   const tops = (tiles, gone, id) => { const t = tiles[id], out = []; for (let i = 0; i < tiles.length; i++) if (!gone[i] && tiles[i].z === t.z + 1 && over(tiles[i], t)) out.push(i); return out; };
   const sides = (tiles, gone, id, dx) => { const t = tiles[id], out = []; for (let i = 0; i < tiles.length; i++) if (!gone[i] && tiles[i].z === t.z && tiles[i].x === t.x + dx && Math.abs(tiles[i].y - t.y) < 2) out.push(i); return out; };
   /* свободна: не снята, сверху ничего не лежит, открыт левый или правый край */
-  const free = (tiles, gone, id) => !gone[id] && !tops(tiles, gone, id).length && !(sides(tiles, gone, id, -2).length && sides(tiles, gone, id, 2).length);
+  const KEY = 67;
+  const touch = (a, b) => (a.z === b.z ? (Math.abs(a.x - b.x) === 2 && Math.abs(a.y - b.y) < 2) || (Math.abs(a.y - b.y) === 2 && Math.abs(a.x - b.x) < 2) : b.z === a.z + 1 && over(a, b));
+  const keyLeft = (tiles, gone) => tiles.some((q, i) => q.face === KEY && !gone[i]);
+  const frozen = (tiles, gone, id) => !!tiles[id].ice && !tiles.some((q, i) => gone[i] && touch(tiles[id], q));
+  const loose = (tiles, gone, id) => !gone[id] && !tops(tiles, gone, id).length && !(sides(tiles, gone, id, -2).length && sides(tiles, gone, id, 2).length) && !frozen(tiles, gone, id);
+  const free = (tiles, gone, id) => loose(tiles, gone, id) && !(tiles[id].lock && keyLeft(tiles, gone));
   /* кто держит плитку: лежащие сверху, а если их нет — соседи слева и справа */
-  const blockers = (tiles, gone, id) => { const up = tops(tiles, gone, id); return up.length ? up : [...sides(tiles, gone, id, -2), ...sides(tiles, gone, id, 2)]; };
+  const blockers = (tiles, gone, id) => {
+    const up = tops(tiles, gone, id), l = sides(tiles, gone, id, -2), r = sides(tiles, gone, id, 2), t = tiles[id];
+    if (up.length) return up;
+    if ((l.length && r.length) || gone[id] || free(tiles, gone, id)) return [...l, ...r];
+    return tiles.map((q, i) => i).filter(i => !gone[i] && i !== id && (frozen(tiles, gone, id) ? touch(t, tiles[i]) : tiles[i].face === KEY));
+  };
 
   /* ---------- генератор ----------
      Рисунки не раздаются случайно: на пустых позициях проигрывается разборка, пара за парой, и каждая снятая пара получает рисунок.
@@ -508,7 +561,7 @@ const PURE = (() => {
   /* Семья узора по номеру: 0 сад, 1 лес и поле, 2 двор и река, 3 печь и стол, 4 праздник, 5 небо и узоры (ТЗ 3.0, приложение В) */
   const FAMILY = [0, 3, 0, 2, 2, 5, 5, 5, 0, 1, 0, 4, 5, 5, 2, 5, 4, 1, 3, 5, 4, 0, 2, 0, 1, 3, 2, 1, 1, 1, 1, 3, 4, 4, 3, 0, 4, 5, 2, 4, 2, 3, 3,
     /* узоры глав (TL-04): «Гжель» 43–50, «Хохлома» 51–58, «Городец» 59–66 */
-    0, 5, 3, 4, 2, 4, 1, 5, 5, 4, 0, 1, 3, 4, 0, 3, 5, 2, 2, 0, 1, 4, 3, 3];
+    0, 5, 3, 4, 2, 4, 1, 5, 5, 4, 0, 1, 3, 4, 0, 3, 5, 2, 2, 0, 1, 4, 3, 3, 3];
   /* Серия живёт в состоянии, поэтому отмена возвращает и её: fam — семья последней снятой пары, run — длина серии, ser — сколько пар
      сняли в серии, most — самая длинная. Полка серию обрывает, подсказка тоже (snap): cut помечает положение, где её просили */
   const snap = s => (s.fam == null && s.cut ? s : {...s, fam: null, run: 0, cut: 1});
@@ -557,9 +610,10 @@ const PURE = (() => {
     const pick = list => list[Math.floor(r() * list.length)];
     const take = (f, k) => { const c = P.get(f) - k; if (c > 0) P.set(f, c); else P.delete(f); };
     /* рисунок, которого в мешке не меньше двух; пока полка плана пуста, все рисунки мешка чётные */
-    const twice = () => pick([...P.keys()].filter(f => P.get(f) >= 2).sort((a, b) => a - b));
+    const twice = () => (P.get(KEY) >= 2 ? KEY : pick([...P.keys()].filter(f => P.get(f) >= 2).sort((a, b) => a - b)));
     while (left > 0) {
-      const F = []; for (let i = 0; i < n; i++) if (free(s.tiles, gone, i)) F.push(i);
+      const shut = P.has(KEY) || V.some(v => v.face === KEY);
+      const F = []; for (let i = 0; i < n; i++) if (loose(s.tiles, gone, i) && !(shut && s.tiles[i].lock)) F.push(i);
       if (V.length) {                                   /* 1. плитке с полки пара находится первой */
         const v = V.splice(Math.floor(r() * V.length), 1)[0], p = pick(F);
         faces[p] = v.face; take(v.face, 1); gone[p] = true; left--; plan.push({t: 'pair', a: p, b: v.id});
@@ -995,7 +1049,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       how9T: 'Торец плитки', how9: 'Цвет и насечки торца показывают краску плитки, даже когда она накрыта.',
       how8T: 'Звёзды и счёт', how8: 'Пара даёт 10 очков. Пары одной краски подряд — это серия, за каждую ещё 10. Есть бонусы за быструю игру и за игру без помощи: без подсказок, полки и перемешивания.',
       tryIt: 'Попробовать на примере', toGame: 'Вернуться в игру', sample: 'Пример', page: '{n} из {of}', pageBack: 'Предыдущая страница', pageNext: 'Следующая страница',
-      first: 'Нажмите на две одинаковые светлые плитки. Для победы очистите поле и полку.', top: 'Сначала уберите плитки сверху', side: 'Освободите левый или правый край',
+      first: 'Нажмите на две одинаковые светлые плитки. Для победы очистите поле и полку.', top: 'Сначала уберите плитки сверху', side: 'Освободите левый или правый край', lock: 'Плитка под замком. Снимите пару золотых ключей', ice: 'Плитка замёрзла. Снимите любую плитку рядом с ней', fxLockT: 'Новое: плитки под замком', fxIceT: 'Новое: морозные плитки', fxLockA: 'Снимите пару золотых ключей — замки откроются', fxIceA: 'Снимите плитку рядом с замёрзшей — лёд растает', gotIt: 'Понятно', wayT: 'Восстановите мастерскую', wsNew: 'Новое в мастерской', planT: 'Что дальше', wayCh: 'Главы',
       other: 'Теперь выбрана другая плитка. Найдите такую же.', shelfAny: 'Отложите светлую плитку, чтобы освободить место', put: 'Полка помогает открыть закрытые плитки.', putDay: 'За победу с полкой вы тоже получите узор дня.',
       moreDo: 'Открыть место', notNow: 'Не сейчас',
       noStore: 'Прогресс сохранится только до закрытия страницы', saveNo: 'Пока не получается. Игра попробует снова после следующего хода.', saveErr: 'Не получилось сохранить ход. Нажмите сюда, чтобы повторить.', otherTab: 'Партия продолжена в другой вкладке. Показан последний ход.',
@@ -1057,7 +1111,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       how9T: 'The tile edge', how9: 'The colour and notches of the edge show a tile’s colour even when it is covered.',
       how8T: 'Stars and score', how8: 'A pair gives 10 points. Pairs of one colour in a row make a series, 10 more for each. There are bonuses for a quick win and for playing without help: no hints, shelf or shuffles.',
       tryIt: 'Try it on an example', toGame: 'Back to the game', sample: 'Example', page: '{n} of {of}', pageBack: 'Previous page', pageNext: 'Next page',
-      first: 'Tap two matching light tiles. To win, clear the board and the shelf.', top: 'Remove the tiles on top first', side: 'Free the left or the right side',
+      first: 'Tap two matching light tiles. To win, clear the board and the shelf.', top: 'Remove the tiles on top first', side: 'Free the left or the right side', lock: 'This tile is locked. Match the two golden keys', ice: 'This tile is frozen. Remove any tile next to it', fxLockT: 'New: locked tiles', fxIceT: 'New: frosted tiles', fxLockA: 'Match the two golden keys to open the locks', fxIceA: 'Remove a tile next to the frozen one and the frost melts', gotIt: 'Got it', wayT: 'Restore the workshop', wsNew: 'New in the workshop', planT: 'Coming next', wayCh: 'Chapters',
       other: 'Another tile is selected now. Find its match.', shelfAny: 'Put a light tile on the shelf to make room', put: 'The shelf helps you open blocked tiles.', putDay: 'You still earn the tile of the day if you use the shelf.',
       moreDo: 'Open the slot', notNow: 'Not now',
       noStore: 'Progress will last only until you close this page', saveNo: 'Still not saved. The game will try again after your next move.', saveErr: 'The move was not saved. Tap here to try again.', otherTab: 'This game continued in another tab. Showing the latest move.',
@@ -1094,7 +1148,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       funnelCopy: 'Copy analytics', funnelCopied: 'Analytics copied',
       setBuy: 'Purchases', cloudOn: 'Your progress is kept in your profile on the platform.',
       ordSoon: 'Daily order · after No. {n}', ordDoneToday: 'Daily order · done', boardRank: 'Leaderboard place: {n}'},
-    pt: {deal: "Nº {n} · {name}", dealShort: "Nº {n}", undo: "Desfazer", hint: "Dica", shuffle: "Embaralhar", restart: "Recomeçar", shelf: "Prateleira", more: "Mais um lugar", moreShort: "Lugar", mixFail: "Não deu para embaralhar. O tabuleiro ficou como estava.", mixSame: "Não há o que embaralhar: as peças cairiam do mesmo jeito.", dataT: "O que o jogo guarda", dataHereT: "Neste aparelho", dataHere: "O progresso, as conquistas, as configurações e a partida em andamento ficam na memória deste navegador. Se você limpar os dados do site, eles somem.", dataSendT: "O que é enviado", dataSendOn: "O jogo envia registros do que acontece nas partidas.", dataSendOff: "Agora o jogo não envia nada: os registros ficam neste aparelho. Quando o envio está ligado, sai o que está listado abaixo.", dataWhat: "O registro guarda: o que aconteceu (início e fim da partida, par retirado, peça na prateleira, toque numa peça, dica, desfazer, embaralhar, abertura de tela, conquistas, medalhas, títulos e peças do painel recebidas), quando, o número e o formato da partida, o número da tentativa, a pontuação, as estrelas, o tempo e a ajuda usada, a versão do jogo, o idioma, o tamanho da janela, o fuso horário, o site de onde você veio na primeira vez, a marca do link seguido (utm_source) e o grupo de teste, se um recurso novo estiver ligado só para alguns jogadores.", dataNot: "Os registros não têm nomes, e-mails, senhas nem dados de pagamento.", dataWhyT: "Para quê", dataWhy: "Para ver quais partidas estão difíceis ou longas demais, onde os jogadores travam e o que vale corrigir.", dataKeepT: "Por quanto tempo", dataKeep: "No servidor os registros ficam 90 dias e depois são apagados. No aparelho esperam envio no máximo 2000 registros.", dataIdT: "Número aleatório", dataId: "Os registros levam um número aleatório que o jogo cria na primeira abertura. Ele não está ligado ao seu nome, e-mail ou conta e serve só para distinguir uma instalação da outra.", dataYour: "Número desta instalação:", rules: "Regras", settings: "Configurações", panno: "Painel", stuck: "Sem jogadas", stuckUndo: "Desfazer jogada", stuckWhy: "A prateleira está cheia e, entre as peças claras, não há iguais.", dead: "Este caminho não tem saída. Voltar {n} {moves}?", deadEnd: "Este caminho não tem saída. Embaralhe o tabuleiro ou comece de novo.", backN: "Voltar {n} {moves}", deadMore: "Dois lugares na prateleira já não bastam. O terceiro lugar ajuda a seguir.", back: "Voltar", goOn: "Continuar jogando", done: "Partida resolvida", hard: "Partida difícil", hardStart: "Partida difícil. Vença para ganhar o selo de mestre", hardNext: "A próxima partida é difícil", master: "Selo de mestre", clean: "Sem prateleira e sem embaralhar", shelfWin: "Você esvaziou a prateleira e juntou todos os pares.", next: "Seguir", how: "Como jogar", how1T: "Como vencer", how1: "Junte pares de peças claras iguais. Você vence quando o tabuleiro e a prateleira ficam vazios. Algumas partidas têm dois ou três tabuleiros. Não há limite de tempo nem de jogadas.", how2T: "Por que a peça está escura", how2: "Veja se há uma peça em cima. Depois olhe à esquerda e à direita. Basta liberar um desses lados.", how3T: "Como usar a prateleira", how3: "Escolha uma peça clara e toque num lugar vazio da prateleira. Quando achar a igual, toque nas duas. O par sai e o lugar fica livre.", how4T: "A prateleira e a vitória", how4: "A prateleira ajuda a abrir peças fechadas. Mesmo usando a prateleira, você ainda ganha a peça do dia.", how5T: "O terceiro lugar da prateleira", how5: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não muda a marca “Sem prateleira e sem embaralhar”.", how6T: "Embaralhar", how6: "Os desenhos do tabuleiro mudam de lugar. As peças da prateleira ficam. Dá para desfazer.", how7T: "Peça embaixo de peça", how7: "Se a peça de cima cobre uma igual, é melhor tirar a de cima agora.", againT: "Repetir", goAgain: "Continuar a repetição", noHelp: "Sem ajuda", how5v: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não tira pontos.", how5oT: "A prateleira no pedido do dia", how5o: "No pedido do dia a prateleira tem dois lugares e não há um terceiro. Dicas, desfazer e embaralhar não têm limite.", how9T: "A borda da peça", how9: "A cor e os cortes da borda mostram a cor da peça, mesmo quando ela está coberta.", how8T: "Estrelas e pontuação", how8: "Um par vale 10 pontos. Pares da mesma cor seguidos formam uma série, e cada um vale mais 10. Há bônus por vitória rápida e por jogar sem ajuda: sem dicas, prateleira ou embaralhar.", tryIt: "Experimentar num exemplo", toGame: "Voltar ao jogo", sample: "Exemplo", page: "{n} de {of}", pageBack: "Página anterior", pageNext: "Próxima página", first: "Toque em duas peças claras iguais. Para vencer, esvazie o tabuleiro e a prateleira.", top: "Primeiro tire as peças de cima", side: "Libere o lado esquerdo ou o direito", other: "Agora outra peça está escolhida. Ache a igual.", shelfAny: "Coloque uma peça clara na prateleira para abrir espaço", put: "A prateleira ajuda a abrir peças fechadas.", putDay: "Mesmo usando a prateleira, você ainda ganha a peça do dia.", moreDo: "Abrir o lugar", notNow: "Agora não", noStore: "O progresso vale só até você fechar esta página", saveNo: "Ainda não salvou. O jogo tenta de novo depois da próxima jogada.", saveErr: "A jogada não foi salva. Toque aqui para tentar de novo.", otherTab: "Esta partida continuou em outra aba. Mostrando a última jogada.", bad: "Não deu para abrir a partida salva. A cópia dela está intacta.", retry: "Tentar de novo", saveAgain: "Salvar de novo", dayOldWin: "A peça entra no “Primeiro painel”. Daqui em diante cada dia traz um pedido do dia.", fresh: "Começar uma partida nova", giftLine: "Toque para recolher", gotToday: "A peça de hoje já está no lugar", full: "Painel completo", dayDone: "Partida do dia resolvida", week: "Últimos sete dias", openDay: "Abrir a partida do dia", contDay: "Continuar a partida do dia", againDay: "Repetir a partida do dia", gift: "Recolher a peça", seePanno: "Ver o painel", edgeOff: "Enfeitar a borda da mesa", edgeOn: "Borda simples da mesa", edgeTip: "Painel completo. Agora dá para enfeitar a borda da mesa com o desenho.", pannoNote: "O painel fica só neste navegador. Se os dados forem limpos, o painel não volta.", pannoBad: "O registro do painel está danificado. Isto é tudo o que deu para ler.", saveErrP: "O painel não foi salvo. Toque aqui para tentar de novo.", saveErrS: "O selo de mestre não foi salvo. Toque aqui para tentar de novo.", slotFirst: "Primeiro escolha uma peça clara", dayNoDeal: "A partida do dia não abriu. O jogo normal continua no lugar.", soundOn: "Som: ligado", soundOff: "Som: desligado", pairMeet: "O par sai: junto", pairSpark: "O par sai: com faíscas", again: "Recomeçar esta partida", againPart: "Recomeçar este tabuleiro", againAll: "Começar do tabuleiro 1", sureFirst: "Tem certeza? Volta ao tabuleiro 1", cut: "Os outros tabuleiros não puderam ser lidos. Dá para terminar este.", sure: "Tem certeza? As jogadas se perdem", close: "Pronto", game: "Uzorello: ache o par", trial: "Versão de teste", path: "Níveis", menu: "Pausa", awards: "Conquistas", bonus: "Mais uma partida", bonusShort: "Mais uma", bonusGo: "Jogar mais uma · 12 pares", bonusCont: "Continuar a partida extra", apply: "Aplicar", wall0: "Oficina", wall1: "Junto à porta", wall2: "Sala", wallTo: "Para a parede: {a}", wallAt: "Parede: {a}", hotDoor: "Porta", finT: "A oficina foi restaurada", finSay: "O fogão está azulejado até o alto, e a oficina está clara e quente. As partidas não acabam aqui.", finGo: "Para a oficina", itemGot: "Pelas estrelas: {a}", it_star20: "um maço de ervas junto à porta", it_star50: "um relógio cuco junto à porta", it_star90: "matrioskas na sala", it_star140: "um apito de barro na sala", nameT: "Nome do jogador", nameBtn: "Nome: {a}", setWho: "Jogador", nameSay: "O nome é feito de duas palavras e um número. Fica só neste aparelho e vai junto com o progresso.", nameA: "Outra primeira palavra · {a}", nameN: "Outra segunda palavra · {a}", nameK: "Outro número · {a}", tableT: "Mesa", tableBtn: "Mesa: {a}", tableNow: "escolhida", tableSay: "Provando: {a}. A mesa muda depois de Aplicar.", tableSame: "Agora está a {a}.", hotTable: "Mesa", hotShelf: "Prateleira", hotStove: "Fogão", hotPanno: "Painel", bonusVideo: "Mais uma por um vídeo", adNo: "O vídeo não foi até o fim: a partida não abriu. O pedido e a moldura continuam no lugar.", adErr: "O vídeo não abriu. O jogo segue como de costume.", adTitle: "Vídeo de teste", adText: "Isto é um banco de teste: aqui não há vídeo de verdade. Escolha como a exibição terminou.", adDone: "Assistir até o fim", adClose: "Fechar", adFail: "Erro", bonusDone: "Partida resolvida", bonusNote: "Esta partida é só por prazer: não muda pontos de título, estrelas nem a moldura.", bonusTime: "Tempo: {t}", bonusNo: "A oferta acabou. O pedido e a moldura continuam no lugar.", order: "Pedido do dia", ordStart: "Começar o pedido", ordResume: "Continuar o pedido", ordAgain: "Repetir o pedido", ordToday: "Começar o de hoje", ordNewDay: "Pedido de hoje", ordFrame: "Moldura dourada", ordDone: "Pedido cumprido", ordReady: "A moldura está pronta. Dá para escolher o ornamento agora ou depois, na oficina.", ordLeft1: "Mais um pedido até escolher a moldura", ordLeft2: "Mais dois pedidos até escolher a moldura", ordGive: "A vitória acrescenta um trecho da moldura dourada. Depois do terceiro você escolhe o ornamento: Ramos ou Sol.", ordWonToday: "O pedido de hoje está cumprido. A repetição só melhora a sua pontuação.", ordFree: "A moldura está pronta. O pedido de hoje vale pelo seu recorde.", ordBest: "Melhor de hoje: {n}", orn0: "Sem ornamento", orn1: "Ramos", orn2: "Sol", ornBtn: "Moldura: {a}", ornHot: "Toque na moldura para trocar o ornamento", ordOld: "Há uma partida do dia da versão anterior em andamento. Dá para terminá-la: a peça vai para o “Primeiro painel”.", ordOldGo: "Terminar a partida do dia", ordSwapOld: "A partida do dia da versão anterior não terminou. O pedido ocupa o lugar dela: não dá para voltar.", ordCont: "Continuar o pedido de {d}", ordSwap: "O pedido de {d} não terminou. O pedido de hoje ocupa o lugar dele: não dá para voltar à partida anterior.", ordersT: "Pedidos do dia", ordersShort: "Pedidos", ordN: "Pedidos cumpridos", ordPart: "Trecho {i}", ordTop: "Melhor pontuação", firstPanno: "Primeiro painel", firstPannoNote: "Peças da partida do dia anterior. O painel fica como está: peças novas não entram nele.", share: "Compartilhar", shareText: "Pedido do dia no Uzorello: uma partida para todos.", linkCopied: "Link copiado", ordLink: "O link levava ao pedido de {d}. Ele já fechou — aqui está o de hoje.", ordLinkNew: "O link levava ao pedido de {d}. Esse dia ainda não chegou — aqui está o pedido de hoje.", ordLocked: "O pedido do dia abre depois da partida nº {n}.", ordScene: "A moldura do painel na oficina", home: "Início", workshop: "Oficina", resume: "Continuar", levels: "Níveis", dayPlay: "Peça do dia", againShort: "Recomeçar", details: "Pontuação e repetição", backWin: "Voltar ao prêmio", later2: "Escolher depois", how4v: "A prateleira ajuda a abrir peças fechadas. Ela não muda as estrelas. Uma partida perfeita são três estrelas sem a prateleira; qualquer partida pode ser resolvida sem ela.", perfect: "Partida perfeita", how8v4: "Uma estrela pela vitória. A segunda: sem dicas e sem embaralhar. A terceira: também sem desfazer e sem voltar. Nas partidas 1 e 2 qualquer vitória dá três estrelas. Um par vale 10 pontos; pares da mesma cor (a cor principal do desenho) seguidos formam uma série, e cada um vale mais 10. Os bônus entram depois da vitória.", lessonStars: "Partida de treino: qualquer vitória dá três estrelas.", brightOn: "Peças vivas: ligadas", brightOff: "Peças vivas: desligadas", move: "Levar o progresso", moveOutT: "Daqui para outro aparelho", moveOut: "Copie a linha de salvamento e cole no jogo do outro aparelho.", copy: "Copiar a linha", copiedS: "Linha copiada", copyNo: "Não deu para copiar. Selecione a linha e copie você mesmo.", moveInT: "De outro aparelho para cá", moveIn: "Cole a linha de salvamento. O jogo mostra primeiro o que muda.", moveField: "Linha de salvamento", check: "Conferir a linha", moveBad: "A linha está danificada ou não é deste jogo. Nada mudou.", moveNew: "A linha foi gravada por uma versão mais nova do jogo. Atualize a página e tente de novo. Nada mudou.", moveEmpty: "Cole a linha de salvamento no campo acima.", moveNow: "Agora aqui", moveThen: "Na linha", moveAfter: "Fica depois da troca", moveDo: "Levar", cancel: "Cancelar", moveDone: "Progresso levado", moveMine: "Partida em andamento: ficar com a minha", moveTheirs: "Partida em andamento: pegar da linha", moveSame: "Nada muda: tudo o que está na linha já está aqui.", moveNoRoom: "Faltou espaço para gravar a troca. Nada mudou.", sealsShort: "Selos", themeBtn: "Tema: {a}", themeAuto: "como no capítulo", setGame: "Jogo", setLook: "Visual", setData: "Dados", sumPanno: "Painel", curtBtn: "Cortinas: {a}", curtHot: "Toque na janela para trocar as cortinas", curt0: "Nenhuma", curt1: "De linho", curt2: "Bordadas", curtAsk: "Quais cortinas pendurar? Dá para escolher depois, na oficina.", wsBase: "As imagens da oficina não carregaram. O jogo funciona; a oficina tenta de novo.", wsBaseEnd: "As imagens da oficina não carregaram. O jogo funciona; as imagens aparecem quando a rede voltar ou quando você abrir a oficina de novo.", wsScene: "Oficina", pannoCh: "Painel do capítulo", nextUp: "A seguir", timeOn: "Tempo na partida: visível", timeOff: "Tempo na partida: oculto", repeat: "Repetir", saveErrR: "O recorde não foi salvo. Toque aqui para tentar de novo.", limRet: "Você tem duas voltas por partida. Desfazer também gasta uma volta", limClass: "Nesta partida: {r} voltas, {h} dicas, {f} embaralhadas. Desfazer também gasta uma volta", limClass0: "Nesta partida não há voltas. Dicas: {h}, embaralhadas: {f}", retCost: "Voltar gasta uma volta. Depois restam: {m}", retNone: "As voltas desta partida acabaram.", deadNo: "Este caminho não tem saída. Recomece a partida ou continue jogando.", leftN: "{label}, restam {n}", lostT: "A partida não fechou", lostStuck: "A prateleira está cheia, não há pares, e a ajuda desta partida acabou.", lostDead: "Daqui a partida já não se resolve, e não restam voltas nem embaralhadas.", lostAgain: "Recomeçar", lostUsual: "Repetição comum", easyGo: "Tentativa fácil", easyWhy: "A tentativa fácil tem três lugares na prateleira e ajuda sem limite. Ela dá uma estrela e abre a próxima partida; o recorde e o selo pedem uma repetição comum.", easyOn: "Tentativa fácil: três lugares na prateleira, ajuda sem limite", hardTwo: "Partida difícil. A prateleira tem só dois lugares", hardOne: "Prova. A prateleira tem um lugar", selfPick: "Não há pares. Escolha uma peça clara e coloque na prateleira", twoQ: "Qual peça, se afastada, abre dois pares de uma vez?", twoYes: "Certo: dois pares abriram", twoNo: "Também vale. Outra peça abriria dois pares de uma vez", migHold: "Falta espaço para atualizar o registro do progresso. O registro antigo está intacto. Toque aqui para tentar de novo.", freeDeals: "Partidas livres", noHint: "Sem dicas", noShelf: "Sem prateleira", noMix: "Sem embaralhar", total: "Pontuação", to2: "Até a segunda estrela", to3: "Até a terceira estrela", kHard: "Partida difícil ×1,5", kTrial: "Prova ×2", free: "Partidas livres", now: "Jogando agora", nowShort: "Agora", later: "Ainda fechado", starsT: "Estrelas", sealsT: "Selos de mestre", marksT: "Medalhas", recsT: "Recordes", noRecs: "Os recordes aparecem depois da primeira vitória.", noRec: "sem recorde", fastT: "Mais rápidas, pelo tempo por par", richT: "Melhor pontuação", allRecs: "Todas as partidas", timeT: "Tempo", tryT: "Tentativa", record: "recorde", trialT: "Prova", firstPiece: "Primeira peça do painel", copyLog: "Copiar o diário", copied: "Diário copiado", board: "Tabuleiro", slotFree: "Lugar vazio da prateleira", slotPut: "Colocar aqui a peça escolhida", setLang: "Idioma", shelf2: "Se a peça de que você precisa estiver fechada, deixe uma peça clara na prateleira e junte o par depois.", funnelCopy: "Copiar a análise", funnelCopied: "Análise copiada", setBuy: "Compras", cloudOn: "O progresso fica no seu perfil da plataforma.", ordSoon: "Pedido do dia · depois da nº {n}", ordDoneToday: "Pedido do dia · cumprido", boardRank: "Lugar na tabela: {n}"},
+    pt: {lock: "Esta peça está trancada. Combine as duas chaves douradas", ice: "Esta peça está congelada. Retire qualquer peça ao lado dela", fxLockT: "Novo: peças trancadas", fxIceT: "Novo: peças congeladas", fxLockA: "Combine as duas chaves douradas para abrir os cadeados", fxIceA: "Retire uma peça ao lado da congelada e o gelo derrete", gotIt: "Entendi", wayT: "Restaure a oficina", wsNew: "Novidade na oficina", planT: "A seguir", wayCh: "Capítulos", deal: "Nº {n} · {name}", dealShort: "Nº {n}", undo: "Desfazer", hint: "Dica", shuffle: "Embaralhar", restart: "Recomeçar", shelf: "Prateleira", more: "Mais um lugar", moreShort: "Lugar", mixFail: "Não deu para embaralhar. O tabuleiro ficou como estava.", mixSame: "Não há o que embaralhar: as peças cairiam do mesmo jeito.", dataT: "O que o jogo guarda", dataHereT: "Neste aparelho", dataHere: "O progresso, as conquistas, as configurações e a partida em andamento ficam na memória deste navegador. Se você limpar os dados do site, eles somem.", dataSendT: "O que é enviado", dataSendOn: "O jogo envia registros do que acontece nas partidas.", dataSendOff: "Agora o jogo não envia nada: os registros ficam neste aparelho. Quando o envio está ligado, sai o que está listado abaixo.", dataWhat: "O registro guarda: o que aconteceu (início e fim da partida, par retirado, peça na prateleira, toque numa peça, dica, desfazer, embaralhar, abertura de tela, conquistas, medalhas, títulos e peças do painel recebidas), quando, o número e o formato da partida, o número da tentativa, a pontuação, as estrelas, o tempo e a ajuda usada, a versão do jogo, o idioma, o tamanho da janela, o fuso horário, o site de onde você veio na primeira vez, a marca do link seguido (utm_source) e o grupo de teste, se um recurso novo estiver ligado só para alguns jogadores.", dataNot: "Os registros não têm nomes, e-mails, senhas nem dados de pagamento.", dataWhyT: "Para quê", dataWhy: "Para ver quais partidas estão difíceis ou longas demais, onde os jogadores travam e o que vale corrigir.", dataKeepT: "Por quanto tempo", dataKeep: "No servidor os registros ficam 90 dias e depois são apagados. No aparelho esperam envio no máximo 2000 registros.", dataIdT: "Número aleatório", dataId: "Os registros levam um número aleatório que o jogo cria na primeira abertura. Ele não está ligado ao seu nome, e-mail ou conta e serve só para distinguir uma instalação da outra.", dataYour: "Número desta instalação:", rules: "Regras", settings: "Configurações", panno: "Painel", stuck: "Sem jogadas", stuckUndo: "Desfazer jogada", stuckWhy: "A prateleira está cheia e, entre as peças claras, não há iguais.", dead: "Este caminho não tem saída. Voltar {n} {moves}?", deadEnd: "Este caminho não tem saída. Embaralhe o tabuleiro ou comece de novo.", backN: "Voltar {n} {moves}", deadMore: "Dois lugares na prateleira já não bastam. O terceiro lugar ajuda a seguir.", back: "Voltar", goOn: "Continuar jogando", done: "Partida resolvida", hard: "Partida difícil", hardStart: "Partida difícil. Vença para ganhar o selo de mestre", hardNext: "A próxima partida é difícil", master: "Selo de mestre", clean: "Sem prateleira e sem embaralhar", shelfWin: "Você esvaziou a prateleira e juntou todos os pares.", next: "Seguir", how: "Como jogar", how1T: "Como vencer", how1: "Junte pares de peças claras iguais. Você vence quando o tabuleiro e a prateleira ficam vazios. Algumas partidas têm dois ou três tabuleiros. Não há limite de tempo nem de jogadas.", how2T: "Por que a peça está escura", how2: "Veja se há uma peça em cima. Depois olhe à esquerda e à direita. Basta liberar um desses lados.", how3T: "Como usar a prateleira", how3: "Escolha uma peça clara e toque num lugar vazio da prateleira. Quando achar a igual, toque nas duas. O par sai e o lugar fica livre.", how4T: "A prateleira e a vitória", how4: "A prateleira ajuda a abrir peças fechadas. Mesmo usando a prateleira, você ainda ganha a peça do dia.", how5T: "O terceiro lugar da prateleira", how5: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não muda a marca “Sem prateleira e sem embaralhar”.", how6T: "Embaralhar", how6: "Os desenhos do tabuleiro mudam de lugar. As peças da prateleira ficam. Dá para desfazer.", how7T: "Peça embaixo de peça", how7: "Se a peça de cima cobre uma igual, é melhor tirar a de cima agora.", againT: "Repetir", goAgain: "Continuar a repetição", noHelp: "Sem ajuda", how5v: "Mais um lugar até o fim desta partida. É de graça. Abrir o lugar não tira pontos.", how5oT: "A prateleira no pedido do dia", how5o: "No pedido do dia a prateleira tem dois lugares e não há um terceiro. Dicas, desfazer e embaralhar não têm limite.", how9T: "A borda da peça", how9: "A cor e os cortes da borda mostram a cor da peça, mesmo quando ela está coberta.", how8T: "Estrelas e pontuação", how8: "Um par vale 10 pontos. Pares da mesma cor seguidos formam uma série, e cada um vale mais 10. Há bônus por vitória rápida e por jogar sem ajuda: sem dicas, prateleira ou embaralhar.", tryIt: "Experimentar num exemplo", toGame: "Voltar ao jogo", sample: "Exemplo", page: "{n} de {of}", pageBack: "Página anterior", pageNext: "Próxima página", first: "Toque em duas peças claras iguais. Para vencer, esvazie o tabuleiro e a prateleira.", top: "Primeiro tire as peças de cima", side: "Libere o lado esquerdo ou o direito", other: "Agora outra peça está escolhida. Ache a igual.", shelfAny: "Coloque uma peça clara na prateleira para abrir espaço", put: "A prateleira ajuda a abrir peças fechadas.", putDay: "Mesmo usando a prateleira, você ainda ganha a peça do dia.", moreDo: "Abrir o lugar", notNow: "Agora não", noStore: "O progresso vale só até você fechar esta página", saveNo: "Ainda não salvou. O jogo tenta de novo depois da próxima jogada.", saveErr: "A jogada não foi salva. Toque aqui para tentar de novo.", otherTab: "Esta partida continuou em outra aba. Mostrando a última jogada.", bad: "Não deu para abrir a partida salva. A cópia dela está intacta.", retry: "Tentar de novo", saveAgain: "Salvar de novo", dayOldWin: "A peça entra no “Primeiro painel”. Daqui em diante cada dia traz um pedido do dia.", fresh: "Começar uma partida nova", giftLine: "Toque para recolher", gotToday: "A peça de hoje já está no lugar", full: "Painel completo", dayDone: "Partida do dia resolvida", week: "Últimos sete dias", openDay: "Abrir a partida do dia", contDay: "Continuar a partida do dia", againDay: "Repetir a partida do dia", gift: "Recolher a peça", seePanno: "Ver o painel", edgeOff: "Enfeitar a borda da mesa", edgeOn: "Borda simples da mesa", edgeTip: "Painel completo. Agora dá para enfeitar a borda da mesa com o desenho.", pannoNote: "O painel fica só neste navegador. Se os dados forem limpos, o painel não volta.", pannoBad: "O registro do painel está danificado. Isto é tudo o que deu para ler.", saveErrP: "O painel não foi salvo. Toque aqui para tentar de novo.", saveErrS: "O selo de mestre não foi salvo. Toque aqui para tentar de novo.", slotFirst: "Primeiro escolha uma peça clara", dayNoDeal: "A partida do dia não abriu. O jogo normal continua no lugar.", soundOn: "Som: ligado", soundOff: "Som: desligado", pairMeet: "O par sai: junto", pairSpark: "O par sai: com faíscas", again: "Recomeçar esta partida", againPart: "Recomeçar este tabuleiro", againAll: "Começar do tabuleiro 1", sureFirst: "Tem certeza? Volta ao tabuleiro 1", cut: "Os outros tabuleiros não puderam ser lidos. Dá para terminar este.", sure: "Tem certeza? As jogadas se perdem", close: "Pronto", game: "Uzorello: ache o par", trial: "Versão de teste", path: "Níveis", menu: "Pausa", awards: "Conquistas", bonus: "Mais uma partida", bonusShort: "Mais uma", bonusGo: "Jogar mais uma · 12 pares", bonusCont: "Continuar a partida extra", apply: "Aplicar", wall0: "Oficina", wall1: "Junto à porta", wall2: "Sala", wallTo: "Para a parede: {a}", wallAt: "Parede: {a}", hotDoor: "Porta", finT: "A oficina foi restaurada", finSay: "O fogão está azulejado até o alto, e a oficina está clara e quente. As partidas não acabam aqui.", finGo: "Para a oficina", itemGot: "Pelas estrelas: {a}", it_star20: "um maço de ervas junto à porta", it_star50: "um relógio cuco junto à porta", it_star90: "matrioskas na sala", it_star140: "um apito de barro na sala", nameT: "Nome do jogador", nameBtn: "Nome: {a}", setWho: "Jogador", nameSay: "O nome é feito de duas palavras e um número. Fica só neste aparelho e vai junto com o progresso.", nameA: "Outra primeira palavra · {a}", nameN: "Outra segunda palavra · {a}", nameK: "Outro número · {a}", tableT: "Mesa", tableBtn: "Mesa: {a}", tableNow: "escolhida", tableSay: "Provando: {a}. A mesa muda depois de Aplicar.", tableSame: "Agora está a {a}.", hotTable: "Mesa", hotShelf: "Prateleira", hotStove: "Fogão", hotPanno: "Painel", bonusVideo: "Mais uma por um vídeo", adNo: "O vídeo não foi até o fim: a partida não abriu. O pedido e a moldura continuam no lugar.", adErr: "O vídeo não abriu. O jogo segue como de costume.", adTitle: "Vídeo de teste", adText: "Isto é um banco de teste: aqui não há vídeo de verdade. Escolha como a exibição terminou.", adDone: "Assistir até o fim", adClose: "Fechar", adFail: "Erro", bonusDone: "Partida resolvida", bonusNote: "Esta partida é só por prazer: não muda pontos de título, estrelas nem a moldura.", bonusTime: "Tempo: {t}", bonusNo: "A oferta acabou. O pedido e a moldura continuam no lugar.", order: "Pedido do dia", ordStart: "Começar o pedido", ordResume: "Continuar o pedido", ordAgain: "Repetir o pedido", ordToday: "Começar o de hoje", ordNewDay: "Pedido de hoje", ordFrame: "Moldura dourada", ordDone: "Pedido cumprido", ordReady: "A moldura está pronta. Dá para escolher o ornamento agora ou depois, na oficina.", ordLeft1: "Mais um pedido até escolher a moldura", ordLeft2: "Mais dois pedidos até escolher a moldura", ordGive: "A vitória acrescenta um trecho da moldura dourada. Depois do terceiro você escolhe o ornamento: Ramos ou Sol.", ordWonToday: "O pedido de hoje está cumprido. A repetição só melhora a sua pontuação.", ordFree: "A moldura está pronta. O pedido de hoje vale pelo seu recorde.", ordBest: "Melhor de hoje: {n}", orn0: "Sem ornamento", orn1: "Ramos", orn2: "Sol", ornBtn: "Moldura: {a}", ornHot: "Toque na moldura para trocar o ornamento", ordOld: "Há uma partida do dia da versão anterior em andamento. Dá para terminá-la: a peça vai para o “Primeiro painel”.", ordOldGo: "Terminar a partida do dia", ordSwapOld: "A partida do dia da versão anterior não terminou. O pedido ocupa o lugar dela: não dá para voltar.", ordCont: "Continuar o pedido de {d}", ordSwap: "O pedido de {d} não terminou. O pedido de hoje ocupa o lugar dele: não dá para voltar à partida anterior.", ordersT: "Pedidos do dia", ordersShort: "Pedidos", ordN: "Pedidos cumpridos", ordPart: "Trecho {i}", ordTop: "Melhor pontuação", firstPanno: "Primeiro painel", firstPannoNote: "Peças da partida do dia anterior. O painel fica como está: peças novas não entram nele.", share: "Compartilhar", shareText: "Pedido do dia no Uzorello: uma partida para todos.", linkCopied: "Link copiado", ordLink: "O link levava ao pedido de {d}. Ele já fechou — aqui está o de hoje.", ordLinkNew: "O link levava ao pedido de {d}. Esse dia ainda não chegou — aqui está o pedido de hoje.", ordLocked: "O pedido do dia abre depois da partida nº {n}.", ordScene: "A moldura do painel na oficina", home: "Início", workshop: "Oficina", resume: "Continuar", levels: "Níveis", dayPlay: "Peça do dia", againShort: "Recomeçar", details: "Pontuação e repetição", backWin: "Voltar ao prêmio", later2: "Escolher depois", how4v: "A prateleira ajuda a abrir peças fechadas. Ela não muda as estrelas. Uma partida perfeita são três estrelas sem a prateleira; qualquer partida pode ser resolvida sem ela.", perfect: "Partida perfeita", how8v4: "Uma estrela pela vitória. A segunda: sem dicas e sem embaralhar. A terceira: também sem desfazer e sem voltar. Nas partidas 1 e 2 qualquer vitória dá três estrelas. Um par vale 10 pontos; pares da mesma cor (a cor principal do desenho) seguidos formam uma série, e cada um vale mais 10. Os bônus entram depois da vitória.", lessonStars: "Partida de treino: qualquer vitória dá três estrelas.", brightOn: "Peças vivas: ligadas", brightOff: "Peças vivas: desligadas", move: "Levar o progresso", moveOutT: "Daqui para outro aparelho", moveOut: "Copie a linha de salvamento e cole no jogo do outro aparelho.", copy: "Copiar a linha", copiedS: "Linha copiada", copyNo: "Não deu para copiar. Selecione a linha e copie você mesmo.", moveInT: "De outro aparelho para cá", moveIn: "Cole a linha de salvamento. O jogo mostra primeiro o que muda.", moveField: "Linha de salvamento", check: "Conferir a linha", moveBad: "A linha está danificada ou não é deste jogo. Nada mudou.", moveNew: "A linha foi gravada por uma versão mais nova do jogo. Atualize a página e tente de novo. Nada mudou.", moveEmpty: "Cole a linha de salvamento no campo acima.", moveNow: "Agora aqui", moveThen: "Na linha", moveAfter: "Fica depois da troca", moveDo: "Levar", cancel: "Cancelar", moveDone: "Progresso levado", moveMine: "Partida em andamento: ficar com a minha", moveTheirs: "Partida em andamento: pegar da linha", moveSame: "Nada muda: tudo o que está na linha já está aqui.", moveNoRoom: "Faltou espaço para gravar a troca. Nada mudou.", sealsShort: "Selos", themeBtn: "Tema: {a}", themeAuto: "como no capítulo", setGame: "Jogo", setLook: "Visual", setData: "Dados", sumPanno: "Painel", curtBtn: "Cortinas: {a}", curtHot: "Toque na janela para trocar as cortinas", curt0: "Nenhuma", curt1: "De linho", curt2: "Bordadas", curtAsk: "Quais cortinas pendurar? Dá para escolher depois, na oficina.", wsBase: "As imagens da oficina não carregaram. O jogo funciona; a oficina tenta de novo.", wsBaseEnd: "As imagens da oficina não carregaram. O jogo funciona; as imagens aparecem quando a rede voltar ou quando você abrir a oficina de novo.", wsScene: "Oficina", pannoCh: "Painel do capítulo", nextUp: "A seguir", timeOn: "Tempo na partida: visível", timeOff: "Tempo na partida: oculto", repeat: "Repetir", saveErrR: "O recorde não foi salvo. Toque aqui para tentar de novo.", limRet: "Você tem duas voltas por partida. Desfazer também gasta uma volta", limClass: "Nesta partida: {r} voltas, {h} dicas, {f} embaralhadas. Desfazer também gasta uma volta", limClass0: "Nesta partida não há voltas. Dicas: {h}, embaralhadas: {f}", retCost: "Voltar gasta uma volta. Depois restam: {m}", retNone: "As voltas desta partida acabaram.", deadNo: "Este caminho não tem saída. Recomece a partida ou continue jogando.", leftN: "{label}, restam {n}", lostT: "A partida não fechou", lostStuck: "A prateleira está cheia, não há pares, e a ajuda desta partida acabou.", lostDead: "Daqui a partida já não se resolve, e não restam voltas nem embaralhadas.", lostAgain: "Recomeçar", lostUsual: "Repetição comum", easyGo: "Tentativa fácil", easyWhy: "A tentativa fácil tem três lugares na prateleira e ajuda sem limite. Ela dá uma estrela e abre a próxima partida; o recorde e o selo pedem uma repetição comum.", easyOn: "Tentativa fácil: três lugares na prateleira, ajuda sem limite", hardTwo: "Partida difícil. A prateleira tem só dois lugares", hardOne: "Prova. A prateleira tem um lugar", selfPick: "Não há pares. Escolha uma peça clara e coloque na prateleira", twoQ: "Qual peça, se afastada, abre dois pares de uma vez?", twoYes: "Certo: dois pares abriram", twoNo: "Também vale. Outra peça abriria dois pares de uma vez", migHold: "Falta espaço para atualizar o registro do progresso. O registro antigo está intacto. Toque aqui para tentar de novo.", freeDeals: "Partidas livres", noHint: "Sem dicas", noShelf: "Sem prateleira", noMix: "Sem embaralhar", total: "Pontuação", to2: "Até a segunda estrela", to3: "Até a terceira estrela", kHard: "Partida difícil ×1,5", kTrial: "Prova ×2", free: "Partidas livres", now: "Jogando agora", nowShort: "Agora", later: "Ainda fechado", starsT: "Estrelas", sealsT: "Selos de mestre", marksT: "Medalhas", recsT: "Recordes", noRecs: "Os recordes aparecem depois da primeira vitória.", noRec: "sem recorde", fastT: "Mais rápidas, pelo tempo por par", richT: "Melhor pontuação", allRecs: "Todas as partidas", timeT: "Tempo", tryT: "Tentativa", record: "recorde", trialT: "Prova", firstPiece: "Primeira peça do painel", copyLog: "Copiar o diário", copied: "Diário copiado", board: "Tabuleiro", slotFree: "Lugar vazio da prateleira", slotPut: "Colocar aqui a peça escolhida", setLang: "Idioma", shelf2: "Se a peça de que você precisa estiver fechada, deixe uma peça clara na prateleira e junte o par depois.", funnelCopy: "Copiar a análise", funnelCopied: "Análise copiada", setBuy: "Compras", cloudOn: "O progresso fica no seu perfil da plataforma.", ordSoon: "Pedido do dia · depois da nº {n}", ordDoneToday: "Pedido do dia · cumprido", boardRank: "Lugar na tabela: {n}"},
   };
   /*<pf>*/
   /* тексты, которые игрок видит только на площадке: видео за помощь, покупка, облачная запись */
@@ -1120,21 +1174,21 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       ['травка', 'травку', 'травкой', 'две травки', 'f'], ['кудрина', 'кудрину', 'кудриной', 'две кудрины', 'f'], ['рябина', 'рябину', 'рябиной', 'две рябины', 'f'], ['смородина', 'смородину', 'смородиной', 'две смородины', 'f'],
       ['ковш', 'ковш', 'ковшом', 'два ковша', 'm'], ['братина', 'братину', 'братиной', 'две братины', 'f'], ['жар-птица', 'жар-птицу', 'жар-птицей', 'двух жар-птиц', 'f'], ['солонка', 'солонку', 'солонкой', 'две солонки', 'f'],
       ['городецкий конь', 'городецкого коня', 'городецким конём', 'двух городецких коней', 'm'], ['павлин', 'павлина', 'павлином', 'двух павлинов', 'm'], ['купавка', 'купавку', 'купавкой', 'две купавки', 'f'], ['розан', 'розан', 'розаном', 'два розана', 'm'],
-      ['бутон', 'бутон', 'бутоном', 'два бутона', 'm'], ['всадник', 'всадника', 'всадником', 'двух всадников', 'm'], ['донце прялки', 'донце прялки', 'донцем прялки', 'два донца прялки', 'n'], ['чаепитие', 'чаепитие', 'чаепитием', 'два чаепития', 'n']],
+      ['бутон', 'бутон', 'бутоном', 'два бутона', 'm'], ['всадник', 'всадника', 'всадником', 'двух всадников', 'm'], ['донце прялки', 'донце прялки', 'донцем прялки', 'два донца прялки', 'n'], ['чаепитие', 'чаепитие', 'чаепитием', 'два чаепития', 'n'], ['золотой ключ', 'золотой ключ', 'золотым ключом', 'два золотых ключа', 'm']],
     en: [['daisy', 'daisies'], ['key', 'keys'], ['tulip', 'tulips'], ['bird', 'birds'], ['fish', 'fish'], ['sun', 'suns'], ['star', 'stars'], ['diamond', 'diamonds'], ['heart', 'hearts'], ['leaf', 'leaves'], ['cherry tile', 'cherry tiles'], ['crown', 'crowns'],
       ['swirl', 'swirls'], ['checkered tile', 'checkered tiles'], ['house', 'houses'], ['wave tile', 'wave tiles'], ['horseshoe', 'horseshoes'], ['fir tree', 'fir trees'], ['jug', 'jugs'], ['crescent', 'crescents'], ['bell', 'bells'], ['pear', 'pears'], ['boat', 'boats'], ['butterfly', 'butterflies'],
       ['mushroom', 'mushrooms'], ['anchor', 'anchors'], ['windmill', 'windmills'], ['wheat ear', 'wheat ears'], ['acorn', 'acorns'], ['owl', 'owls'], ['horse', 'horses'], ['samovar', 'samovars'], ['nesting doll', 'nesting dolls'], ['mitten', 'mittens'], ['candle', 'candles'], ['clover', 'clovers'],
       ['balalaika', 'balalaikas'], ['snowflake', 'snowflakes'], ['cat', 'cats'], ['boot', 'boots'], ['swan', 'swans'], ['clock', 'clocks'], ['scissors tile', 'scissors tiles'],
       ['rose', 'roses'], ['bird', 'birds'], ['teapot', 'teapots'], ['kvass jug', 'kvass jugs'], ['ewer', 'ewers'], ['cup', 'cups'], ['bellflower', 'bellflowers'], ['lattice', 'lattices'],
       ['grass sprig', 'grass sprigs'], ['curl leaf', 'curl leaves'], ['rowan', 'rowan sprigs'], ['currant', 'currants'], ['dipper', 'dippers'], ['feast bowl', 'feast bowls'], ['firebird', 'firebirds'], ['salt cellar', 'salt cellars'],
-      ['Gorodets horse', 'Gorodets horses'], ['peacock', 'peacocks'], ['kupavka flower', 'kupavka flowers'], ['rosette', 'rosettes'], ['bud', 'buds'], ['horseman', 'horsemen'], ['distaff board', 'distaff boards'], ['tea party', 'tea parties']],
+      ['Gorodets horse', 'Gorodets horses'], ['peacock', 'peacocks'], ['kupavka flower', 'kupavka flowers'], ['rosette', 'rosettes'], ['bud', 'buds'], ['horseman', 'horsemen'], ['distaff board', 'distaff boards'], ['tea party', 'tea parties'], ['golden key', 'golden keys']],
     pt: [['margarida', 'margaridas'], ['chave', 'chaves'], ['tulipa', 'tulipas'], ['pássaro', 'pássaros'], ['peixe', 'peixes'], ['sol', 'sóis'], ['estrela', 'estrelas'], ['losango', 'losangos'], ['coração', 'corações'], ['folha', 'folhas'], ['peça de cerejas', 'peças de cerejas'], ['coroa', 'coroas'],
       ['voluta', 'volutas'], ['peça xadrez', 'peças xadrez'], ['casa', 'casas'], ['peça de ondas', 'peças de ondas'], ['ferradura', 'ferraduras'], ['pinheiro', 'pinheiros'], ['jarro', 'jarros'], ['lua crescente', 'luas crescentes'], ['sino', 'sinos'], ['pera', 'peras'], ['barco', 'barcos'], ['borboleta', 'borboletas'],
       ['cogumelo', 'cogumelos'], ['âncora', 'âncoras'], ['moinho', 'moinhos'], ['espiga', 'espigas'], ['bolota', 'bolotas'], ['coruja', 'corujas'], ['cavalo', 'cavalos'], ['samovar', 'samovares'], ['matrioska', 'matrioskas'], ['luva', 'luvas'], ['vela', 'velas'], ['trevo', 'trevos'],
       ['balalaica', 'balalaicas'], ['floco de neve', 'flocos de neve'], ['gato', 'gatos'], ['bota', 'botas'], ['cisne', 'cisnes'], ['relógio', 'relógios'], ['peça de tesouras', 'peças de tesouras'],
       ['rosa', 'rosas'], ['pássaro', 'pássaros'], ['bule', 'bules'], ['jarro de kvas', 'jarros de kvas'], ['gomil', 'gomis'], ['xícara', 'xícaras'], ['campânula', 'campânulas'], ['treliça', 'treliças'],
       ['ramo de grama', 'ramos de grama'], ['folha enrolada', 'folhas enroladas'], ['sorveira', 'ramos de sorveira'], ['groselha', 'groselhas'], ['concha', 'conchas'], ['tigela de festa', 'tigelas de festa'], ['pássaro de fogo', 'pássaros de fogo'], ['saleiro', 'saleiros'],
-      ['cavalo de Gorodets', 'cavalos de Gorodets'], ['pavão', 'pavões'], ['flor kupavka', 'flores kupavka'], ['roseta', 'rosetas'], ['botão', 'botões'], ['cavaleiro', 'cavaleiros'], ['tábua de roca', 'tábuas de roca'], ['chá', 'chás']],
+      ['cavalo de Gorodets', 'cavalos de Gorodets'], ['pavão', 'pavões'], ['flor kupavka', 'flores kupavka'], ['roseta', 'rosetas'], ['botão', 'botões'], ['cavaleiro', 'cavaleiros'], ['tábua de roca', 'tábuas de roca'], ['chá', 'chás'], ['chave dourada', 'chaves douradas']],
   };
   /* шесть семей узоров: у семьи одна краска, поэтому серия — это «пары одной краски подряд» */
   const FAM = {ru: ['Сад', 'Лес и поле', 'Двор и река', 'Печь и стол', 'Праздник', 'Небо и узоры'], en: ['Garden', 'Forest and field', 'Yard and river', 'Stove and table', 'Festive', 'Sky and patterns'], pt: ['Jardim', 'Bosque e campo', 'Pátio e rio', 'Fogão e mesa', 'Festa', 'Céu e desenhos']};
@@ -1156,7 +1210,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   /* Версия рисунков (ТЗ 3.2, TL-01): во второй восемь рисунков заменены и три доработаны; номера и семьи прежние, пары и серии не меняются (TL-08).
      Партия, начатая со старыми рисунками, доигрывается с ними (MP-07): версия лежит в её записи (av). setArt ставит слова рисунков этой версии.
      Третья версия (TL-04…TL-07): Ромб, Завиток, Шашки и Волны перерисованы под народный орнамент (названия прежние), в раскладах глав 2–4 — узоры и кромка главы */
-  const ART_V = 4;
+  const ART_V = 5;
   const WORDS_NEW = {
     ru: {1: ['ложка', 'ложку', 'ложкой', 'две ложки', 'f'], 3: ['петушок', 'петушка', 'петушком', 'двух петушков', 'm'], 8: ['земляника', 'землянику', 'земляникой', 'две земляники', 'f'], 11: ['кокошник', 'кокошник', 'кокошником', 'два кокошника', 'm'],
       14: ['изба', 'избу', 'избой', 'две избы', 'f'], 18: ['крынка', 'крынку', 'крынкой', 'две крынки', 'f'], 25: ['коромысло', 'коромысло', 'коромыслом', 'два коромысла', 'n'], 35: ['василёк', 'василёк', 'васильком', 'два василька', 'm'],
@@ -1200,7 +1254,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         serLine: ({f, k}) => FAM.ru[f] + ' · серия ' + k + ' · +10', serMore: ({f}) => FAM.ru[f] + ': снимите ещё пару этой краски — будет серия, +10',
         serGoal: ({n}) => 'По желанию: ' + (n === 2 ? 'две пары' : 'три пары') + ' одного цвета подряд', serDone: ({n}) => 'Цель выполнена: серия ' + n,
         goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.ru.starNeed({to, miss}) : goal === 'perfect' ? 'Для идеального расклада — ' + (miss === 'slot' ? 'без третьего места' : 'без полки') : goal === 'panno' ? 'До панно «' + chapterName(ch, 'ru') + '» — ' + left + ' ' + plural(left, ['расклад', 'расклада', 'раскладов']) : SAY.ru.toRank({r, n: left})),
-        table: ({id}) => ({plank: 'Дощатый', oak: 'Дубовый', gzhel: 'Гжель', khokhloma: 'Хохлома', gorodets: 'Городец'})[id], shelfShort: ({a, b}) => 'Полка ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.ru.shelfCap({n: a}) + (b > a ? ', можно открыть ещё ' + (b - a === 1 ? 'одно' : b - a) : ''), playN: ({n}) => 'Играть №' + n, contN: ({n}) => 'Продолжить №' + n, headCh: ({n, i}) => '№' + n + ' · ' + chapterName(i, 'ru'), wsNext: ({left, step}) => 'Ещё ' + (left === 1 ? 'один расклад' : left === 2 ? 'два расклада' : left + ' ' + plural(left, ['расклад', 'расклада', 'раскладов'])) + ' до ' + (WS_GOAL.ru[step] || 'обновки в мастерской'), chapOpen: ({i}) => 'Открыта глава «' + chapterName(i, 'ru') + '»', chapIn: ({i, of}) => 'Глава «' + chapterName(i, 'ru') + '» · панно главы 0 из ' + of, pannoShort: ({n, of}) => 'Панно: ' + n + ' из ' + of, pannoOf: ({i, n, of}) => 'Панно «' + chapterName(i, 'ru') + '»: ' + n + ' из ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Пройдено ' + wins + ' · звёзд ' + stars + ' · очков ' + num(points, ' ') + ' · печатей ' + seals + ' · достижений ' + marks + ' · дальше №' + next + (main ? ' · начат №' + main : ''), curtains: ({v}) => ['Без занавесок', 'Льняные', 'Вышитые'][v], wsStep: ({step}) => WS_TEXT.ru[step],
+        table: ({id}) => ({plank: 'Дощатый', oak: 'Дубовый', gzhel: 'Гжель', khokhloma: 'Хохлома', gorodets: 'Городец'})[id], shelfShort: ({a, b}) => 'Полка ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.ru.shelfCap({n: a}) + (b > a ? ', можно открыть ещё ' + (b - a === 1 ? 'одно' : b - a) : ''), playN: ({n}) => 'Играть №' + n, contN: ({n}) => 'Продолжить №' + n, headCh: ({n, i}) => '№' + n + ' · ' + chapterName(i, 'ru'), wsNext: ({left, step}) => 'Ещё ' + (left === 1 ? 'один расклад' : left === 2 ? 'два расклада' : left + ' ' + plural(left, ['расклад', 'расклада', 'раскладов'])) + ' до ' + (WS_GOAL.ru[step] || 'обновки в мастерской'), chapOpen: ({i}) => 'Открыта глава «' + chapterName(i, 'ru') + '»', chapIn: ({i, of}) => 'Глава «' + chapterName(i, 'ru') + '» · панно главы 0 из ' + of, pannoShort: ({n, of}) => 'Панно: ' + n + ' из ' + of, pannoOf: ({i, n, of}) => 'Панно «' + chapterName(i, 'ru') + '»: ' + n + ' из ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Пройдено ' + wins + ' · звёзд ' + stars + ' · очков ' + num(points, ' ') + ' · печатей ' + seals + ' · достижений ' + marks + ' · дальше №' + next + (main ? ' · начат №' + main : ''), curtains: ({v}) => ['Без занавесок', 'Льняные', 'Вышитые'][v], wsStep: ({step}) => WS_TEXT.ru[step], wsThis: ({step}) => 'Обновка за этот расклад. ' + WS_TEXT.ru[step],
         sumLine: ({wins, stars, points, next}) => 'Пройдено ' + wins + ', звёзд ' + stars + ', очков ' + num(points, ' ') + ', дальше №' + next, stars: ({n}) => plural(n, ['звезда', 'звезды', 'звёзд']).replace(/^/, n + ' ') + ' из 3',
         lnPairs: ({n}) => 'Пары ' + n + ' × 10', lnSeries: ({n}) => 'Пары в серии ' + n + ' × 10', lnPace: ({a, b}) => 'Время ' + a + ' при норме ' + b, perPair: ({n}) => n.toFixed(1).replace('.', ',') + ' с', time: ({a}) => 'Время ' + a, timeNorm: ({a, b}) => 'Время ' + a + ' при норме ' + b, best: ({n, a}) => 'Рекорд ' + num(n, ' ') + ', лучшее время ' + a, beat: ({n}) => 'Новый рекорд, было ' + num(n, ' '), beatT: ({a}) => 'Новое лучшее время, было ' + a, score: ({n}) => 'Счёт ' + num(n, ' '),
         left: ({n}) => (plural(n, ['a', 'b', 'c']) === 'a' ? 'Осталась ' : 'Осталось ') + n + ' ' + pairsRu(n), toDeal: ({n}) => 'К раскладу №' + n, have: ({n}) => 'Собрано ' + n + ' из 7', ratio: ({n}) => n + ' из 7',
@@ -1211,7 +1265,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         firstAward: ({b}) => 'Первый узор на месте. Завтра в раскладе появится ' + R[b][0] + '.', dayWin: ({a, n}) => up(R[a][0]) + ' на месте · ' + n + ' из 7', tomorrow: ({b}) => 'Завтра — ' + R[b][0],
         gap: ({a, b}) => up(R[a][0]) + ' уже на месте. Сегодня можно добавить ' + R[b][1] + '.', dayTile: ({a}) => 'Узор дня · ' + up(R[a][0]), dayDeal: ({a}) => 'Расклад дня · ' + up(R[a][0]), giftTile: ({a}) => 'Первый узор · ' + up(R[a][0]),
         opened: ({list}) => 'Открылись плитки: ' + list.map(a => R[a][0]).join(', '), name: ({a}) => up(R[a][0]),
-        tile: ({a, st}) => up(R[a][0]) + ', ' + {free: 'светлая', top: 'тёмная, сверху лежит плитка', side: 'тёмная, заняты оба края', shelf: 'на полке'}[st], day: ({date, win, clean}) => date.slice(8) + '.' + date.slice(5, 7) + ': ' + (clean ? 'победа без полки и перемешивания' : win ? 'победа' : 'пропуск'),
+        tile: ({a, st}) => up(R[a][0]) + ', ' + {free: 'светлая', top: 'тёмная, сверху лежит плитка', side: 'тёмная, заняты оба края', lock: 'под замком, нужна пара золотых ключей', ice: 'замёрзшая, снимите плитку рядом', shelf: 'на полке'}[st], day: ({date, win, clean}) => date.slice(8) + '.' + date.slice(5, 7) + ': ' + (clean ? 'победа без полки и перемешивания' : win ? 'победа' : 'пропуск'),
       },
       en: {
         partOf: ({i, of}) => 'Board ' + i + ' of ' + of, part: ({i, of, n}) => 'Board ' + i + ' of ' + of + ' · ' + n + (n === 1 ? ' pair' : ' pairs'), partDone: ({i, of}) => 'Board ' + (i - 1) + ' cleared. Board ' + i + ' of ' + of, allParts: ({of}) => (of === 2 ? 'Both boards cleared' : 'All three boards cleared'),
@@ -1225,7 +1279,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         serLine: ({f, k}) => FAM.en[f] + ' · series ' + k + ' · +10', serMore: ({f}) => FAM.en[f] + ': remove one more pair of this colour for a series, +10',
         serGoal: ({n}) => 'Optional: ' + (n === 2 ? 'two pairs' : 'three pairs') + ' of one colour in a row', serDone: ({n}) => 'Goal done: series of ' + n,
         goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.en.starNeed({to, miss}) : goal === 'perfect' ? 'For a perfect deal: ' + (miss === 'slot' ? 'no extra slot' : 'no shelf') : goal === 'panno' ? left + (left === 1 ? ' deal' : ' deals') + ' to the “' + chapterName(ch, 'en') + '” panel' : SAY.en.toRank({r, n: left})),
-        table: ({id}) => ({plank: 'Plank', oak: 'Oak', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Shelf ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.en.shelfCap({n: a}) + (b > a ? ', ' + (b - a === 1 ? 'one' : b - a) + ' more can be opened' : ''), playN: ({n}) => 'Play No. ' + n, contN: ({n}) => 'Continue No. ' + n, headCh: ({n, i}) => 'No. ' + n + ' · ' + chapterName(i, 'en'), wsNext: ({left, step}) => (left === 1 ? 'One more deal' : left === 2 ? 'Two more deals' : left + ' more deals') + ' to ' + (WS_GOAL.en[step] || 'something new in the workshop'), chapOpen: ({i}) => 'Chapter “' + chapterName(i, 'en') + '” is open', chapIn: ({i, of}) => 'Chapter “' + chapterName(i, 'en') + '” · chapter panel 0 of ' + of, pannoShort: ({n, of}) => 'Panel: ' + n + ' of ' + of, pannoOf: ({i, n, of}) => '“' + chapterName(i, 'en') + '” panel: ' + n + ' of ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passed ' + wins + ' · stars ' + stars + ' · points ' + num(points, ',') + ' · seals ' + seals + ' · achievements ' + marks + ' · next No. ' + next + (main ? ' · No. ' + main + ' in progress' : ''), curtains: ({v}) => ['No curtains', 'Linen', 'Embroidered'][v], wsStep: ({step}) => WS_TEXT.en[step],
+        table: ({id}) => ({plank: 'Plank', oak: 'Oak', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Shelf ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.en.shelfCap({n: a}) + (b > a ? ', ' + (b - a === 1 ? 'one' : b - a) + ' more can be opened' : ''), playN: ({n}) => 'Play No. ' + n, contN: ({n}) => 'Continue No. ' + n, headCh: ({n, i}) => 'No. ' + n + ' · ' + chapterName(i, 'en'), wsNext: ({left, step}) => (left === 1 ? 'One more deal' : left === 2 ? 'Two more deals' : left + ' more deals') + ' to ' + (WS_GOAL.en[step] || 'something new in the workshop'), chapOpen: ({i}) => 'Chapter “' + chapterName(i, 'en') + '” is open', chapIn: ({i, of}) => 'Chapter “' + chapterName(i, 'en') + '” · chapter panel 0 of ' + of, pannoShort: ({n, of}) => 'Panel: ' + n + ' of ' + of, pannoOf: ({i, n, of}) => '“' + chapterName(i, 'en') + '” panel: ' + n + ' of ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passed ' + wins + ' · stars ' + stars + ' · points ' + num(points, ',') + ' · seals ' + seals + ' · achievements ' + marks + ' · next No. ' + next + (main ? ' · No. ' + main + ' in progress' : ''), curtains: ({v}) => ['No curtains', 'Linen', 'Embroidered'][v], wsStep: ({step}) => WS_TEXT.en[step], wsThis: ({step}) => 'This deal restores the workshop. ' + WS_TEXT.en[step],
         sumLine: ({wins, stars, points, next}) => 'Passed ' + wins + ', stars ' + stars + ', points ' + num(points, ',') + ', next No. ' + next, stars: ({n}) => n + (n === 1 ? ' star' : ' stars') + ' of 3',
         lnPairs: ({n}) => 'Pairs ' + n + ' × 10', lnSeries: ({n}) => 'Series pairs ' + n + ' × 10', lnPace: ({a, b}) => 'Time ' + a + ', par ' + b, perPair: ({n}) => n.toFixed(1) + ' s', time: ({a}) => 'Time ' + a, timeNorm: ({a, b}) => 'Time ' + a + ', par ' + b, best: ({n, a}) => 'Record ' + num(n, ',') + ', best time ' + a, beat: ({n}) => 'New record, was ' + num(n, ','), beatT: ({a}) => 'New best time, was ' + a, score: ({n}) => 'Score ' + num(n, ','),
         left: ({n}) => n + (n === 1 ? ' pair left' : ' pairs left'), toDeal: ({n}) => 'Back to No. ' + n, have: ({n}) => n + ' of 7 collected', ratio: ({n}) => n + ' of 7',
@@ -1236,7 +1290,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         firstAward: ({b}) => 'Your first tile is in place. Tomorrow’s deal brings the ' + E[b][0] + '.', dayWin: ({a, n}) => up(E[a][0]) + ' in place · ' + n + ' of 7', tomorrow: ({b}) => 'Tomorrow: ' + E[b][0],
         gap: ({a, b}) => 'The ' + E[a][0] + ' is in place. Today you can add the ' + E[b][0] + '.', dayTile: ({a}) => 'Tile of the day · ' + up(E[a][0]), dayDeal: ({a}) => 'Daily deal · ' + up(E[a][0]), giftTile: ({a}) => 'First tile · ' + up(E[a][0]),
         opened: ({list}) => 'Now open: ' + list.map(a => E[a][0]).join(', '), name: ({a}) => up(E[a][0]),
-        tile: ({a, st}) => up(E[a][0]) + ', ' + {free: 'light', top: 'dark, a tile lies on top', side: 'dark, both sides are taken', shelf: 'on the shelf'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'won without shelf or shuffles' : win ? 'won' : 'no game'),
+        tile: ({a, st}) => up(E[a][0]) + ', ' + {free: 'light', top: 'dark, a tile lies on top', side: 'dark, both sides are taken', lock: 'locked, needs the pair of golden keys', ice: 'frozen, remove a tile next to it', shelf: 'on the shelf'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'won without shelf or shuffles' : win ? 'won' : 'no game'),
       },
       pt: (() => {
         const Pw = WORDS.pt, one = (a, n) => (n === 1 ? Pw[a][0] : Pw[a][1]);
@@ -1252,7 +1306,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         serLine: ({f, k}) => FAM.pt[f] + ' · série ' + k + ' · +10', serMore: ({f}) => FAM.pt[f] + ': tire mais um par desta cor para fazer série, +10',
         serGoal: ({n}) => 'Por vontade: ' + (n === 2 ? 'dois pares' : 'três pares') + ' da mesma cor seguidos', serDone: ({n}) => 'Meta cumprida: série de ' + n,
         goal: ({goal, to, miss, ch, left, r}) => (goal === 'star' ? SAY.pt.starNeed({to, miss}) : goal === 'perfect' ? 'Para uma partida perfeita: ' + (miss === 'slot' ? 'sem o lugar extra' : 'sem a prateleira') : goal === 'panno' ? left + (left === 1 ? ' partida' : ' partidas') + ' até o painel “' + chapterName(ch, 'pt') + '”' : SAY.pt.toRank({r, n: left})),
-        table: ({id}) => ({plank: 'Tábua', oak: 'Carvalho', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Prateleira ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.pt.shelfCap({n: a}) + (b > a ? ', dá para abrir mais ' + (b - a === 1 ? 'um' : b - a) : ''), playN: ({n}) => 'Jogar nº ' + n, contN: ({n}) => 'Continuar nº ' + n, headCh: ({n, i}) => 'Nº ' + n + ' · ' + chapterName(i, 'pt'), wsNext: ({left, step}) => (left === 1 ? 'Mais uma partida' : left === 2 ? 'Mais duas partidas' : 'Mais ' + left + ' partidas') + ' até ' + (WS_GOAL.pt[step] || 'uma novidade na oficina'), chapOpen: ({i}) => 'O capítulo “' + chapterName(i, 'pt') + '” está aberto', chapIn: ({i, of}) => 'Capítulo “' + chapterName(i, 'pt') + '” · painel do capítulo 0 de ' + of, pannoShort: ({n, of}) => 'Painel: ' + n + ' de ' + of, pannoOf: ({i, n, of}) => 'Painel “' + chapterName(i, 'pt') + '”: ' + n + ' de ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passou ' + wins + ' · estrelas ' + stars + ' · pontos ' + num(points, '.') + ' · selos ' + seals + ' · medalhas ' + marks + ' · a seguir nº ' + next + (main ? ' · nº ' + main + ' em andamento' : ''), curtains: ({v}) => ['Sem cortinas', 'De linho', 'Bordadas'][v], wsStep: ({step}) => WS_TEXT.pt[step],
+        table: ({id}) => ({plank: 'Tábua', oak: 'Carvalho', gzhel: 'Gzhel', khokhloma: 'Khokhloma', gorodets: 'Gorodets'})[id], shelfShort: ({a, b}) => 'Prateleira ' + a + (b > a ? ' + ' + (b - a) : ''), shelfLong: ({a, b}) => SAY.pt.shelfCap({n: a}) + (b > a ? ', dá para abrir mais ' + (b - a === 1 ? 'um' : b - a) : ''), playN: ({n}) => 'Jogar nº ' + n, contN: ({n}) => 'Continuar nº ' + n, headCh: ({n, i}) => 'Nº ' + n + ' · ' + chapterName(i, 'pt'), wsNext: ({left, step}) => (left === 1 ? 'Mais uma partida' : left === 2 ? 'Mais duas partidas' : 'Mais ' + left + ' partidas') + ' até ' + (WS_GOAL.pt[step] || 'uma novidade na oficina'), chapOpen: ({i}) => 'O capítulo “' + chapterName(i, 'pt') + '” está aberto', chapIn: ({i, of}) => 'Capítulo “' + chapterName(i, 'pt') + '” · painel do capítulo 0 de ' + of, pannoShort: ({n, of}) => 'Painel: ' + n + ' de ' + of, pannoOf: ({i, n, of}) => 'Painel “' + chapterName(i, 'pt') + '”: ' + n + ' de ' + of, sumRow: ({wins, stars, points, next, seals, marks, pieces, main}) => 'Passou ' + wins + ' · estrelas ' + stars + ' · pontos ' + num(points, '.') + ' · selos ' + seals + ' · medalhas ' + marks + ' · a seguir nº ' + next + (main ? ' · nº ' + main + ' em andamento' : ''), curtains: ({v}) => ['Sem cortinas', 'De linho', 'Bordadas'][v], wsStep: ({step}) => WS_TEXT.pt[step], wsThis: ({step}) => 'Esta partida restaura a oficina. ' + WS_TEXT.pt[step],
         sumLine: ({wins, stars, points, next}) => 'Passou ' + wins + ', estrelas ' + stars + ', pontos ' + num(points, '.') + ', a seguir nº ' + next, stars: ({n}) => n + (n === 1 ? ' estrela' : ' estrelas') + ' de 3',
         lnPairs: ({n}) => 'Pares ' + n + ' × 10', lnSeries: ({n}) => 'Pares em série ' + n + ' × 10', lnPace: ({a, b}) => 'Tempo ' + a + ', referência ' + b, perPair: ({n}) => n.toFixed(1).replace('.', ',') + ' s', time: ({a}) => 'Tempo ' + a, timeNorm: ({a, b}) => 'Tempo ' + a + ', referência ' + b, best: ({n, a}) => 'Recorde ' + num(n, '.') + ', melhor tempo ' + a, beat: ({n}) => 'Novo recorde, era ' + num(n, '.'), beatT: ({a}) => 'Novo melhor tempo, era ' + a, score: ({n}) => 'Pontuação ' + num(n, '.'),
         left: ({n}) => (n === 1 ? 'Resta 1 par' : 'Restam ' + n + ' pares'), toDeal: ({n}) => 'Voltar à nº ' + n, have: ({n}) => n + ' de 7 reunidas', ratio: ({n}) => n + ' de 7',
@@ -1263,7 +1317,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         firstAward: ({b}) => 'A primeira peça está no lugar. A partida de amanhã traz ' + Pw[b][0] + '.', dayWin: ({a, n}) => up(Pw[a][0]) + ' no lugar · ' + n + ' de 7', tomorrow: ({b}) => 'Amanhã: ' + Pw[b][0],
         gap: ({a, b}) => up(Pw[a][0]) + ' já está no lugar. Hoje dá para acrescentar ' + Pw[b][0] + '.', dayTile: ({a}) => 'Peça do dia · ' + up(Pw[a][0]), dayDeal: ({a}) => 'Partida do dia · ' + up(Pw[a][0]), giftTile: ({a}) => 'Primeira peça · ' + up(Pw[a][0]),
         opened: ({list}) => 'Abriram: ' + list.map(a => Pw[a][0]).join(', '), name: ({a}) => up(Pw[a][0]),
-        tile: ({a, st}) => up(Pw[a][0]) + ', ' + {free: 'clara', top: 'escura, há uma peça em cima', side: 'escura, os dois lados estão ocupados', shelf: 'na prateleira'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'vitória sem prateleira e sem embaralhar' : win ? 'vitória' : 'sem partida'),
+        tile: ({a, st}) => up(Pw[a][0]) + ', ' + {free: 'clara', top: 'escura, há uma peça em cima', side: 'escura, os dois lados estão ocupados', lock: 'trancada, precisa do par de chaves douradas', ice: 'congelada, retire uma peça ao lado', shelf: 'na prateleira'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'vitória sem prateleira e sem embaralhar' : win ? 'vitória' : 'sem partida'),
         };
       })(),
     };
@@ -1291,7 +1345,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     for (let i = 0; i < n; i++) if (!gone[i]) left++;
     const dead = new Set(), moves = [];
     const all = a => { for (let k = 0; k < a.length; k++) if (!gone[a[k]]) return false; return true; };
-    const isFree = i => !gone[i] && all(up[i]) && (all(lf[i]) || all(rt[i]));
+    const keys = [], ice = s.tiles.map((t, i) => (t.ice ? s.tiles.map((q, j) => j).filter(j => j !== i && touch(t, s.tiles[j])) : null));
+    for (let i = 0; i < n; i++) if (face[i] === KEY) keys.push(i);
+    const some = a => { for (let k = 0; k < a.length; k++) if (gone[a[k]]) return true; return false; };
+    const isFree = i => !gone[i] && all(up[i]) && (all(lf[i]) || all(rt[i])) && !(s.tiles[i].lock && !all(keys)) && !(ice[i] && !some(ice[i]));
     const key = () => {
       let k = '', c = 0, b = 0;
       for (let i = 0; i < n; i++) { c = c << 1 | gone[i]; if (++b === 15) { k += String.fromCharCode(c); c = b = 0; } }
@@ -1377,7 +1434,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   /* сколько пар осталось снять: плитки поля и полки вместе; откладывание и перемешивание число не меняют */
   const leftPairs = s => (s.gone.filter(g => !g).length + s.shelf.length) / 2;
   /* почему плитка закрыта: 'top' сверху лежит другая, 'side' заняты оба края; у открытой и снятой причины нет */
-  const why = (s, id) => (!has(s, id) || s.gone[id] || open(s, id) ? null : tops(s.tiles, s.gone, id).length ? 'top' : 'side');
+  const why = (s, id) => (!has(s, id) || s.gone[id] || open(s, id) ? null : tops(s.tiles, s.gone, id).length ? 'top' : sides(s.tiles, s.gone, id, -2).length && sides(s.tiles, s.gone, id, 2).length ? 'side' : frozen(s.tiles, s.gone, id) ? 'ice' : 'lock');
   /* какие плитки поля открылись при переходе от a к b */
   const fresh = (a, b) => b.tiles.map((t, i) => i).filter(i => !b.gone[i] && !a.gone[i] && free(b.tiles, b.gone, i) && !free(a.tiles, a.gone, i));
   /* пары, в которых одна плитка лежит на полке */
@@ -1444,7 +1501,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
      Имя раздачи (deck) и есть строка зерна: 'level:4', 'level:4:pilot', 'day:1:2026-12-23'. GEN — версия генератора: если раздача когда-нибудь изменится, число растёт.
      Запись хранит сами рисунки начала расклада, поэтому будущая правка генератора чужие ходы к новым плиткам не приложит.
      Первая версия (pack и unpack выше) читается прежней раздачей и больше не пишется. */
-  const GEN = 1, BASE_FACES = 43, FACES = 67, DAY_SIL = 1;
+  const GEN = 1, BASE_FACES = 43, FACES = 68, DAY_SIL = 1;
   const mainDeck = (n, pilot = false) => 'level:' + n + (n === 4 && pilot ? ':pilot' : '');
   const dealMain = (n, form, pilot = false) => {
     const L = level(n), f = form === 'tall' && SHAPE_POS[L.sil].tall ? 'tall' : 'base', d = deal(SHAPE_POS[L.sil][f], L.kinds, hashStr(mainDeck(n, pilot)), f);
@@ -1684,21 +1741,51 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   /* трудный расклад карты. cut — остальные поля расклада не прочитались: печать за одно поле не положена. Партия, начатая по старой схеме, трудной не считается, какой бы номер у неё ни был */
   const isHard = c => !!c && (c.mode === 'main' || c.mode === 'again') && !c.cut && !c.easy && /^m\d/.test(c.deck) && mapLevel(c.lvl, +c.deck[1]).hard;
   /* поля уровня в этой форме: [{ sil, form, deck, faces }] */
-  const dealParts = (n, form, {pilot = false, ver = MAP_V, pool = 0} = {}) => {
+  const FX_FROM = {lock: 4, ice: 13};
+  const fxPlan = (n, parts = 1) => {
+    const lock = n >= FX_FROM.lock && (n < 6 || n % 3 !== 1) ? (n <= 8 ? 3 : n <= 25 ? 4 : 5) : 0, ice = n >= FX_FROM.ice && n % 3 !== 2 ? (n <= 20 ? 3 : n <= 40 ? 4 : 5) : 0;
+    return {lock: lock && parts > 1 ? lock - 1 : lock, ice: ice && parts > 1 ? ice - 1 : ice};
+  };
+  const fxPart = (q, solution, n, parts = 1) => {
+    const want = fxPlan(n, parts);
+    if (!want.lock && !want.ice) return q;
+    const pos = SHAPE_POS[q.sil][q.form], m = solution.length, r = rng(hashStr(q.deck + ':fx')), at = new Array(pos.length), none = pos.map(() => false), faces = q.faces.slice();
+    solution.forEach(([a, b], i) => { at[a] = at[b] = i; });
+    const mixed = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+    const seen = id => +free(pos, none, id) + +!tops(pos, none, id).length, ids = pos.map((t, id) => id);
+    let ki = -1, lk = [], ic = [];
+    if (want.lock) {
+      ki = n === FX_FROM.lock ? 0 : Math.floor(r() * Math.min(m / 4, 1 + (n - FX_FROM.lock) / 3));
+      faces[solution[ki][0]] = faces[solution[ki][1]] = KEY;
+      lk = mixed(ids.filter(id => at[id] > ki)).sort((a, b) => seen(b) - seen(a)).slice(0, want.lock);
+    }
+    if (want.ice) ic = mixed(ids.filter(id => at[id] !== ki && !lk.includes(id) && pos.some((t, j) => at[j] < at[id] && touch(pos[id], t)))).sort((a, b) => seen(b) - seen(a)).slice(0, want.ice);
+    const up = l => l.sort((a, b) => a - b);
+    return {...q, deck: q.deck + ':x1', faces, ...(lk.length ? {lk: up(lk)} : {}), ...(ic.length ? {ic: up(ic)} : {})};
+  };
+  const fxOf = tiles => { const lk = [], ic = []; tiles.forEach((t, i) => { if (t.lock) lk.push(i); if (t.ice) ic.push(i); }); return {...(lk.length ? {lk} : {}), ...(ic.length ? {ic} : {})}; };
+  const fxGood = (q, pos) => {
+    const list = l => l == null || (Array.isArray(l) && l.length > 0 && l.length <= 12 && l.every((v, i) => Number.isInteger(v) && v >= 0 && v < pos.length && (!i || v > l[i - 1])));
+    if (!list(q.lk) || !list(q.ic)) return false;
+    const keys = q.faces.filter(f => f === KEY).length, lk = q.lk || [], ic = q.ic || [];
+    if (keys !== (lk.length ? 2 : 0) || lk.some(id => q.faces[id] === KEY || ic.includes(id))) return false;
+    return ic.every(id => pos.some(t => touch(pos[id], t)));
+  };
+  const dealParts = (n, form, {pilot = false, ver = MAP_V, pool = 0, fx = false} = {}) => {
     const L = mapLevel(n, ver), {first, map} = table(ver);
     if (L.old) { const d = dealMain(n, form, pilot); return [{sil: level(n).sil, form: d.form, deck: mainDeck(n, pilot), faces: d.tiles.map(t => t.face)}]; }
     const v = L.variants.find(q => q.form === form) || L.variants[L.variants.length - 1], salt = n - first < map.length ? '' : String(n);
     const sub = CH_SUB[pool];
-    return v.list.map(p => { const {solution, ...q} = dealMap(p, v.form, salt, ver); return sub ? {...q, deck: q.deck + ':c' + (pool + 1), faces: q.faces.map(f => (f in sub ? sub[f] : f))} : q; });
+    return v.list.map(p => { const {solution, ...q} = dealMap(p, v.form, salt, ver), c = sub ? {...q, deck: q.deck + ':c' + (pool + 1), faces: q.faces.map(f => (f in sub ? sub[f] : f))} : q; return fx && ver !== 2 && !L.hard ? fxPart(c, solution, n, v.list.length) : c; });
   };
   /* начальное положение поля */
-  const startPart = (q, cap = 2) => start({form: q.form, tiles: SHAPE_POS[q.sil][q.form].map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: q.faces[id]}))}, cap);
+  const startPart = (q, cap = 2) => start({form: q.form, tiles: SHAPE_POS[q.sil][q.form].map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: q.faces[id], ...(q.lk && q.lk.includes(id) ? {lock: 1} : {}), ...(q.ic && q.ic.includes(id) ? {ice: 1} : {})}))}, cap);
   /* поле записи годится: силуэт с этой формой есть, узоров столько же, сколько мест, каждый встречается чётное число раз */
   const goodPart = q => {
     const pos = q && typeof q === 'object' && SHAPE_POS[q.sil] && (q.form === 'base' || q.form === 'tall') ? SHAPE_POS[q.sil][q.form] : null, f = q && q.faces;
     if (!pos || typeof q.deck !== 'string' || !q.deck || !Array.isArray(f) || f.length !== pos.length || !f.every(v => Number.isInteger(v) && v >= 0 && v < FACES)) return false;
     const n = new Map(); for (const v of f) n.set(v, (n.get(v) || 0) + 1);
-    return [...n.values()].every(v => v % 2 === 0);
+    return [...n.values()].every(v => v % 2 === 0) && fxGood(q, pos);
   };
   /* итог поля: сколько откладывали (s), перемешивали (f), открывали ли третье место (c), просили подсказку (h), отменяли (u) и сколько времени прошло с начала расклада (t) */
   /* e — пар в серии, m — самая длинная серия (в партии, начатой до версии 3.0, серий нет: ns). c: место, открытое на прежнем поле этого расклада, второй раз не считается */
@@ -1714,8 +1801,8 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     if (!m || typeof m !== 'object' || !Array.isArray(m.list) || m.list.length < 2 || m.list.length > 3 || !m.list.every(goodPart)) return null;
     if (!Number.isInteger(m.i) || m.i < 0 || m.i >= m.list.length || !Array.isArray(m.res) || m.res.length !== m.i || !m.res.every(r => r && typeof r === 'object')) return null;
     const q = m.list[m.i], num = v => (v > 0 ? Math.round(v) : 0);
-    if (q.sil !== o.sil || q.form !== o.form || q.deck !== o.deck || q.faces.join() !== o.faces.join()) return null;
-    return {i: m.i, list: m.list.map(({sil, form, deck, faces}) => ({sil, form, deck, faces})), res: m.res.map(r => ({e: num(r.e), m: num(r.m), s: num(r.s), f: num(r.f), c: +!!r.c, h: num(r.h), u: num(r.u), r: num(r.r), ...(r.rq || (num(r.u) && !num(r.r)) ? {rq: 1} : {}), t: num(r.t)}))};
+    if (q.sil !== o.sil || q.form !== o.form || q.deck !== o.deck || q.faces.join() !== o.faces.join() || String(q.lk || '') !== String(o.lk || '') || String(q.ic || '') !== String(o.ic || '')) return null;
+    return {i: m.i, list: m.list.map(({sil, form, deck, faces, lk, ic}) => ({sil, form, deck, faces, ...(lk ? {lk} : {}), ...(ic ? {ic} : {})})), res: m.res.map(r => ({e: num(r.e), m: num(r.m), s: num(r.s), f: num(r.f), c: +!!r.c, h: num(r.h), u: num(r.u), r: num(r.r), ...(r.rq || (num(r.u) && !num(r.r)) ? {rq: 1} : {}), t: num(r.t)}))};
   };
   const isDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && (new Date(d + 'T00:00:00Z').toJSON() || '').slice(0, 10) === d;
   /* по какой карте роздан расклад: для прежних формул — нынешняя */
@@ -1766,7 +1853,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   const packGame = (c, s) => {
     let root = s; while (root.prev) root = root.prev;
     return {v: 2, gen: GEN, mode: c.mode, id: c.id, deck: c.deck, sil: c.sil, ...(c.mode === 'day' ? {date: c.date, m: c.m, ...(c.ov ? {ov: c.ov} : {}), ...(c.bn ? {bn: 1, of: c.of} : {})} : {lvl: c.lvl}),
-      form: s.form, faces: root.tiles.map(t => t.face), moves: moves(s), cap: s.cap, ms: Math.round(c.ms || 0), ...(c.h ? {h: c.h} : {}), ...(c.u ? {u: c.u} : {}), ...(c.r ? {r: c.r} : {}), ...(c.rq ? {rq: 1} : {}), ...(c.xs ? {xs: c.xs} : {}), ...(c.xf ? {xf: c.xf} : {}), ...(c.de ? {de: c.de} : {}), ...(c.hr ? {hr: c.hr} : {}), ...(c.easy ? {easy: 1} : {}), ...(c.ls ? {ls: 1} : {}), ...(c.multi ? {map: verOf(c.deck), multi: c.multi} : {}), ...(c.cut ? {cut: 1} : {}), ...(c.ns ? {} : {sc: 1}), ...(s.cut ? {x: 1} : {}), ...(c.lg ? {lg: c.lg} : {}), rv: rulesOf(c), ...(artOf(c) > 1 ? {av: artOf(c)} : {})};
+      form: s.form, faces: root.tiles.map(t => t.face), ...fxOf(root.tiles), moves: moves(s), cap: s.cap, ms: Math.round(c.ms || 0), ...(c.h ? {h: c.h} : {}), ...(c.u ? {u: c.u} : {}), ...(c.r ? {r: c.r} : {}), ...(c.rq ? {rq: 1} : {}), ...(c.xs ? {xs: c.xs} : {}), ...(c.xf ? {xf: c.xf} : {}), ...(c.de ? {de: c.de} : {}), ...(c.hr ? {hr: c.hr} : {}), ...(c.easy ? {easy: 1} : {}), ...(c.ls ? {ls: 1} : {}), ...(c.multi ? {map: verOf(c.deck), multi: c.multi} : {}), ...(c.cut ? {cut: 1} : {}), ...(c.ns ? {} : {sc: 1}), ...(s.cut ? {x: 1} : {}), ...(c.lg ? {lg: c.lg} : {}), rv: rulesOf(c), ...(artOf(c) > 1 ? {av: artOf(c)} : {})};
   };
   /* при любой неправильности записи — null; решает, что делать с такой записью, экран */
   const restoreGame = o => {
@@ -1996,7 +2083,8 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     return readOrders({v: 1, best, n: Math.max(x.n - Object.keys(x.best).length, y.n - Object.keys(y.best).length) + Object.keys(best).length, parts, pick, ids: x.ids, old}, items);
   };
   /* доступ к заказу (DY-01): вариант а — после №5, б — после №2; у кого расклад дня уже был (есть узоры прежнего панно или победа в раскладе дня), доступ остаётся */
-  const orderAccess = (pr, panno, arm = 'a') => !!pr.best[arm === 'b' ? 2 : 5] || !!(panno && panno.got && panno.got.length) || !!pr.day || pr.days > 0;
+  const ORD_AFTER = 1;
+  const orderAccess = (pr, panno) => !!pr.best[ORD_AFTER] || !!(panno && panno.got && panno.got.length) || !!pr.day || pr.days > 0;
 
   /* ---------- ещё один расклад после заказа (ТЗ 3.2, §14.3, проверка 5А; MON-01, MON-02, MON-05, MON-09) ----------
      Отдельная раздача на те же 12 пар: своё имя (bonus:…), схема не повторяет ни сегодняшний заказ, ни вчерашний бонус. Она ничего не даёт,
@@ -2569,13 +2657,13 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   };
 
   const PUB = {jot, jotCut, readLog, pvKey, hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
-    slotSaves, RULES_V, rulesOf, dayIn, sourceOf, isTester, expPick, newExps, readExps, expAssign, expFields, winFacts, batch, acked, backoff, holdFor, holdLeft, lapse, trimQueue, posKey, sendPlan,
+    slotSaves, KEY, touch, frozen, fxPlan, fxPart, fxOf, FX_FROM, goodPart, RULES_V, rulesOf, dayIn, sourceOf, isTester, expPick, newExps, readExps, expAssign, expFields, winFacts, batch, acked, backoff, holdFor, holdLeft, lapse, trimQueue, posKey, sendPlan,
     solve, judge, hint, retreat, leftPairs, why, fresh, shelfPairs, shelfPlan, coverTwin, where,
     FAMILY, snap, CHAPTERS, LAST, HOME, homeBox, THEMES_ON, THEME_VARS, THEMES, TILE_VARS, themeCSS, ART_V, ART_NEW, artOf, setArt, chapterOf, chapterName, chapterAt, NORM, score, starNeed, RANKS, MARKS, MARKS_ALL, marksOf, firstTryRun, perfect, perfectMiss, perfectN, PROGRESS_V, newProgress, readProgress, passUpTo, catchUp, noteTry, points, rankOf, starsOf, recordWin, verOf,
     pannoCell, chapterPanno, WS_STAGE, WS_STEPS, wsStepOf, wsEarned, wsFresh, wsSee, wsCatch, finDue, seeFin, giftTable, seeChapter, gifts, TABLES, tableOf, themeOf, setDecor, setTable, setTheme, NAMES, readName, nameOf, nameText, nameStep, setName, STAR_ITEMS, readItems, campStars, starGrant, migrateProgress, sameProgress, nearGoal, personal,
     SERIES_GOAL, seriesGoal, seriesMore, twoPairs, exportPack, exportRead, exportObj, exportData, summary, isClean, mergeProgress, importApply, importPlan,
     langOf, FUNNEL, funnelAdd,
-    GEN, FACES, BASE_FACES, POOL, CH_SUB, chapterPool, poolAt, ORD_SILS, ORD_SIL0, ORD_FROM, orderSil, orderSilOf, orderKey, deckSil, MAP_V, mapSize: (ver = MAP_V) => { const q = table(ver); return [q.map.length, q.tail.length, q.first]; }, dealMap, mapLevel, mapFor, pilotLevel, helpRules, readHelp, helpLeft, lostNow, lostRead, lostNote, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ORD_V, ORD_ITEMS, orderKey, orderFaces, orderDeal, bonusKey, bonusDeal, newBonus, readBonus, bonusDay, bonusOpen, bonusCan, bonusLive, bonusOffer, bonusGrant, bonusStart, bonusDone, bonusHalt, bonusClear, readOffers, newOrders, readOrders, orderItem, orderWin, orderDebt, owedList, owedOf, orderSeed, orderView, setOrn, mergeOrders, orderAccess, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, dayWins, week, WORDS, SAY, say,
+    GEN, FACES, BASE_FACES, POOL, CH_SUB, chapterPool, poolAt, ORD_SILS, ORD_SIL0, ORD_FROM, orderSil, orderSilOf, orderKey, deckSil, MAP_V, mapSize: (ver = MAP_V) => { const q = table(ver); return [q.map.length, q.tail.length, q.first]; }, dealMap, mapLevel, mapFor, pilotLevel, helpRules, readHelp, helpLeft, lostNow, lostRead, lostNote, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ORD_V, ORD_ITEMS, orderKey, orderFaces, orderDeal, bonusKey, bonusDeal, newBonus, readBonus, bonusDay, bonusOpen, bonusCan, bonusLive, bonusOffer, bonusGrant, bonusStart, bonusDone, bonusHalt, bonusClear, readOffers, newOrders, readOrders, orderItem, orderWin, orderDebt, owedList, owedOf, orderSeed, orderView, setOrn, mergeOrders, orderAccess, ORD_AFTER, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, dayWins, week, WORDS, SAY, say,
     TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
     SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
   /*<pf>*/
@@ -2871,13 +2959,14 @@ function cloudIn(rec) {
 /*</pf>*/
 /* Переключатели новинок. v3 — версия 3.0: новая карта, счёт, звёзды, «Путь» и «Награды»; 1 у всех, half у половины игроков, 0 — версия 2.0
    (откат и контрольная группа). send — отправка событий. Выключение ничего не стирает: начатая партия, печати и рекорды остаются.
+   fx — плитки под замком и морозные в новых раскладах: 0 — расклады раздаются без них, начатые партии доигрываются как начаты.
    Для проверки: ?flags=v3:0 */
-const FLAGS = { v3: '1', send: '1' };
+const FLAGS = { v3: '1', send: '1', fx: '1' };
 /* Эксперименты версии 3.2 (ТЗ, AN-02 и §9.2): у каждого своё назначение группы, оно лежит в tiles-experiments и не меняется при перезапуске.
    on — делить ли игроков (по долям arms); пока выключено, все получают вариант off и в события эксперимент не пишется. Сейчас выключены все:
    событиям некуда уходить (SINK пуст), сравнивать группы нечем. Для проверки вариант задаётся в адресе: ?flags=ws:a,returns:b
    ws — карточка победы: а — обычная сводка, б — с ростом панно и ближайшим изменением мастерской (этап 2).
-   daily — заказ дня открывается после №5 (а) или после №2 (б) (этап 3). returns — возвраты на №6–10: а — без лимита, б — два на расклад (4А).
+   daily — проверка закрыта: заказ дня открыт всем после №1 (P.ORD_AFTER), группа ни на что не влияет. returns — возвраты на №6–10: а — без лимита, б — два на расклад (4А).
    deals — раздачи №6–10: а — карта 3, б — кандидат карты 4 (4Б). klass — правила класса на №6–10: а — прежние, б — запас помощи по классу,
    без третьего места, с проигрышем и лёгкой попыткой (4В). Группа этих трёх назначается перед первым ходом №6 (§9.2).
    bonus — ещё один расклад после заказа дня (5А): а — предложения нет, б — «Сыграть ещё · 12 пар». Кроме группы, предложение должно быть включено
@@ -2897,7 +2986,7 @@ let DEBUG = false;            /* отладочная сборка: при вы�
 DEBUG = true;
 /*</debug>*/
 if (FLAGS.v3 === 'half' && !/^[ab]$/.test(LS.get('tiles-v3') || '')) LS.set('tiles-v3', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
-const V3 = FLAGS.v3 === 'half' ? LS.get('tiles-v3') === 'b' : FLAGS.v3 !== '0', VER = V3 ? 3 : 2, SEND = FLAGS.send !== '0';
+const V3 = FLAGS.v3 === 'half' ? LS.get('tiles-v3') === 'b' : FLAGS.v3 !== '0', VER = V3 ? 3 : 2, SEND = FLAGS.send !== '0', FX = V3 && FLAGS.fx !== '0';
 
 /* Язык игрока. По порядку: ?lang= в адресе, выбор в «Настройках» (tiles-lang), язык площадки, языки браузера. Русский — у русского и близких
    к нему языков (P.langOf), у всех остальных — английский. В «Настройках» язык меняется без перезагрузки (setLang) */
@@ -3402,6 +3491,10 @@ const EDGES4 = ({ r1 }) => {
 /*</art4>*/
 const MOTIFS_V2 = {}, EDGES = EDGES4({ r1 });
 { const N = ART4({ rot, ln, cl, at, mir, dot, r1 }); for (const i of [7, 12, 13, 15]) { MOTIFS_V2[i] = MOTIFS[i]; MOTIFS[i] = { ...N.redo[i] }; } for (const k of ['gzhel', 'khokhloma', 'gorodets']) MOTIFS.push(...N[k]); }
+MOTIFS[P.KEY] = { n: 'Золотой ключ', g: 3, h: 3, s: '<circle class="ms" stroke-width="5.600" cx="24" cy="15.500" r="8.400"/><rect x="21.200" y="23.500" width="5.600" height="33.500" rx="1.600"/><rect x="26" y="41.500" width="9.500" height="4.800" rx="1"/><rect x="26" y="49.500" width="7" height="4.800" rx="1"/>' + `<path d="${sp4(9.5, 37, 4.6)}"/><path d="${sp4(39, 29.5, 3.4)}"/>` };
+const FX_LOCK = '<g class="fx-lk"><path d="M0 23.500h46v13H0z" fill="#2a2420" opacity=".84"/><path d="M0 24.500h46M0 35.500h46" stroke="#e3bd62" stroke-width="1.300" fill="none"/><path d="M18.600 27v-6.200a4.400 4.400 0 0 1 8.800 0V27" fill="none" stroke="#e8ecef" stroke-width="3.200" stroke-linecap="round"/><rect x="14.500" y="26" width="17" height="14.500" rx="3.200" fill="#e6b444" stroke="#6a4a0e" stroke-width="1.300"/><circle cx="23" cy="31.800" r="2.300" fill="#5a3d08"/><path d="M22 32h2l.700 5h-3.400z" fill="#5a3d08"/></g>';
+const FX_ICE = '<g class="fx-ic"><rect x="1" y="1" width="44" height="58" rx="5" fill="#cdeaf9" opacity=".66"/><path d="M1 22V6a5 5 0 0 1 5-5h26z" fill="#fff" opacity=".45"/><g stroke="#fff" stroke-width="1.700" stroke-linecap="round" fill="none"><path d="M35 52V38M28.900 48.500l12.200-7M28.900 41.500l12.200 7M35 41l-2.200-2.200M35 41l2.200-2.200M35 49l-2.200 2.200M35 49l2.200 2.200"/><path d="M10 15.500v-10M5.700 13l8.600-5M5.700 8l8.600 5"/><path d="M8 52l5-6M8 46l3 2"/></g><rect x="1" y="1" width="44" height="58" rx="5" fill="none" stroke="#8fcdf0" stroke-width="2.200"/></g>';
+const fxOn = (st, id) => { const q = st.tiles[id]; return st.gone[id] ? '' : q.lock && st.tiles.some((k, i) => k.face === P.KEY && !st.gone[i]) ? ' tied' : P.frozen(st.tiles, st.gone, id) ? ' frost' : ''; };
 /* artV — версия рисунков открытой партии; tileEdge — кромка главы на плитках поля ('' — нет): только у расклада кампании глав 2–4, начатого с рисунками версии 3 */
 let artOld = false, artV = P.ART_V, tileEdge = '';
 const motif = m => (artOld && MOTIFS_OLD[m]) || (artV < 3 && MOTIFS_V2[m]) || MOTIFS[m];
@@ -3565,10 +3658,10 @@ const dpr = () => window.devicePixelRatio || 1;
 const snap = v => { const d = dpr(); return Math.round(v * d) / d; };
 const hair = () => Math.max(1, Math.ceil(10 / dpr()) / 10);
 /* классы глазурей плитки по её рисунку */
-const tileCls = m => { const M = motif(m); return `tile g${M.g} h${M.h || M.g} k${M.k || M.h || M.g}`; };
+const tileCls = m => { const M = motif(m); return `tile g${M.g} h${M.h || M.g} k${M.k || M.h || M.g}` + (m === P.KEY ? ' keyt' : ''); };
 /* Рисунок плитки без внешней группы. Внешняя группа плитки на поле живёт весь расклад и хранит её состояние,
    а рисунок при смене размера рисуется заново в настоящем размере: растянутый масштабом он потерял бы чёткость линий. */
-function tileBody(T, m, edge = '', deep = 1) {
+function tileBody(T, m, edge = '', deep = 1, fx = '') {
   const H = TH(T), r = r1(GEO.r * T), th = r1(GEO.th * T * deep), t1 = r1(th * GEO.slab), k = r1(.29 * r), f = T / 46, hw = hair();
   const body = (o, c1, c2) => `<rect class="${c1}" x="${o}" y="${o}" width="${T}" height="${H}" rx="${r}"/><path class="${c1}" d="M${T - k} ${k}L${r1(T + o - k)} ${r1(o + k)}L${r1(o + k)} ${r1(H + o - k)}L${k} ${H - k}z"/>`
     + `<path class="${c2}" d="M${k} ${H - k}L${T - r} ${H - r}L${r1(T + o - k)} ${r1(H + o - k)}L${r1(T + o - r)} ${r1(H + o)}L${r1(o + r)} ${r1(H + o)}L${r1(o + k)} ${r1(H + o - k)}z"/>`;
@@ -3596,13 +3689,14 @@ function tileBody(T, m, edge = '', deep = 1) {
   s += `<path class="t-hi" d="M.8 ${H - r}V${r}Q.8 .8 ${r} .8H${T - r}" stroke-width="${r1(Math.max(1.2, hw, .03 * T))}"/>`;
   s += `<rect class="t-edge" x=".5" y=".5" width="${T - 1}" height="${H - 1}" rx="${r}" stroke-width="${hw}"/>`;
   s += `<rect class="t-dim" width="${T}" height="${H}" rx="${r}"/>`;
+  if (fx) s += `<g transform="scale(${r1(f * 100) / 100} ${r1(H / 60 * 100) / 100})" pointer-events="none">${fx === 'lock' ? FX_LOCK : FX_ICE}</g>`;
   const q = r1(1.7 * Math.max(1, f * .8));
   s += `<rect class="t-ring2" x="${q}" y="${q}" width="${r1(T - 2 * q)}" height="${r1(H - 2 * q)}" rx="${r1(Math.max(r - q * .6, 1))}" stroke-width="${r1(2 * q + 1.4)}"/>`;
   s += `<rect class="t-ring" x="${q}" y="${q}" width="${r1(T - 2 * q)}" height="${r1(H - 2 * q)}" rx="${r1(Math.max(r - q * .6, 1))}" stroke-width="${r1(1.5 * q)}"/>`;
   return s + '</g>';
 }
 /* deep — во сколько раз торец толще обычного: мелкая плитка-образец семьи (серия в шапке, «Как играть») показывает торец крупнее */
-const tileSVG = (T, m, cls = '', attrs = '', deep = 1) => `<g class="${tileCls(m)} ${cls}" ${attrs}>${tileBody(T, m, '', deep)}</g>`;
+const tileSVG = (T, m, cls = '', attrs = '', deep = 1, fx = '') => `<g class="${tileCls(m)} ${cls}" ${attrs}>${tileBody(T, m, '', deep, fx)}</g>`;
 /* образец семьи: плитка с торцом в 2,2 раза толще — краску и насечки торца видно и в мелком размере (подсказка о серии, «Как играть»).
    Лицо — последняя снятая плитка, если она этой семьи, иначе первый рисунок семьи */
 const famTile = (T, f, x, y) => tileSVG(T, game && game.face != null && P.FAMILY[game.face] === f ? game.face : P.FAMILY.indexOf(f), 'free', `transform="translate(${r1(x)} ${r1(y)})"`, 2.2);
@@ -3956,7 +4050,7 @@ function boardStr(st, G, pick) {
   for (let i = 0; i < st.tiles.length; i++) if (!st.gone[i]) ids.push(i);
   let s = drawOrder(st, ids, id => +(id === pick)).map(id => {
     const t = st.tiles[id], p = tilePos(G, t);
-    return tileSVG(G.T, t.face, (P.open(st, id) ? 'free' : 'lock') + (id === pick ? ' sel' : ''), `data-id="${id}" data-z="${t.z}" style="--da:${dimA(t.z)}" transform="translate(${p.x} ${p.y})"`);
+    return tileSVG(G.T, t.face, (P.open(st, id) ? 'free' : 'lock') + fxOn(st, id) + (id === pick ? ' sel' : ''), `data-id="${id}" data-z="${t.z}" style="--da:${dimA(t.z)}" transform="translate(${p.x} ${p.y})"`, 1, t.lock ? 'lock' : t.ice ? 'ice' : '');
   }).join('');
   s += st.shelf.map((id, k) => { const p = slotPos(G, k); return tileSVG(G.TS, st.tiles[id].face, 'free' + (id === pick ? ' sel' : ''), `data-id="${id}" transform="translate(${p.x} ${p.y})"`); }).join('');
   return s;
@@ -4072,9 +4166,14 @@ function sheet(w, h, scr, enter, q) {
       const tx = low ? sw + 12 + gw + 12 : gw + 12, tr = room - tx, fs = L.fs + 3, lh = fs + 5, cap = [b.val], squeezed = b.line ? wrap(b.line, 14, tr) : [], wl = !low && (!!pk || squeezed.length > 3), line = b.line ? (wl ? wrap3(b.line, 14, room) : squeezed) : [], th = 18 + lh + (line.length && !wl ? 4 + line.length * 18 : 0), lineH = wl && line.length ? 6 + line.length * 18 : 0;
       const bh = pk ? 44 : 0, right = Math.max(gh, th) + lineH + (bh ? g + bh : 0), h = low ? Math.max(sh, right) : sh + g + right;
       return { h, draw: y => {
-        const x0 = cx + side, vh = Math.min(768, 768 * sh / sw), vw1 = Math.min(768, vh * sw / sh), vy = clamp((WS_LOOK[b.parts ? 'frame' : b.look || b.step] || 250) - vh / 2, 0, 768 - vh), view = `${r1((768 - vw1) / 2)} ${r1(vy)} ${r1(vw1)} ${r1(vh)}`, at = `x="${x0}" y="${r1(y)}" width="${sw}" height="${sh}"`;
+        const full = b.step && sw >= 220 && sh >= 110 ? say('wsStep', { step: b.step }) : '', l0 = full ? wrap(full, 14, sw - 24) : [], bl = l0.length > 2 ? wrap(full.split('. ')[0], 14, sw - 24).slice(0, 2) : l0, bh2 = bl.length ? 28 + bl.length * 17 : 0;
+        const x0 = cx + side, vh = Math.min(768, 768 * sh / sw), vw1 = Math.min(768, vh * sw / sh), vy = clamp((WS_LOOK[b.parts ? 'frame' : b.look || b.step] || 250) - (vh - bh2 * vh / sh) / 2, 0, 768 - vh), view = `${r1((768 - vw1) / 2)} ${r1(vy)} ${r1(vw1)} ${r1(vh)}`, at = `x="${x0}" y="${r1(y)}" width="${sw}" height="${sh}"`;
         const old = enter && !calm.matches && (b.parts ? !!b.parts.fresh : b.step ? !prog.seen.ws.includes(b.step) : !!b.item);
         let s = `<clipPath id="wsc"><rect x="${x0}" y="${r1(y)}" width="${sw}" height="${sh}" rx="10"/></clipPath><g clip-path="url(#wsc)">` + (old ? sceneSVG(prog, { uid: 'wc0', view, attrs: at, wall: b.wall, skip: b.parts || b.item ? [] : [b.n], hide: b.item ? [b.item] : [], ...(b.parts ? { gold: b.parts.n - 1, orn: 0 } : {}) }) : '') + sceneSVG(prog, { uid: 'wc', view, attrs: at, wall: b.wall, fresh: b.parts ? 0 : b.n, label: b.label, cls: old ? 'ws-in' : '' }) + `</g><rect class="ws-rim" x="${x0}" y="${r1(y)}" width="${sw}" height="${sh}" rx="10"/>`;
+        if (bh2) {
+          const l = bl, by = y + sh - bh2;
+          s += `<g class="ws-new${old ? ' in' : ''}" clip-path="url(#wsc)" aria-hidden="true"><rect class="ws-band" x="${x0}" y="${r1(by)}" width="${sw}" height="${bh2}"/><text class="ws-band-k" x="${x0 + 12}" y="${r1(by + 18)}" font-size="14">${t('wsNew')}</text>` + l.map((a, k) => `<text class="ws-band-t" x="${x0 + 12}" y="${r1(by + 36 + k * 17)}" font-size="14">${a}</text>`).join('') + '</g>';
+        }
         const gx = low ? x0 + sw + 12 : x0, gy = low ? y + (h - right) / 2 : y + sh + g, ty = gy + (Math.max(gh, th) - th) / 2;
         s += `<g role="img" aria-label="${b.cap}">` + (b.parts ? Array.from({ length: b.parts.of }, (_, i) => `<rect class="ord-p${i < b.parts.n ? ' on' : ''}" x="${r1(gx + i * (pw + 5) + .5)}" y="${r1(gy + (Math.max(gh, th) - gh) / 2 + .5)}" width="${pw - 1}" height="${gh - 1}" rx="5"/>`) : pn.cells).map(c => (typeof c === 'string' ? c : null) || (c => { const x = gx + c.c * (tw1 + cg), yy = gy + (rows - 1 - c.r) * (th1 + cg) + (Math.max(gh, th) - gh) / 2; return c.on ? tileSVG(T, c.face, 'free' + (c.n === b.n ? ' ring' : ''), `transform="translate(${r1(x)} ${r1(yy)})"`) : `<rect class="slot" x="${r1(x + .5)}" y="${r1(yy + .5)}" width="${r1(tw1 - 1)}" height="${r1(th1 - 1)}" rx="${r1(T * .13)}" stroke-width="1" stroke-dasharray="3 4"/>`; })(c)).join('') + '</g>';
         s += `<text class="card-tx2 w6" x="${r1(x0 + tx)}" y="${r1(ty + 9 + 14 * .35)}" font-size="14">${b.name}</text><text class="card-tx w7 ws-cap" x="${r1(x0 + tx)}" y="${r1(ty + 18 + lh * .5 + fs * .35)}" font-size="${fs}">${b.val}</text>`;
@@ -4082,6 +4181,18 @@ function sheet(w, h, scr, enter, q) {
         if (bh) { const bx = low ? x0 + sw + 12 : x0, bw2 = Math.floor(((low ? room - sw - 12 : room) - 8) / 2), by = gy + Math.max(gh, th) + lineH + g, f2 = Math.min(...pk.labels.map(l => headFit(l, 16, bw2 - 16).fs));
           pk.labels.forEach((l, k) => { const on = pk.on === k, x = bx + k * (bw2 + 8); s += btn(x, r1(by), bw2, bh, { cls: 'sec', lay: 't', label: l, fs: f2, tl: headFit(l, f2, bw2 - 16).tl, r: 12, act: pk.acts[k], on }) + (on ? `<rect class="b-on" x="${x}" y="${r1(by)}" width="${bw2}" height="${bh}" rx="12"/>` : ''); }); }
         return s;
+      } };
+    },
+    fx: b => {
+      const ice = b.v === 'ice', n = ice ? 5 : 4, g = 6, ar = 30, T = Math.min(46, Math.floor((room - ar - 3 * g) / n / 1.13)), W1 = T * 1.13, H1 = TH(T) + .13 * T, wide = n * W1 + (ice ? g : 2 * g) + ar;
+      return { h: Math.ceil(H1) + 8, draw: y0 => {
+        const y = y0 + 4, at = x => `transform="translate(${r1(x)} ${r1(y)})"`, a = ice ? 2 : P.KEY; let x = mid - wide / 2, s = `<g class="fx-demo" role="img" aria-label="${b.label}">`;
+        s += tileSVG(T, a, 'free ring', at(x)); x += W1 + (ice ? g : 0);
+        s += tileSVG(T, a, 'free ring', at(x)); x += W1 + (ice ? 0 : g);
+        s += tileSVG(T, 0, ice ? 'lock frost' : 'lock tied', at(x), 1, b.v); x += W1 + (ice ? 0 : g);
+        s += `<path class="fx-arrow" d="M${r1(x + 7)} ${r1(y + H1 / 2)}h${ar - 14}m-7-7l7 7-7 7"/>`; x += ar;
+        if (ice) { s += `<rect class="slot" x="${r1(x + 1)}" y="${r1(y + 1)}" width="${r1(T - 2)}" height="${r1(TH(T) - 2)}" rx="${r1(T * .11)}" stroke-width="1.2" stroke-dasharray="3 5"/>`; x += W1; }
+        return s + tileSVG(T, 0, 'free fx-new', at(x), 1, b.v) + '</g>';
       } };
     },
     /* последние семь дней: пустой круг — пропуск, полный — победа, со звездой — без полки и перемешивания */
@@ -4221,6 +4332,7 @@ function cardSpec(kind, st, res) {
   /* Проигрыш (RK-10): причина и «Заново» — та же раздача с начала одним нажатием. После двух проигрышей подряд на номере — выбор:
      обычный повтор или лёгкая попытка (RK-11) */
   if (kind === 'lost') { const two = limDemo ? !!limDemo.two : P.lostRead(learn.lost, no()) >= 2; return { title: t('lostT'), blocks: [T1(t(P.stuck(st) ? 'lostStuck' : 'lostDead')), ...(two ? [T1(t('easyWhy'))] : [])], acts: two ? [A('lostUsual', 'lostAgain'), A('easyGo', 'easyGo'), A('home', 'home')] : [A('lostAgain', 'lostAgain'), A('home', 'home')] }; }
+  if (kind === 'fxLock' || kind === 'fxIce') { const v = kind === 'fxLock' ? 'lock' : 'ice'; return { title: t(kind + 'T'), blocks: [{ k: 'fx', v, label: t(kind + 'A') }], acts: [A('gotIt', 'close')] }; }
   if (kind === 'askMore') return { title: t('more'), blocks: adS ? [T1(t('how5a')), adN] : [T1(t(V3 ? 'how5v' : 'how5'))], acts: [A(adS ? 'moreAd' : 'moreDo', 'moreDo'), A('notNow', 'close')] };
   if (kind === 'askShuffle') return { title: t('shuffle'), blocks: adF ? [T1(t('shuffleAdWhy')), adN] : [T1(t('how6'))], acts: [A(adF ? 'shuffleAd' : 'shuffle', 'shuffleDo'), A('notNow', 'close')] };
   if (kind === 'askHint') return { title: t('hint'), blocks: [T1(t('hintAdWhy')), adN], acts: [A('hintAd', 'hintDo'), A('notNow', 'close')] };
@@ -4475,7 +4587,15 @@ function homeHTML(fresh = []) {
   const colW = B0.wide ? B0.cw : Math.min(W - 24, 560), fs = B0.big ? 18 : 15, lh = B0.big ? 24 : 20, full = say('pannoOf', { i, n: pn.got, of: pn.of }), goal = tw(full, fs, 700) + 2 <= colW ? full : say('pannoShort', { n: pn.got, of: pn.of });
   const line = curtSaid || (fresh.length ? say('wsStep', { step: fresh[fresh.length - 1].id }) : nx ? say('wsNext', nx) : ''), move = fresh.length && !calm.matches;
   /* цель: первая строка — панно главы (в узком столбце короткая), вторая мысль — ближайшая обновка, ей можно две строки */
-  const rows = 1 + (line ? Math.min(2, Math.ceil(tw(line, fs, 600) * 1.08 / colW)) : 1), B = rows > 2 ? P.homeBox(W, H, lh) : B0, k = B.sw / WS.S, y0 = +B.view.split(' ')[1], wb = WS.BOX['window-0'];
+  const rows = 1 + (line ? Math.min(2, Math.ceil(tw(line, fs, 600) * 1.08 / colW)) : 1), x0 = rows > 2 ? lh : 0, gp = B0.big ? 12 : 10, cfs = B0.big ? 16 : 14, chW = (colW - (B0.big ? 8 : 6)) / 2 - (B0.big ? 26 : 18);
+  const chs = P.CHAPTERS.map((c, j) => { const all = c.to - c.from + 1; let got = 0; for (let n = c.from; n <= c.to; n++) if (prog.best[n]) got++; return { c, j, all, got, name: chapName(j), val: got + '/' + all }; }), two = !B0.big && chs.some(q => tw(q.name, cfs, 700) + tw(q.val, cfs, 600) + 6 > chW);
+  const JH = B0.big ? 24 + 8 + 8 + 8 + 2 * 36 + 8 : 20 + 6 + 8 + 6 + 2 * (two ? 42 : 30) + 6, PH = B0.big ? 24 + 6 + 2 * 44 + 6 : 20 + 4 + 2 * 38 + 4;
+  const ahead = P.WS_STEPS.filter(q => q.st <= P.WS_STAGE && q.n >= at && !prog.best[q.n]).slice(0, 2), allSt = P.WS_STEPS.filter(q => q.st <= P.WS_STAGE).length, gotSt = P.wsEarned(prog).length;
+  const JT = B0.big ? 40 : 34, [B, more] = [[JH + PH + 2 * gp, 3], [JH + gp, 2], [JT + gp, 1], [0, 0]].filter(q => q[1] < 3 || ahead.length).map(([e, lv]) => [P.homeBox(W, H, x0 + e), lv]).find(([b, lv]) => !lv || (!b.scroll && (b.wide || b.sh >= 276)));
+  const chips = chs.map(q => { const w = tw(q.name, cfs, 700) + 1, k = two && w > chW ? chW / w : 1; return `<li class="ch-${q.c.id}${q.got === q.all ? ' done' : q.j === i ? ' now' : q.c.from > at ? ' lock' : ''}" aria-label="${q.name}: ${say('of', { n: q.got, of: q.all })}"><b${k < 1 && k >= .86 ? ` style="width:max-content;max-width:none;overflow:visible;transform-origin:0 50%;transform:scaleX(${k.toFixed(3)})"` : ''}>${q.name}</b><span>${q.val}</span></li>`; }).join('');
+  const way = more ? `<div class="home-way" style="height:${more > 1 ? JH : JT}px"><div class="way-top"><b>${t('wayT')}</b><span>${say('of', { n: gotSt, of: allSt })}</span></div><div class="way-bar" role="progressbar" aria-label="${t('wayT')}" aria-valuemin="0" aria-valuemax="${allSt}" aria-valuenow="${gotSt}"><i style="width:${r1(100 * gotSt / allSt)}%"></i></div>${more > 1 ? `<ol class="way-ch${two ? ' two' : ''}" aria-label="${t('wayCh')}">${chips}</ol>` : ''}</div>` : '';
+  const plan = more > 2 ? `<div class="home-plan" style="height:${PH}px"><h3>${t('planT')}</h3><ol>${ahead.map(q => `<li><b>${t('dealShort', { n: q.n })}</b><span>${say('wsStep', { step: q.id })}</span></li>`).join('')}</ol></div>` : '';
+  const k = B.sw / WS.S, y0 = +B.view.split(' ')[1], wb = WS.BOX['window-0'];
   /* Стены (WS-08): слева направо «У двери» — «Мастерская» — «Горница»; сцена показывает одну. Стрелки стоят в нижних углах сцены: «‹» слева — к стене
      слева, «›» справа — к стене справа, по кругу стены не идут. Смена — одно движение (сдвиг), при сокращении движения новая стена стоит сразу */
   const st0 = wsState(prog), wl = WS.walls(st0), wall = wl.includes(homeWall) ? homeWall : 0, ord3 = [1, 0, 2].filter(w => wl.includes(w)), oi = ord3.indexOf(wall), from = wallFrom; wallFrom = null; homeWall = wall;
@@ -4510,12 +4630,12 @@ function homeHTML(fresh = []) {
   const hots = wall === 0 ? z0[4] + z0[1] + z0[2] + z0[3] + z0[0]
     : wall === 1 ? spot('door', 'path', t('hotDoor') + '. ' + t('levels')) + (st0.board && rated ? spot('board', 'rank', t('hotBoard') + '. ' + t('boardT')) : '')
     : [1, 2, 3].map(c => { const q = P.chapterPanno(prog, c); return st0.fr[c - 1] ? spot('panno' + (c + 1), 'awards', t('hotPanno') + '. ' + say('pannoOf', { i: c, n: q.got, of: q.of }), 0, ' data-to="top"') : ''; }).join('');
-  const lockN = EXP.get('daily') === 'b' ? 2 : 5, ordNav = !ORD ? (D ? [[D.act, t('dayPlay'), !!D.wait, D.aria]] : []) : orderOn() ? [['order', orders.best[utcDay()] ? t('ordDoneToday') : t('order'), !!D && !!D.wait, D ? D.aria : t('order')]] : [['order', t('ordSoon', { n: lockN }), false, t('ordLocked', { n: lockN })]];
+  const lockN = P.ORD_AFTER, ordNav = !ORD ? (D ? [[D.act, t('dayPlay'), !!D.wait, D.aria]] : []) : orderOn() ? [['order', orders.best[utcDay()] ? t('ordDoneToday') : t('order'), !!D && !!D.wait, D ? D.aria : t('order')]] : [['order', t('ordSoon', { n: lockN }), false, t('ordLocked', { n: lockN })]];
   const nav = [['path', t('levels')], ['awards', t('awards'), !!prog.fresh], ['settings', t('settings')], ['rules', t('how')], ...ordNav, ...(rated ? [['rank', t('boardB'), false, t('boardT')]] : [])];
   return `<div class="home${B.wide ? ' wide' : ''}${B.big ? ' big' : ''}" style="--cw:${B.cw}px"><div class="home-art" style="width:${B.sw}px;height:${B.sh}px">${art}${hots}${arrows}${wsBad() && !wsReady(st0, wall) ? `<p class="ws-msg" data-end="${+wsDone()}">${t(wsDone() ? 'wsBaseEnd' : 'wsBase')}</p>` : ''}</div>`
     + `<div class="home-side"><div class="home-h"><h2 id="scr-t">${t('wall' + wall)}</h2>${goldSum(P.CHAPTERS.reduce((a, _, k) => a + P.starsOf(prog, k), 0), 3 * P.LAST)}</div>`
-    + `<p class="home-goal" aria-live="polite" style="height:${rows * lh}px;-webkit-line-clamp:${rows}"><b>${goal}</b>${line ? '<br>' + line : ''}</p><button class="home-play" data-scr="play">${homePlay()}</button>`
-    + `<nav class="home-nav${nav.length > 5 ? ' n6' : nav.length > 4 ? ' n5' : ''}" aria-label="${t('workshop')}">${nav.map(([a, l, dot, aria]) => `<button data-scr="${a}"${a === 'order' && ORD && !orderOn() ? ' class="ord-lock"' : ''}${aria ? ` aria-label="${aria}"` : ''}>${l}${dot ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav></div></div>`;
+    + `<p class="home-goal" aria-live="polite" style="height:${rows * lh}px;-webkit-line-clamp:${rows}"><b>${goal}</b>${line ? '<br>' + line : ''}</p>${way}<button class="home-play" data-scr="play">${homePlay()}</button>`
+    + `<nav class="home-nav${nav.length > 5 ? ' n6' : nav.length > 4 ? ' n5' : ''}" aria-label="${t('workshop')}">${nav.map(([a, l, dot, aria]) => `<button data-scr="${a}"${a === 'order' && ORD && !orderOn() ? ' class="ord-lock"' : ''}${aria ? ` aria-label="${aria}"` : ''}>${l}${dot ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>${plan}</div></div>`;
 }
 /* «Уровни»: название расклада, которому тесно в клетке, сжимается по ширине (кегль прежний, не уже 0,86), а не обрывается многоточием.
    Ширина строки зависит от шрифта устройства (New York в Safari, Noto Serif на Android), поэтому мерится на месте, а не считается заранее.
@@ -4648,7 +4768,7 @@ function closeScreen(stay) {
   /* экран открыт из паузы: «Назад» возвращает в паузу, фокус — на кнопку, которой ушли */
   if (back && !card) { openCard(back); if (kb) { const b = $card.querySelector(`[data-act="${was}"]`); if (b) b.focus({ preventScroll: true }); } return; }
   if (kb) { const b = (was === 'rank' && card && $card.querySelector('[data-act="rank"]')) || $frame.querySelector(`[data-act="${V3 ? 'home' : was === 'path' ? 'path' : 'menu'}"]`); if (b) b.focus({ preventScroll: true }); }
-  think();
+  fxIntro(); think();
 }
 $scr.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || (!kb && performance.now() - scrAt < 350)) return;
@@ -4694,7 +4814,7 @@ $scr.addEventListener('click', e => {
     return;
   }
   /* дальше — в игру или к карточке */
-  if (was === 'home' && a === 'order' && ORD && !orderOn()) { curtSaid = t('ordLocked', { n: EXP.get('daily') === 'b' ? 2 : 5 }); return redrawScreen(); }
+  if (was === 'home' && a === 'order' && ORD && !orderOn()) { curtSaid = t('ordLocked', { n: P.ORD_AFTER }); return redrawScreen(); }
   const under = [...trail, was]; scrY[was] = $scr.scrollTop;
   closeScreen(true);
   if (n) return replay(n);
@@ -4747,7 +4867,7 @@ let sureAll = false;          /* второе нажатие ждёт кнопк
 let passing = null;           /* переход к следующему полю: { text, left, go, timer } */
 let dealt = -1e4;                /* когда раздалось следующее поле: второе нажатие двойного щелчка по нему не попадает */
 let sure = 0;                 /* когда игрок последний раз нажал «Начать расклад заново» или «Заново»; 0 — не нажимал */
-const menuCard = () => ['rules', 'settings', 'menu', 'panno', 'order', 'orderSwap', 'askMore', 'askShuffle', 'askHint'].includes(card);
+const menuCard = () => ['rules', 'settings', 'menu', 'panno', 'order', 'orderSwap', 'askMore', 'askShuffle', 'askHint', 'fxLock', 'fxIce'].includes(card);
 let skipDead = false;         /* игрок выбрал «Играть дальше»: карточка тупикового пути молчит, пока он не отменит ход */
 let limit = 3000;             /* предел решателя на один ход; на уровне 6 вердикт занимает около миллисекунды (замер в задаче 10) */
 const THINK = 30;             /* и не дольше стольких миллисекунд: не успел — «не знаю», предупреждения о тупике нет */
@@ -5343,6 +5463,8 @@ const SND = (() => {
     no: () => play(() => tone(170, .16, .11)),
     pair: at => play(() => { tap(2400, .1, at); ring(1319, .17, at); }),
     done: () => play(() => [784, 988, 1319].forEach((f, i) => ring(f, .12, i * .13))),
+    unlock: at => play(() => { tap(3100, .2, at); tone(523, .09, .1, at); ring(1568, .13, at + .09); }),
+    thaw: at => play(() => { tap(4200, .16, at); tap(5200, .1, at + .05); tone(2093, .05, .12, at + .03); }),
   };
 })();
 /* как уходит пара: 'meet' — плитки сходятся и исчезают вместе, 'spark' — исчезают на своих местах с кольцом и искрами */
@@ -5657,11 +5779,11 @@ function sync() {
     else if (game.shelf.includes(id)) { slot = shown.indexOf(id); if (slot < 0) slot = game.shelf.indexOf(id); }
     else if (game.gone[id]) { if (el) { el.remove(); els.delete(id); } continue; }
     if (!el) { el = document.createElementNS(NS, 'g'); el.dataset.id = id; el.dataset.z = t.z; el.style.setProperty('--da', dimA(t.z)); els.set(id, el); }
-    const T = slot >= 0 ? G.TS : G.T, p = slot >= 0 ? slotPos(G, slot) : tilePos(G, t), key = T + ' ' + t.face + ' ' + d;
+    const T = slot >= 0 ? G.TS : G.T, p = slot >= 0 ? slotPos(G, slot) : tilePos(G, t), fx = t.lock ? 'lock' : t.ice ? 'ice' : '', key = T + ' ' + t.face + ' ' + d + fx;
     el.setAttribute('transform', `translate(${p.x} ${p.y})`);
-    if (el.dataset.key !== key) { el.dataset.key = key; el.innerHTML = tileBody(T, t.face, tileEdge); }
+    if (el.dataset.key !== key) { el.dataset.key = key; el.innerHTML = tileBody(T, t.face, tileEdge, 1, fx); }
     if (slot >= 0) { if (el.parentNode !== $shelf) $shelf.appendChild(el); } else want.push(id);
-    state.push([el, tileCls(t.face) + (slot >= 0 || busy.has(id) || P.open(game, id) ? ' free' : ' lock') + (id === sel ? ' sel' : '')]);
+    state.push([el, tileCls(t.face) + (slot >= 0 || busy.has(id) || P.open(game, id) ? ' free' : ' lock') + (slot >= 0 ? '' : fxOn(game, id)) + (id === sel ? ' sel' : '')]);
   }
   /* доступные названия, состояние выбора и место клавиши Tab */
   if (foc == null || game.gone[foc] && !game.shelf.includes(foc)) foc = game.tiles.findIndex((t, i) => P.open(game, i));
@@ -5877,6 +5999,7 @@ function closeCard() {
   const f = $card.contains(document.activeElement);
   card = null; $card.innerHTML = ''; lastAct = Date.now();
   for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
+  if (fxTip) { const q = fxTip; fxTip = null; if (game && !P.cleared(game) && !game.prev) setTip(q); }
   if (f && kb) focusTile(foc);
 }
 /* карточка растёт вместе с рамкой, до полутора раз на больших экранах: рисуется для окна, уменьшенного во столько же раз */
@@ -6016,8 +6139,25 @@ function nudge(id) {
   if (!knew(w)) { learnt(w); setTip({ k: w, text: t(w) }); }
 }
 /* пара снята: что игрок уже умеет, что открылось, запись в журнал */
+let fxTip = null;
+function fxAfter(was) {
+  let open = 0, thaw = 0;
+  for (let id = 0; id < game.tiles.length; id++) {
+    const a = fxOn(was, id), b = fxOn(game, id), el = els.get(id);
+    if (!a || b || game.gone[id]) continue;
+    if (a === ' tied') open++; else thaw++;
+    if (el) burst(el, G.T);
+  }
+  if (open) SND.unlock(calm.matches ? 0 : .12); else if (thaw) SND.thaw(calm.matches ? 0 : .1);
+}
+function fxIntro() {
+  if (card || held || scr || !game || mode === 'train') return;
+  const k = game.tiles.some(q => q.lock) && !knew('fxLock') ? 'fxLock' : game.tiles.some(q => q.ice) && !knew('fxIce') ? 'fxIce' : null;
+  if (k) { const keep = tip && tip.text ? tip : null; learnt(k); openCard(k); fxTip = keep; }
+}
 function paired(was, a, b) {
   const back = was.shelf.includes(a) || was.shelf.includes(b);
+  fxAfter(was);
   last = { t: 'pair', back, open: P.fresh(was, game) };
   if (idleSeen) learnt('idle');
   learnt('first'); if (back) learnt('back'); if (mode === 'main' && no() === 2) learnt('shelf2');
@@ -6109,7 +6249,7 @@ function tapSlot(i) {
   const el = els.get(id), from = tilePos(G, game.tiles[id]), T = G.T, TS = G.TS;
   SND.shelf(calm.matches ? 0 : .29);
   const was = game; game = judged(next); sel = null; lift.delete(id); jot('s', id);
-  last = { t: 'shelf', open: P.fresh(was, game) };
+  last = { t: 'shelf', open: P.fresh(was, game) }; fxAfter(was);
   const asked = quiz && quiz.at === P.posKey(was) ? { quiz: quiz.ids.includes(id) } : null;
   quiz = null; quizSaid = asked ? (asked.quiz ? 'twoYes' : 'twoNo') : null;
   if (mode === 'main' && no() === 2) learnt('shelf2');
@@ -6265,7 +6405,7 @@ function begin(c, st, o = {}) {
   /* рисунки и слова — той версии, с которой партия начата (MP-07); палитра — главы этого расклада (CH-02) */
   artV = P.setArt(P.artOf(c)); artOld = artV < 2; tileEdge = edgeFor(c); winView = 'auto'; applyTheme();
   if (mode === 'again') home = lvl + mainDone();
-  gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; last = null; tip = null; nope = false; foc = null; lift.clear(); shown = []; els.clear(); card = null; sure = 0; skipDead = false; shelfWin = false;
+  fxTip = null; gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; last = null; tip = null; nope = false; foc = null; lift.clear(); shown = []; els.clear(); card = null; sure = 0; skipDead = false; shelfWin = false;
   $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; closeCard(); $card.innerHTML = '';
   for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
   relayout(); adMarks(true);
@@ -6292,10 +6432,12 @@ function newLevel(n) {
   limTip();
   if (P.isHard(cur) && !card && !(tip && tip.text) && !(learn[seen] >= (key === 'hardStart' ? 3 : 2))) { learnt(seen, (learn[seen] || 0) + 1); setTip({ k: 'hard', text: t(key), mark: 'master' }); }
   seriesAim();
+  if (V3 && n > 2 && !card && !(tip && tip.text) && !prog.best[n]) { const q = P.wsStepOf(n), nx = q && q.st <= P.WS_STAGE ? null : wsAhead(n), full = q && q.st <= P.WS_STAGE ? say('wsThis', { step: q.id }) : nx ? say('wsNext', nx) : '', text = [full, full.split('. ')[0] + '.'].find(a => a.length > 1 && inStrip(a)); if (text) setTip({ k: 'ws', text }); }
   if (!(learn.level >= n)) learnt('level', n);
+  setTimeout(fxIntro, 0);
 }
 /* поля расклада №n в форме, которая подходит этому окну */
-const freshList = n => { const ver = V3 ? P.mapFor(n, VER, armAt('deals', n)) : VER; return P.dealParts(n, P.pickVariant(n, vw.w, vw.h, phone, ver), { pilot: !V3 && n === 4 && towers() === 'b', ver, pool: V3 ? P.poolAt(n) : 0 }); };
+const freshList = n => { const ver = V3 ? P.mapFor(n, VER, armAt('deals', n)) : VER; return P.dealParts(n, P.pickVariant(n, vw.w, vw.h, phone, ver), { pilot: !V3 && n === 4 && towers() === 'b', ver, pool: V3 ? P.poolAt(n) : 0, fx: FX }); };
 /* расклад с первого поля; list — его поля. Второе и третье открываются сами, когда разобрано предыдущее */
 function openParts(n, list, m = 'main', o = {}) {
   const hr = helpFor(n, !!o.easy);
@@ -6367,7 +6509,7 @@ function mend(how) {
 /* обычная игра с того хода, на котором остановилась */
 function goMain() { const b = load('main'); if (b && b.bad) return broken('main', b.raw); if (b && mode === 'again' && P.cleared(b.state)) { lvl = b.c.lvl; return newLevel(nextN()); } if (b) resume(b); else newLevel(lvl); }
 /* Заказ дня. Доступ — по DY-01; метка у «Домой» стоит, пока сегодняшний заказ не выполнен и его карточку сегодня не открывали (UI-16, UI-07) */
-const orderOn = () => ORD && !held && P.orderAccess(prog, pannoOn ? panno : null, EXP.get('daily'));
+const orderOn = () => ORD && !held && P.orderAccess(prog, pannoOn ? panno : null);
 /* начатый заказ; незаконченный расклад дня прежней сборки (без ov) заказом не считается: его раздача была личной */
 const orderGame = () => { const b = ORD ? load('day') : null; return b && !b.bad && b.c.ov && !P.cleared(b.state) ? b : null; };
 /* незаконченный расклад дня прежней сборки с ходами: доигрывается отдельно от заказа, с прежней наградой (§15.1, §15.2) */
@@ -6382,7 +6524,7 @@ function orderInfo() {
 /* карточка заказа до старта: что на кону сегодня (DY-08) */
 function openOrder(from) {
   if (!ORD) return;
-  if (!orderOn()) return setTip({ k: 'day', text: t('ordLocked', { n: EXP.get('daily') === 'b' ? 2 : 5 }) });
+  if (!orderOn()) return setTip({ k: 'day', text: t('ordLocked', { n: P.ORD_AFTER }) });
   const b = load('day');
   if (b && b.bad) return broken('day', b.raw);
   orders = loadOrders();
@@ -6708,7 +6850,7 @@ const ask = +qs.get('level'), asked = Number.isSafeInteger(ask) && ask > 0;
   /* партии нет: чистый профиль начинает с №1, вернувшийся игрок — со своего следующего расклада */
   if (main) resume(main); else newLevel(V3 ? prog.next : 1);
   /* незавершённой партии нет, а пройденные расклады есть: открывается мастерская (UI-02). Первый запуск и начатая партия идут сразу на поле */
-  if (V3 && !held && !qs.has('example') && (main ? P.cleared(main.state) : Object.keys(prog.best).length > 0)) openScreen('home', { from: 'start' });
+  if (V3 && !held && !qs.has('example') && (main ? P.cleared(main.state) : true)) openScreen('home', { from: 'start' });
   /* после переноса прогресса игра перезагрузилась: подтверждение видно на экране переноса, «Назад» ведёт в мастерскую или в игру */
   if (V3 && LS.get('tiles-moved')) { LS.del('tiles-moved'); setTimeout(() => { if (scr === 'home') { trail.push('home'); trailF.push('settings'); } else if (scr) return; moveSt = { text: '', plan: null, msg: t('moveDone'), pick: 'auto', copied: 0 }; openScreen('move', { keep: true }); }, 0); }
 })();
