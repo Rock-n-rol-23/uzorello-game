@@ -10,10 +10,10 @@ import {LEAK, ADS_OK} from '../tools/stamp.mjs';
 import {tempBuildRoot} from './helpers.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = tempBuildRoot();
-const read = f => readFileSync((f.startsWith('dist/') ? out : root) + f, 'utf8');
+const built = tempBuildRoot();
+const read = f => readFileSync((f.startsWith('dist/') ? built : root) + f, 'utf8');
 const run = (...a) => execFileSync('node', a, {cwd: root, encoding: 'utf8'});
-const zipList = f => execFileSync('unzip', ['-Z1', out + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const zipList = f => execFileSync('unzip', ['-Z1', built + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 const scripts = page => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const src = read('index.html');
@@ -56,13 +56,13 @@ test('архив для Яндекс Игр: index.html в корне, иллю�
   assert.deepEqual(zipList('dist/uzorello-yandex.zip'), ['icon-192.png', 'index.html', ...ws].sort());
   assert.ok(ws.length >= 40, 'иллюстрации мастерской на месте');
   for (const f of zipList('dist/uzorello-yandex.zip')) assert.match(f, /^[a-zA-Z0-9._\/-]+$/, 'имя файла: ' + f);
-  assert.ok(readFileSync(out + 'dist/uzorello-yandex.zip').length < 100 * 2 ** 20, 'архив меньше 100 МБ');
+  assert.ok(readFileSync(built + 'dist/uzorello-yandex.zip').length < 100 * 2 ** 20, 'архив меньше 100 МБ');
 });
 
 test('сборка с макетом: служебные ручки остаются, макет SDK лежит рядом; в архив они не попадают', () => {
   run('tools/build-yandex.mjs', '--dev');
   const dev = read('dist/yandex-dev/index.html');
-  assert.ok(dev.includes('window.__tiles = ') && existsSync(out + 'dist/yandex-dev/sdk.js'));
+  assert.ok(dev.includes('window.__tiles = ') && existsSync(built + 'dist/yandex-dev/sdk.js'));
   assert.ok(read('dist/yandex-dev/sdk.js').includes('window.YaGames = '));
   assert.ok(!/offers\.json|rate\.js|build-check|\bfetch\s*\(/.test(dev), 'сетевой код сайта вырезан и в сборке с макетом');
   assert.ok(!zipList('dist/uzorello-yandex.zip').includes('sdk.js'));
@@ -84,7 +84,7 @@ test('сборка для VK: библиотека и переходник вс�
   assert.deepEqual(zipList('dist/uzorello-vk.zip'), ['icon-192.png', 'index.html', ...ws].sort());
   const dev = read('dist/vk-dev/index.html');
   assert.ok(dev.includes('<script src="mock-vk.js"></script>\n<script src="sdk-vk.js"></script>') && dev.includes('window.__tiles = '));
-  assert.ok(existsSync(out + 'dist/vk-dev/mock-vk.js') && existsSync(out + 'dist/vk-dev/sdk-vk.js'));
+  assert.ok(existsSync(built + 'dist/vk-dev/mock-vk.js') && existsSync(built + 'dist/vk-dev/sdk-vk.js'));
 });
 
 test('библиотека VK Bridge лежит в репозитории без изменений: сумма файла сходится, лицензия рядом', () => {
@@ -121,8 +121,8 @@ test('сборка останавливается, если в страницу 
 
 test('сборки для разных площадок не стирают друг друга; страница для сети по-прежнему без слоя площадки', async () => {
   run('tools/build-vk.mjs'); run('tools/build-yandex.mjs');
-  assert.ok(existsSync(out + 'dist/vk/index.html') && existsSync(out + 'dist/uzorello-vk.zip') && existsSync(out + 'dist/yandex/index.html') && existsSync(out + 'dist/uzorello-yandex.zip'));
-  assert.ok(!existsSync(out + 'dist/yandex-dev') && !existsSync(out + 'dist/vk-dev'), 'без --dev папки с макетом не остаётся');
+  assert.ok(existsSync(built + 'dist/vk/index.html') && existsSync(built + 'dist/uzorello-vk.zip') && existsSync(built + 'dist/yandex/index.html') && existsSync(built + 'dist/uzorello-yandex.zip'));
+  assert.ok(!existsSync(built + 'dist/yandex-dev') && !existsSync(built + 'dist/vk-dev'), 'без --dev папки с макетом не остаётся');
   const {stampPage} = await import('../tools/stamp.mjs');
   const web = stampPage(src, {sha: 'abc1234', stamp: '2027-01-01T00:00:00Z', url: 'https://example.org/', title: 'Узорелло — найди пару', text: 'Проверка'});
   assert.ok(!/getPlayer|showRewardedVideo|game_api_pause|<\/?pf>/.test(web), 'в странице для сети слоя площадки нет');

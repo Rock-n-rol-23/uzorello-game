@@ -9,11 +9,11 @@ globalThis.__shimTest = true;
 await import('../tools/sdk-poki.js');
 const make = globalThis.__pokiShim;
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = tempBuildRoot();
+const built = tempBuildRoot();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const never = () => new Promise(() => {});
-const read = f => readFileSync((f.startsWith('dist/') ? out : root) + f, 'utf8');
-const zipList = f => execFileSync('unzip', ['-Z1', out + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const read = f => readFileSync((f.startsWith('dist/') ? built : root) + f, 'utf8');
+const zipList = f => execFileSync('unzip', ['-Z1', built + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 
 function fake(o = {}) {
@@ -151,5 +151,5 @@ test('сборка для Poki: SDK и переходник на месте, а�
   assert.ok(!/offers\.json|rate\.js|build-check|\bfetch\s*\(|__tiles|mock-poki/.test(page));
   assert.deepEqual(zipList('dist/uzorello-poki.zip'), ['icon-192.png', 'index.html', ...ws].sort());
   const dev = read('dist/poki-dev/index.html');
-  assert.ok(dev.includes('<script src="mock-poki.js"></script>\n<script src="sdk-poki.js"></script>') && existsSync(out + 'dist/poki-dev/mock-poki.js'));
+  assert.ok(dev.includes('<script src="mock-poki.js"></script>\n<script src="sdk-poki.js"></script>') && existsSync(built + 'dist/poki-dev/mock-poki.js'));
 });

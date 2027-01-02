@@ -12,10 +12,10 @@ await import('../tools/sdk-gamepix.js');
 await import('../tools/mock-gamepix.js');
 const make = globalThis.__gamepixShim, fake = globalThis.__gamepixMock;
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = tempBuildRoot();
+const built = tempBuildRoot();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const read = f => readFileSync((f.startsWith('dist/') ? out : root) + f, 'utf8');
-const zipList = f => execFileSync('unzip', ['-Z1', out + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const read = f => readFileSync((f.startsWith('dist/') ? built : root) + f, 'utf8');
+const zipList = f => execFileSync('unzip', ['-Z1', built + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 const FULL = 'showFullscreenAdv', REW = 'showRewardedVideo';
 
@@ -217,7 +217,7 @@ test('сборка GamePix: настройки и SDK раньше игры, ч�
   const dev = read('dist/gamepix-dev/index.html');
   for (const html of [page, dev]) assert.equal(html.match(/<title>[^<]*<\/title>/)[0], '<title>Uzorello - Tile Pairs</title>');
   assert.ok(src.includes('<title>Узорелло — найди пару</title>'));
-  assert.ok(dev.includes('<script src="mock-gamepix.js"></script>\n<script src="sdk-gamepix.js"></script>') && existsSync(out + 'dist/gamepix-dev/mock-gamepix.js'));
+  assert.ok(dev.includes('<script src="mock-gamepix.js"></script>\n<script src="sdk-gamepix.js"></script>') && existsSync(built + 'dist/gamepix-dev/mock-gamepix.js'));
 });
 
 test('сборка GamePix: код игры тот же, что в исходнике, чужие ключи отклоняются', () => {

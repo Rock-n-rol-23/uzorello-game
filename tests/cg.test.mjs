@@ -10,11 +10,11 @@ globalThis.__shimTest = true;
 await import('../tools/sdk-cg.js');
 const make = globalThis.__cgShim;
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = tempBuildRoot();
+const built = tempBuildRoot();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const cgError = code => ({code, message: 'проверка'});
-const read = f => readFileSync((f.startsWith('dist/') ? out : root) + f, 'utf8');
-const zipList = f => execFileSync('unzip', ['-Z1', out + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const read = f => readFileSync((f.startsWith('dist/') ? built : root) + f, 'utf8');
+const zipList = f => execFileSync('unzip', ['-Z1', built + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 
 function fake(o = {}) {
@@ -203,5 +203,5 @@ test('сборка CrazyGames: SDK v3, переходник, архив; Basic �
   assert.ok(!page.includes('window.UZORELLO_ADS=false;'));
   assert.deepEqual(zipList('dist/uzorello-cg-basic.zip'), ['icon-192.png', 'index.html', ...ws].sort());
   const dev = read('dist/cg-dev/index.html');
-  assert.ok(dev.includes('mock-cg.js') && existsSync(out + 'dist/cg-dev/sdk-cg.js'));
+  assert.ok(dev.includes('mock-cg.js') && existsSync(built + 'dist/cg-dev/sdk-cg.js'));
 });

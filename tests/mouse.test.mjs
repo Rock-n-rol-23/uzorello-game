@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {tempBuildRoot} from './helpers.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = tempBuildRoot();
+const built = tempBuildRoot();
 const py = spawnSync('python3', ['-c', 'from playwright.sync_api import sync_playwright'], {encoding: 'utf8'});
 if (py.status !== 0) throw new Error('для проверки мыши нужен Python Playwright: python3 -m pip install playwright && python3 -m playwright install chromium\n' + (py.stderr || py.stdout));
 
@@ -28,12 +28,12 @@ const mock = {
 
 const sites = [
   {name: 'src', dir: '.', routes: []},
-  {name: 'yandex', dir: out + 'dist/yandex', routes: [['**/sdk.js', mock.ya]]},
-  {name: 'vk', dir: out + 'dist/vk', routes: []},
-  {name: 'cg', dir: out + 'dist/cg', routes: [['https://sdk.crazygames.com/crazygames-sdk-v3.js', mock.cg]]},
-  {name: 'poki', dir: out + 'dist/poki', routes: [['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', mock.poki]]},
-  {name: 'gd', dir: out + 'dist/gd', routes: [['https://html5.api.gamedistribution.com/main.min.js', mock.gd]]},
-  {name: 'gamepix', dir: out + 'dist/gamepix', routes: [['https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', mock.gamepix]]},
+  {name: 'yandex', dir: built + 'dist/yandex', routes: [['**/sdk.js', mock.ya]]},
+  {name: 'vk', dir: built + 'dist/vk', routes: []},
+  {name: 'cg', dir: built + 'dist/cg', routes: [['https://sdk.crazygames.com/crazygames-sdk-v3.js', mock.cg]]},
+  {name: 'poki', dir: built + 'dist/poki', routes: [['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', mock.poki]]},
+  {name: 'gd', dir: built + 'dist/gd', routes: [['https://html5.api.gamedistribution.com/main.min.js', mock.gd]]},
+  {name: 'gamepix', dir: built + 'dist/gamepix', routes: [['https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', mock.gamepix]]},
 ];
 
 const sizes = [[1440, 900], [1280, 720]];
