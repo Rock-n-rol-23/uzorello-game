@@ -45,7 +45,7 @@ window.sweepFrames = async function (step = 24, extra = [], opts = {}) {
   const SCENES = {
     plain: () => ({ day: null }), day: () => day(S('dayTile', { a: 23 }), S('have', { n: 6 }), { act: 'day', two: true, wait: true }), got: () => day(X.gotToday, X.full), gift: () => day(S('giftTile', { a: 17 }), X.giftLine, { wait: true }),
     exit: () => ({ day: null, exit: { long: S('toDeal', { n: 128 }), short: X.dealShort.replace('{n}', 128) }, long: S('name', { a: 23 }), short: S('name', { a: 23 }) }),
-    train: () => ({ day: null, exit: { long: X.toGame, short: X.dealShort.replace('{n}', 128) }, long: X.sample, short: X.sample }), tips: () => day(S('dayTile', { a: 23 }), S('have', { n: 6 }), { act: 'day', two: true }),
+    train: () => ({ day: null, exit: { long: X.toGame, short: X.dealShort.replace('{n}', 128) }, long: X.sample, short: X.sample }), tips: () => ({ ...day(S('dayTile', { a: 23 }), S('have', { n: 6 }), { act: 'day', two: true }), ...[{}, { most: 2 }, { most: 1, cap: 1 }][turn % 3] }),
     /* версия 3: самая длинная вторая строка шапки, время на экране, расклад из трёх полей; полка на два места без третьего и на одно */
     stat: () => day(S('dayTile', { a: 23 }), S('have', { n: 6 }), { act: 'day', two: true, wait: true, mock: [54, 2880, 5, 12, 2880], stat: true, clock: true, hard: true, most: 2, long: '№128 · 2 ' + (L === 'ru' ? 'из' : 'of') + ' 3', short: '№128 · 2/3' }),
     again: () => ({ day: null, mock: [48, 960, 3, 11, 1960], stat: true, clock: true, hard: true, most: 1, exit: { long: S('toDeal', { n: 128 }), short: X.dealShort.replace('{n}', 128) }, long: X.againT + ' · №128 · 2/3', short: X.againT + ' №128 · 2/3' }),

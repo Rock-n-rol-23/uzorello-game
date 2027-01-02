@@ -3838,11 +3838,11 @@ function portrait(F, W, H, C) {
        а если мало и этого — слова сжимаются по ширине. Высота 44, под ней ребро 3 и 12 до края окна: от поля до полки 7, места 58, просвет 8, кнопка 44 + 3 */
     const hb = helpBtns(), g = W < 350 ? 6 : 8, fs2 = 14, is2 = 19, tws = hb.map(b => tw(b.label, fs2)), bqs = hb.map(b => (b.badge != null ? PILL_BDG : 0)), bq = bqs[0] + bqs[1] + bqs[2], room = lw - 2 * g, sum = q => tws.reduce((a, w) => a + w + q, bq);
     const ic = sum(is2 + 5 + 12) <= room, fixed = (ic ? is2 + 5 : 0) + (ic || sum(16) <= room ? (ic ? 12 : 16) : 10), sq = Math.min(1, (room - 3 * fixed - bq) / (sum(0) - bq)), extra = Math.max(0, (room - sum(fixed) ) / 3);
-    let x = (W - lw) / 2;
-    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; if (i === 1) s += '<g class="hd2">'; s += pillBtn(r1(x), y0 + 73, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
+    let x = (W - lw) / 2, ux = x;
+    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; if (i === 1) { s += '<g class="hd2">'; ux = r1(x); } s += pillBtn(r1(x), y0 + 73, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
     s += '</g>';
     G.over = { x: r1(G.lr.x - 4), y: G.sy, w: r1((W + lw) / 2 - G.lr.x + 4), h: G.SH + 4, k, all: true, tight: true };
-    G.over2 = { ...G.over, h: y0 + 120 - G.sy, two: true, full: true };
+    G.over2 = { ...G.over, x: Math.max(G.over.x, ux), w: r1((W + lw) / 2 - Math.max(G.over.x, ux)), h: y0 + 120 - G.sy, two: true, full: true };
     return { s, G };
   }
   /* три кнопки помощи с подписями под ними. Шаг 112; если крайняя подпись ближе 8 к краю, шаг меньше;
@@ -4751,6 +4751,7 @@ let skipDead = false;         /* игрок выбрал «Играть даль
 let limit = 3000;             /* предел решателя на один ход; на уровне 6 вердикт занимает около миллисекунды (замер в задаче 10) */
 const THINK = 30;             /* и не дольше стольких миллисекунд: не успел — «не знаю», предупреждения о тупике нет */
 let tip = null;               /* подсказка на экране: { k вид, text, ids плитки в кольцах, slot первое пустое место, act действие по нажатию } */
+const tipShut = new Set();
 let tipOn = '';               /* текст, который сейчас стоит в полосе: появление проигрывается только у нового */
 let last = null;              /* последний ход для урока: { t: 'pair' | 'shelf', open открывшиеся плитки, back пара снята с полки } */
 let idleT = 0;                /* помощь после паузы */
@@ -5731,10 +5732,10 @@ const live = $('live');
 function baseTip() {
   if (saveBad() && !hushed) return { k: 'save', text: t(fails.game ? 'saveErr' : fails.panno ? 'saveErrP' : migDue ? 'migHold' : V3 ? 'saveErrR' : 'saveErrS'), act: 'resave' };
   if (pannoTold) return { k: 'pannoBad', text: t('pannoBad'), act: 'told' };
-  if (!LS.ok() && !warned && mode !== 'train') return { k: 'store', text: t('noStore') };
-  if (mode === 'main' && !knew('first') && game && !P.cleared(game) && !held) return { k: 'first', text: t('first') };
+  if (!LS.ok() && !warned && mode !== 'train' && !tipShut.has(t('noStore'))) return { k: 'store', text: t('noStore') };
+  if (mode === 'main' && !knew('first') && game && !P.cleared(game) && !held && !tipShut.has(t('first'))) return { k: 'first', text: t('first') };
   /* №2 «Ступени»: один раз, над полем — зачем нужна полка; уходит после первой пары или первой плитки на полке */
-  return mode === 'main' && no() === 2 && !knew('shelf2') && game && !P.cleared(game) && !held ? { k: 'shelf2', text: t('shelf2') } : null;
+  return mode === 'main' && no() === 2 && !knew('shelf2') && game && !P.cleared(game) && !held && !tipShut.has(t('shelf2')) ? { k: 'shelf2', text: t('shelf2') } : null;
 }
 function drawTip(redraw) {
   if (!G || !game) return;
@@ -6497,7 +6498,7 @@ function press(el) {
   if (now - dealt < 350 || (card && !kb && now - cardAt < 350)) return;
   if (menuCard() && el.closest('.scrim')) return act('close');
   const hint = el.closest('.tip');
-  if (hint && !card) return hint.dataset.tip ? act(hint.dataset.tip) : clearTip();
+  if (hint && !card) { if (hint.dataset.tip) return act(hint.dataset.tip); if (!(tip && tip.text) && hint.classList.contains('over')) tipShut.add(tipOn); return clearTip(); }
   const tile = el.closest('.tile[data-id]');
   if (tile) return tapTile(+tile.dataset.id);
   const cell = el.closest('rect.slot[data-cell]');
