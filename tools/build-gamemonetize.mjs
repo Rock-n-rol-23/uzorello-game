@@ -1,4 +1,4 @@
-import {root, flags, buildId, platformPage, forbid, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, forbid, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 
 const raw = process.argv.slice(2);
@@ -46,7 +46,7 @@ for (const bad of ['GD_OPTIONS', 'gdsdk', 'PokiSDK', 'GamePix', 'CrazyGames', 'v
 if (page.split(SDK_URL).length !== 2) throw new Error('адрес SDK должен встречаться в сборке один раз');
 const zip = given ? 'dist/uzorello-gamemonetize.zip' : 'dist/uzorello-gamemonetize-NO-ID.zip';
 
-for (const p of ['dist/gamemonetize', 'dist/uzorello-gamemonetize.zip', 'dist/uzorello-gamemonetize-NO-ID.zip'].concat(f.dev ? ['dist/gamemonetize-dev'] : [])) rmSync(root + p, {recursive: true, force: true});
+for (const p of ['dist/gamemonetize', 'dist/uzorello-gamemonetize.zip', 'dist/uzorello-gamemonetize-NO-ID.zip'].concat(f.dev ? ['dist/gamemonetize-dev'] : [])) rmSync(outRoot() + p, {recursive: true, force: true});
 const n = putDir('dist/gamemonetize', page);
 const list = zipDir('dist/gamemonetize', zip);
 if (f.dev) {
