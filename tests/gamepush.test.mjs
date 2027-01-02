@@ -401,7 +401,7 @@ async function layer(o = {}, opt = {}) {
   const mock = fake({time: 30, ...o}), {win, doc} = page(o);
   const shim = make({win, doc, init: 200, ready: 100, sync: 20, wait: 200, limit: 300, hang: 30, after: 0, ...opt});
   if (o.init !== 'hang') shim.arrive(mock.gp);
-  const timer = (fn, ms) => { const t = setTimeout(fn, o.fast && ms >= 3000 ? 60 : ms); if (ms >= 3000) t.unref(); return t; };
+  const timer = (fn, ms) => { const t = setTimeout(fn, o.fast && ms >= 3000 ? 60 : ms); if (ms >= 3000 && !o.fast) t.unref(); return t; };
   const PF = new Function('window', 'navigator', 'setTimeout', 'let PF;' + PF_CODE + ';return PF;')({YaGames: {init: shim.init}}, {onLine: true}, timer);
   const pauses = [], late = [];
   PF.onPause((on, why) => pauses.push((on ? 'pause:' : 'resume:') + why));
@@ -480,7 +480,7 @@ test('сборка GamePush: переходник раньше игры, заг�
   assert.equal(out.split('callback=onGPInit').length, 2, 'загрузчик один');
   assert.deepEqual([...new Set(out.match(/(?:https?|wss?):\/\/[^\s'"`)<,]+/g))], ['http://www.w3.org/2000/svg'], 'адресов в странице нет: зеркала SDK записаны внутри загрузчика');
   assert.equal(out.split(/\bfetch\s*\(/).length, 2, 'единственный запрос — проверка зеркал в загрузчике');
-  for (const s of ['__tiles', 'build-check', 'offers.json', 'rate.js', '/*', '<!--', 'mock-gamepush', 'vkBridge', '/sdk.js', 'PokiSDK', 'poki-sdk', 'crazygames', 'CrazyGames', 'GD_OPTIONS', 'gamedistribution', 'gamepix', 'GamePix', 'mc.yandex', 'UZORELLO_YM_ID=', 'UZORELLO_IAP=', 'UZORELLO_ADS=', 'showPreloader', 'showSticky', 'sendBeacon', 'XMLHttpRequest'])
+  for (const s of ['__tiles', 'build-check', 'offers.json', 'rate.js', '/*', '<!--', 'mock-gamepush', 'vkBridge', '/sdk.js', 'PokiSDK', 'poki-sdk', 'crazygames', 'CrazyGames', 'GD_OPTIONS', 'gamedistribution', 'gamepix', 'GamePix', 'gamemonetize', 'GameMonetize', 'SDK_OPTIONS', 'mc.yandex', 'UZORELLO_YM_ID=', 'UZORELLO_IAP=', 'UZORELLO_ADS=', 'showPreloader', 'showSticky', 'sendBeacon', 'XMLHttpRequest'])
     assert.ok(!out.includes(s), 'лишнее: ' + s);
   for (const s of out.match(/<script>([\s\S]*?)<\/script>/g)) new Function(s.slice(8, -9));
   assert.equal(read('index.html'), before, 'исходник не изменён');
@@ -524,8 +524,8 @@ test('загрузчик GamePush: четыре официальных зерк�
 test('обычная страница и сборки других площадок о GamePush не знают', async () => {
   const word = /gamepush|onGPInit|eponesh|game-score|gp\.ads/i;
   assert.ok(!word.test(read('index.html')));
-  for (const name of ['yandex', 'vk', 'cg', 'poki', 'gd', 'gamepix', 'lib']) assert.ok(!word.test(read('tools/build-' + name + '.mjs')), name);
-  for (const name of ['vk', 'cg', 'poki', 'gd', 'gamepix']) assert.ok(!word.test(read('tools/sdk-' + name + '.js')), name);
+  for (const name of ['yandex', 'vk', 'cg', 'poki', 'gd', 'gamepix', 'gamemonetize', 'lib']) assert.ok(!word.test(read('tools/build-' + name + '.mjs')), name);
+  for (const name of ['vk', 'cg', 'poki', 'gd', 'gamepix', 'gamemonetize']) assert.ok(!word.test(read('tools/sdk-' + name + '.js')), name);
   for (const name of ['stamp', 'serve', 'deploy-pages', 'publish-gh-pages']) assert.ok(!word.test(read('tools/' + name + '.mjs')), name);
   assert.ok(!/[?&]platform=|get\('platform'\)/.test(read('index.html')), 'параметр ?platform= игра не читает');
   const {stampPage} = await import('../tools/stamp.mjs');
