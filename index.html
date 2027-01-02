@@ -3716,7 +3716,7 @@ function shelfLabel(G, cap, more) {
 }
 /* места полки; n — сколько из них занято, cap — сколько открыто, more — середина места, которое можно открыть (или null) */
 function shelfSVG(n, G, cap = G.slots.length, more = null) {
-  let s = shelfLabel(G, cap, more);
+  let s = G.lr.side ? HD + shelfLabel(G, cap, more) + '</g>' : shelfLabel(G, cap, more);
   G.slots.forEach((p, i) => {
     s += `<rect class="slot ${n <= i ? 'open' : ''}" data-cell="${i}" x="${p.x}" y="${p.y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500"/>`;
   });
@@ -3755,9 +3755,9 @@ const leftSVG = (C, x, y, fs, room) => { const f = headFit(C.left, fs, room, 600
 /* название и строка под ним. Время, если игрок его включил, стоит за названием; место под него отнимается у названия */
 function headSVG(C, x, y1, tfs, y2, cfs, room, shrink) {
   const hw0 = hardW(C, tfs), cw = C.clock ? Math.ceil(tw('00:00', cfs, 700)) + 12 : 0, fit = tw(C.long, tfs, 700) * (shrink ? 14 / tfs : 1) <= room - hw0 - cw, text = fit ? C.long : C.short, f = headFit(text, tfs, room - hw0 - cw);
-  return hardSVG(C, x, y1, tfs) + titleSVG(text, x + hw0, y1, tfs, room - hw0 - cw)
+  return '<g class="head">' + hardSVG(C, x, y1, tfs) + titleSVG(text, x + hw0, y1, tfs, room - hw0 - cw)
     + (cw ? `<text class="tx2 w7 clock" x="${r1(x + hw0 + Math.min(tw(text, f.fs, 700), room - hw0 - cw) + 12)}" y="${r1(y1)}" font-size="${cfs}">${clockText(secNow())}</text>` : '')
-    + (C.stat ? (s => `<g class="stat" role="img" aria-label="${statLabel()}" data-x="${r1(x)}" data-y="${r1(y2)}" data-fs="${cfs}" data-room="${r1(room)}">${s}</g>`)(statBody(x, y2, cfs, room)) : leftSVG(C, x, y2, cfs, room));
+    + (C.stat ? (s => `<g class="stat" role="img" aria-label="${statLabel()}" data-x="${r1(x)}" data-y="${r1(y2)}" data-fs="${cfs}" data-room="${r1(room)}">${s}</g>`)(statBody(x, y2, cfs, room)) : leftSVG(C, x, y2, cfs, room)) + '</g>';
 }
 const titleSVG = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="tx w7" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
 /* знак трудного расклада перед названием: занимает hardW, название сдвигается на столько же */
@@ -3790,7 +3790,7 @@ function dayRow(x, y, w, h, k, D, rows) {
    C: long и short — название расклада целиком и коротко, left — «Осталось 6 пар», exit — подписи выхода из расклада дня и примера,
    day — узор дня или null, pos — позиции плиток расклада, shelf — сколько плиток на полке, cap — сколько мест полки открыто.
    Возвращают разметку рамки и геометрию G: плитка, начало сетки поля, места полки, свет фона, место подсказки:
-   strip — свободная полоса, over — запасное место поверх шапки или меню, когда полосы не хватает. */
+   strip — свободная полоса, over — запасное место, когда полосы не хватает. */
 function portrait(F, W, H, C) {
   const T = F.T, bb = boardBox(C.pos, T, F), z = F.zone;
   /* рамка растёт вместе с экраном: k от 1 на телефоне 375×812 до 1,5 на планшете */
@@ -3827,15 +3827,10 @@ function portrait(F, W, H, C) {
   const least = right - gaps * v(52) - x, name = tw(C.long, tfs, 700) + hw0 <= least ? C.long : C.short, y1 = r1(cy + (low ? 1 : 0) - (tfs * .72 + v(8) + cfs * .72) / 2 + tfs * .72);
   const ms = clamp(Math.floor((right - x - Math.max(tw(name, tfs, 700) + hw0, C.stat ? 210 * cfs / 14 : tw(C.left, cfs))) / gaps), v(52), v(60)), hroom = right - gaps * ms - x;
   s += headSVG(C, x, y1, tfs, y1 + v(8) + cfs * .72, cfs, hroom);
-  /* подсказка, которой не хватило полосы у поля, ложится поверх названия и счётчика; кнопки шапки остаются видны и нажимаются (ST-09, CH-01) */
-  G.over = { x: 6, y: 4, w: W - v(38) - gaps * ms - v(22) - 12, h: Math.floor(by - 9), k, all: true, tight: true };
-  /* длинному тексту урока, у которого и первое предложение рядом с кнопками не помещается, остаётся вся шапка, как раньше (over2) */
-  G.over2 = { x: 6, y: 4, w: W - 12, h: Math.floor(by - 10), k, all: true, two: true };
   /* «Домой» и «Пауза» подписаны (UI-06): круг 36 и слово 14 под ним в одной зоне нажатия не меньше 44×51; верх зоны в 4 от края окна, низ слова не ниже шапки */
   /* в низкой шапке (56) круг 35 и подпись под ним кончаются ровно у её нижнего края: поле начинается сразу под шапкой, и заходить на него нельзя */
   const cyB = low ? 22.5 : Math.max(v(19) + 4, r1(cy - v(8))), rB = low ? 17.5 : v(18);
-  s = HD + s + '</g><g class="hd2">'; icons.forEach((q, i) => { const cx = W - v(38) - (gaps - i) * ms; s += q === 'day' ? dayIcon(cx, cy, low ? 1 : Math.min(k, top / 54), C.day, low) : rbtn(cx, cyB, rB, { cls: 'chip', icon: q[0], label: t(q[1]), is: v(20), act: q[2], cap: { w: Math.max(v(44), Math.min(ms - 2, Math.ceil(tw(t(q[1]), v(14))) + 4)), h: v(51), fs: v(14), dy: v(11) } }) + dotAt(cx, cyB, rB, news(q[2])); });
-  s += '</g>';
+  icons.forEach((q, i) => { const cx = W - v(38) - (gaps - i) * ms; s += q === 'day' ? dayIcon(cx, cy, low ? 1 : Math.min(k, top / 54), C.day, low) : rbtn(cx, cyB, rB, { cls: 'chip', icon: q[0], label: t(q[1]), is: v(20), act: q[2], cap: { w: Math.max(v(44), Math.min(ms - 2, Math.ceil(tw(t(q[1]), v(14))) + 4)), h: v(51), fs: v(14), dy: v(11) } }) + dotAt(cx, cyB, rB, news(q[2])); });
   if (C.day && row && !C.day.idle) s += dayRow(sx, z.y + Math.min(v(6), Math.floor((G.strip.h - rh) / 2)), sw, rh, k, C.day, 2);
   s += shelfSVG(C.shelf, G, C.cap, C.cap < vis ? G.sx + 2 * (G.SW + sg) + G.SW / 2 : null) + (C.cap < vis ? slot3(G.sx + 2 * (G.SW + sg), G.sy, G) : '');
   if (low) {
@@ -3844,7 +3839,10 @@ function portrait(F, W, H, C) {
     const hb = helpBtns(), g = W < 350 ? 6 : 8, fs2 = 14, is2 = 19, tws = hb.map(b => tw(b.label, fs2)), bqs = hb.map(b => (b.badge != null ? PILL_BDG : 0)), bq = bqs[0] + bqs[1] + bqs[2], room = lw - 2 * g, sum = q => tws.reduce((a, w) => a + w + q, bq);
     const ic = sum(is2 + 5 + 12) <= room, fixed = (ic ? is2 + 5 : 0) + (ic || sum(16) <= room ? (ic ? 12 : 16) : 10), sq = Math.min(1, (room - 3 * fixed - bq) / (sum(0) - bq)), extra = Math.max(0, (room - sum(fixed) ) / 3);
     let x = (W - lw) / 2;
-    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; s += pillBtn(r1(x), y0 + 73, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
+    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; if (i === 1) s += '<g class="hd2">'; s += pillBtn(r1(x), y0 + 73, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
+    s += '</g>';
+    G.over = { x: r1(G.lr.x - 4), y: G.sy, w: r1((W + lw) / 2 - G.lr.x + 4), h: G.SH + 4, k, all: true, tight: true };
+    G.over2 = { ...G.over, h: y0 + 120 - G.sy, two: true, full: true };
     return { s, G };
   }
   /* три кнопки помощи с подписями под ними. Шаг 112; если крайняя подпись ближе 8 к краю, шаг меньше;
@@ -3855,7 +3853,10 @@ function portrait(F, W, H, C) {
   if (!fits(step)) step = Math.floor(W / 2 - 8 - Math.max(hw[0], hw[2]) / 2);
   const gapw = (W - 16 - hw[0] - hw[1] - hw[2]) / 2;
   const hx = fits(step) ? [-1, 0, 1].map(i => W / 2 + i * step) : [8 + hw[0] / 2, 8 + hw[0] + gapw + hw[1] / 2, W - 8 - hw[2] / 2].map(Math.round);
-  hb.forEach((b, i) => { s += rbtn(hx[i], hy, hr, { ...b, under: true, fs: hfs, is: v(26), br: v(12) }); });
+  hb.forEach((b, i) => { if (i) s += i === 1 ? '<g class="hd2">' : HD; s += rbtn(hx[i], hy, hr, { ...b, under: true, fs: hfs, is: v(26), br: v(12) }); if (i) s += '</g>'; });
+  const ox = i => Math.ceil(hx[i] + Math.max(hr, hw[i] / 2)) + v(10);
+  G.over = { x: ox(1), y: hy - hr, w: W - v(8) - ox(1), h: 2 * hr + 3 + hfs + 4 + Math.round(hfs * .3), k, all: true, tight: true };
+  G.over2 = { ...G.over, x: ox(0), w: W - v(8) - ox(0), two: true, full: true };
   return { s, G };
 }
 function wide(F, W, H, C) {
@@ -3989,10 +3990,10 @@ function cardBox(cx, cy, cw, ch, scr, title, enter) {
 }
 const cardTitle = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="card-tx w7" x="${x}" y="${y}" font-size="${f.fs}" text-anchor="middle"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
 /* Подсказка на поле: тёмная полоса с жёлтой рамкой, как кольца на плитках. Ищется самый крупный шрифт (не ниже 14), при котором
-   текст помещается в свободную полосу; не помещается — закрывает шапку или меню; не помещается и там — остаётся первое предложение.
+   текст помещается в свободную полосу или на запасное место; не помещается и там — остаётся первое предложение.
    Поле, полку и «Отмену» подсказка не закрывает никогда. */
 const tipFit = (q, R, whole, ic = 0) => { for (let f = Math.round(16 * R.k); f >= 14; f--) { const l = even(q, f, R.w - 24 - ic), lh = Math.round(f * 1.25), h = l.length * lh + (R.tight ? 6 : 14); if (h <= R.h && l.every(a => tw(a, f) <= R.w - 20 - ic)) return { l, f, lh, h: whole ? R.h : Math.max(h, Math.min(R.h, Math.round(40 * R.k))), R }; } return null; };
-/* подсказка поместится в полосу у поля и не закроет шапку или меню */
+/* подсказка поместится в полосу у поля */
 const inStrip = text => !!G && G.strip !== G.over && !!tipFit(text, G.strip, false);
 /* пустое панно главы значком в подсказке (CH-03): клетки cols×rows, ширина 24 */
 function pnMini(mark, x, yc) {
@@ -4005,8 +4006,7 @@ function tipSVG(text, act, enter, mark) {
   /* сначала весь текст со значком, потом весь без значка и только потом первое предложение */
   let ic = 0;
   const c = mark ? 28 : 0, near = (q, i) => { const r = tipFit(q, G.strip, G.strip === G.over, i) || (keep ? null : tipFit(q, G.over, true, i)); if (r) ic = i; return r; }, far = (q, i) => { const r = !keep && G.over2 ? tipFit(q, G.over2, true, i) : null; if (r) ic = i; return r; }, last = keep ? G.strip : G.over2 || G.over;
-  /* сначала места, где кнопки шапки и «Подсказка» остаются на виду: весь текст, потом первое предложение; и только потом место поверх них */
-  const L = near(text, c) || (c && near(text, 0)) || near(short, c) || (c && near(short, 0)) || far(text, c) || (c && far(text, 0)) || far(short, c) || (c && far(short, 0)) || { l: even(short, 14, last.w - 14), f: 14, lh: 16, h: last.h, R: last }, R = L.R;
+  const L = near(text, c) || (c && near(text, 0)) || (G.over2 && G.over2.full && (far(text, c) || (c && far(text, 0)))) || near(short, c) || (c && near(short, 0)) || far(text, c) || (c && far(text, 0)) || far(short, c) || (c && far(short, 0)) || { l: even(short, 14, last.w - 14), f: 14, lh: 16, h: last.h, R: last }, R = L.R;
   if (!ic) mark = '';
   const wide = Math.ceil(Math.max(...L.l.map(a => tw(a, L.f)))), w = R.w > 300 && !R.all ? Math.min(R.w, wide + 40 + ic) : R.w, x = r1(R.x + (R.w - w) / 2), y = R.y + (R === G.strip && L.h < R.h ? Math.min(Math.round(6 * R.k), Math.floor((R.h - L.h) / 2)) : 0), y0 = y + L.h / 2 - (L.l.length - 1) * L.lh / 2;
   return `<g class="tip${enter ? ' enter' : ''}${R.all ? ' over' : ''}${R.two ? ' over2' : ''}" data-tip="${act || ''}"><rect x="${x}" y="${r1(y)}" width="${w}" height="${r1(L.h)}" rx="${Math.min(12, r1(L.h / 3))}"/>`
