@@ -23,6 +23,7 @@ jobs:
       - run: npm run build:poki
       - run: npm run build:gd
       - run: npm run build:gamepix
+      - run: npm run build:gamemonetize
       - uses: actions/upload-artifact@v4
         with:
           name: platform-archives
@@ -34,3 +35,4 @@ jobs:
             dist/uzorello-poki.zip
             dist/uzorello-gd-NO-ID.zip
             dist/uzorello-gamepix.zip
+            dist/uzorello-gamemonetize-NO-ID.zip
