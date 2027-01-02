@@ -1,4 +1,4 @@
-import {root, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 
 const raw = process.argv.slice(2);
@@ -21,7 +21,7 @@ const head = options + '\n<script>' + shim + '</script>\n<script async id="' + T
 const page = platformPage(src, head, o);
 const zip = given ? 'dist/uzorello-gd.zip' : 'dist/uzorello-gd-NO-ID.zip';
 
-for (const p of ['dist/gd', 'dist/uzorello-gd.zip', 'dist/uzorello-gd-NO-ID.zip'].concat(f.dev ? ['dist/gd-dev'] : [])) rmSync(root + p, {recursive: true, force: true});
+for (const p of ['dist/gd', 'dist/uzorello-gd.zip', 'dist/uzorello-gd-NO-ID.zip'].concat(f.dev ? ['dist/gd-dev'] : [])) rmSync(outRoot() + p, {recursive: true, force: true});
 const n = putDir('dist/gd', page);
 const list = zipDir('dist/gd', zip);
 if (f.dev) putDir('dist/gd-dev', platformPage(src, options + '\n<script src="sdk-gd.js"></script>\n<script src="mock-gd.js"></script>', {...o, dev: true, sdk: []}), {'mock-gd.js': 'tools/mock-gd.js', 'sdk-gd.js': 'tools/sdk-gd.js'});

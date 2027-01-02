@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {tempBuildRoot} from './helpers.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const out = tempBuildRoot();
 globalThis.__shimTest = true;
 await import('../tools/sdk-gd.js');
 const make = globalThis.__gdShim;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const read = f => readFileSync(root + f, 'utf8');
-const zipList = f => execFileSync('unzip', ['-Z1', root + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
+const read = f => readFileSync((f.startsWith('dist/') ? out : root) + f, 'utf8');
+const zipList = f => execFileSync('unzip', ['-Z1', out + f], {encoding: 'utf8'}).trim().split('\n').filter(x => !x.endsWith('/')).sort();
 const ws = readdirSync(root + 'ws').filter(f => f.endsWith('.webp')).map(f => 'ws/' + f);
 const FAST = {init: 300, err: 40, wait: 400, grace: 15, tail: 40, hang: 60, limit: 1000, touch: 0, preroll: false};
 
@@ -55,5 +57,5 @@ test('сборка GameDistribution: SDK с адреса площадки, бе�
   assert.ok(page.includes('GD_OPTIONS'));
   assert.ok(!/offers\.json|rate\.js|build-check/.test(page));
   assert.deepEqual(zipList('dist/uzorello-gd-NO-ID.zip'), ['icon-192.png', 'index.html', ...ws].sort());
-  assert.ok(existsSync(root + 'dist/gd-dev/mock-gd.js'));
+  assert.ok(existsSync(out + 'dist/gd-dev/mock-gd.js'));
 });
