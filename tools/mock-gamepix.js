@@ -6,7 +6,13 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const wrong = text => { bad.push(text); console.error('mock gamepix: ' + text); };
     let last = -1, loaded = false, begun = false, inAd = false;
-    const emit = name => { log.push(name); subs[name].slice().forEach(fn => fn()); };
+    /* как в SDK v3: сначала GamePix.on.<имя>, затем GamePix.<имя>; подписчики events.on получают сигнал следом */
+    const emit = name => {
+      log.push(name);
+      const fn = typeof sdk.on[name] === 'function' ? sdk.on[name] : typeof sdk[name] === 'function' ? sdk[name] : null;
+      if (fn) fn(); else wrong('GamePix.' + name + ' has not been declared');
+      subs[name].slice().forEach(f => f(null));
+    };
     function plate(text) {
       if (!root.document || !root.document.body) return {remove() {}};
       const el = root.document.createElement('div');
@@ -33,33 +39,33 @@
       emit('resume');
       return {success: opt.ads !== 'cancel'};
     }
-    return {
-      log, bad, opt, emit,
-      sdk: {
-        lifecycle: {
-          loading(pct) {
-            if (loaded || !Number.isInteger(pct) || pct < 0 || pct > 100 || pct <= last) wrong('loading ' + pct);
-            last = pct; log.push('loading:' + pct);
-          },
-          loaded() {
-            if (loaded) wrong('loaded twice');
-            log.push('loaded');
-            if (opt.loaded === 'hang') return new Promise(() => {});
-            return wait(20).then(() => { loaded = true; return {}; });
-          },
-          gameStart() {
-            if (!loaded) wrong('gameStart before loaded');
-            if (begun) wrong('gameStart twice');
-            const first = !begun;
-            begun = true; log.push('gameStart');
-            return first;
-          }
+    const sdk = {
+      lifecycle: {
+        loading(pct) {
+          if (loaded || !Number.isInteger(pct) || pct < 0 || pct > 100 || pct <= last) wrong('loading ' + pct);
+          last = pct; log.push('loading:' + pct);
         },
-        events: {on(name, fn) { subs[name].push(fn); return () => { subs[name] = subs[name].filter(f => f !== fn); }; }},
-        ads: {interstitial: () => ad('interstitial'), reward: () => ad('reward')},
-        lang: () => opt.lang
-      }
+        loaded() {
+          if (loaded) wrong('loaded twice');
+          log.push('loaded');
+          if (opt.loaded === 'hang') return new Promise(() => {});
+          return wait(20).then(() => { loaded = true; return {}; });
+        },
+        gameStart() {
+          if (!loaded) wrong('gameStart before loaded');
+          if (begun) wrong('gameStart twice');
+          const first = !begun;
+          begun = true; log.push('gameStart');
+          return first;
+        }
+      },
+      events: {on(name, fn) { subs[name].push(fn); return () => { subs[name] = subs[name].filter(f => f !== fn); }; }},
+      ads: {interstitial: () => ad('interstitial'), reward: () => ad('reward')},
+      lang: () => opt.lang,
+      on: {pause: false, resume: false, soundOn: false, soundOff: false},
+      pause: false, resume: false, soundOn: false, soundOff: false
     };
+    return {log, bad, opt, emit, sdk};
   }
   if (root.__shimTest) { root.__gamepixMock = make; return; }
   let cfg = {};
