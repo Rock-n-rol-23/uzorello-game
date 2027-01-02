@@ -15,17 +15,17 @@ const LEVELS = Array.from({length: 50}, (_, i) => 11 + i);
 
 test('встроенные рисунки версии 3 равны art/motifs-4.mjs', () => { assert.equal(block(page, 'art4'), block(read('../art/motifs-4.mjs'), 'art4')); });
 
-test('TL-04, TL-08: 24 узора глав — новые лица 43–66, прежние номера и семьи не сдвинуты, семья лица равна семье рисунка', () => {
-  assert.equal(P.BASE_FACES, 43); assert.equal(P.FACES, 67); assert.equal(P.FAMILY.length, 67);
+test('TL-04, TL-08: 24 узора глав — новые лица 43–66, за ними золотой ключ 67; прежние номера и семьи не сдвинуты, семья лица равна семье рисунка', () => {
+  assert.equal(P.BASE_FACES, 43); assert.equal(P.FACES, 68); assert.equal(P.FAMILY.length, 68); assert.equal(P.KEY, 67);
   assert.deepEqual(P.FAMILY.slice(0, 43), [0, 3, 0, 2, 2, 5, 5, 5, 0, 1, 0, 4, 5, 5, 2, 5, 4, 1, 3, 5, 4, 0, 2, 0, 1, 3, 2, 1, 1, 1, 1, 3, 4, 4, 3, 0, 4, 5, 2, 4, 2, 3, 3]);
   CH.forEach((k, c) => { assert.equal(ART[k].length, 8); ART[k].forEach((m, j) => { const face = 43 + c * 8 + j; assert.equal(P.FAMILY[face], m.fam, m.n); assert.equal(m.g, [4, 2, 1, 3, 6, 5][m.fam], m.n + ': главная краска — краска семьи'); }); });
   assert.deepEqual(Object.keys(ART.redo).map(Number), [7, 12, 13, 15]);
   for (const i of [7, 12, 13, 15]) assert.equal(P.FAMILY[i], 5, 'геометрия остаётся в семье «Небо и узоры»');
 });
 
-test('TL-03: у всех 67 рисунков есть названия на двух языках, у новых они совпадают с названием рисунка', () => {
-  assert.equal(P.WORDS.ru.length, 67); assert.equal(P.WORDS.en.length, 67);
-  for (let i = 0; i < 67; i++) {
+test('TL-03: у всех 68 рисунков есть названия на двух языках, у новых они совпадают с названием рисунка', () => {
+  assert.equal(P.WORDS.ru.length, 68); assert.equal(P.WORDS.en.length, 68);
+  for (let i = 0; i < 68; i++) {
     const r = P.WORDS.ru[i], e = P.WORDS.en[i];
     assert.ok(Array.isArray(r) && r.length === 5 && r.slice(0, 4).every(w => typeof w === 'string' && w) && 'fmnp'.includes(r[4]), 'ru ' + i);
     assert.ok(Array.isArray(e) && e.length === 2 && e.every(w => typeof w === 'string' && w), 'en ' + i);
@@ -91,9 +91,9 @@ test('MP-07: партия живой сборки 82728b3 продолжаетс
   }
 });
 
-test('версии рисунков: 1, 2 и 3 читаются как свои, 4 — нынешняя (цветные торцы); новая партия получает версию 4', () => {
-  assert.equal(P.ART_V, 4); assert.deepEqual([{}, {av: 1}, {av: 2}, {av: 3}, {av: 4}, {av: 5}, null].map(P.artOf), [1, 1, 2, 3, 4, 1, 1]);
-  assert.equal(P.setArt(1), 1); assert.equal(P.setArt(2), 2); assert.equal(P.setArt(3), 3); assert.equal(P.setArt(P.ART_V), 4);
+test('версии рисунков: 1–4 читаются как свои, 5 — нынешняя (золотой ключ и особые плитки); новая партия получает версию 5', () => {
+  assert.equal(P.ART_V, 5); assert.deepEqual([{}, {av: 1}, {av: 2}, {av: 3}, {av: 4}, {av: 5}, {av: 6}, null].map(P.artOf), [1, 1, 2, 3, 4, 5, 1, 1]);
+  assert.equal(P.setArt(1), 1); assert.equal(P.setArt(2), 2); assert.equal(P.setArt(3), 3); assert.equal(P.setArt(4), 4); assert.equal(P.setArt(P.ART_V), 5);
   /* названия перерисованной геометрии прежние: слова от версии не зависят */
   for (const v of [1, 2, 3]) { P.setArt(v); assert.deepEqual([7, 12, 13, 15].map(i => P.WORDS.ru[i][0]), ['ромб', 'завиток', 'шашки', 'волны']); }
   P.setArt(P.ART_V);

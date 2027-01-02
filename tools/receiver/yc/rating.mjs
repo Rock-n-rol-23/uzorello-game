@@ -89,9 +89,9 @@ export function verify(P, q, {budget = RATE.budget, clock = () => performance.no
     n = q.n;
     if (!int(n, 1, RATE.levels) || !int(q.map, 2, P.MAP_V + 1) || (q.form !== 'base' && q.form !== 'tall')) return bad('deal');
     let list = null;
-    for (const pilot of [false, true]) for (const pool of new Set([P.poolAt(n), 0])) {
+    for (const fx of [true, false]) for (const pilot of [false, true]) for (const pool of new Set([P.poolAt(n), 0])) {
       if (list) break;
-      try { const l = P.dealParts(n, q.form, {pilot, ver: q.map, pool}); if (l.length && l[0].form === q.form && l.map(p => p.deck).join('+') === q.deal && P.verOf(l[0].deck) === q.map) list = l; } catch (e) { /* такой раздачи нет */ }
+      try { const l = P.dealParts(n, q.form, {pilot, ver: q.map, pool, fx}); if (l.length && l[0].form === q.form && l.map(p => p.deck).join('+') === q.deal && P.verOf(l[0].deck) === q.map) list = l; } catch (e) { /* такой раздачи нет */ }
     }
     if (!list) return bad('deal');
     const mapped = /^m\d/.test(list[0].deck), L = mapped ? P.mapLevel(n, q.map) : null;

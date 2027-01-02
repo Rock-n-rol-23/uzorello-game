@@ -32,10 +32,10 @@ test('ритм насечек: шесть семей, как в art/edges.mjs; �
   assert.ok(src.includes(".a4 .t-side { fill: var(--fe, var(--t-side)); }") && src.includes(".a4 .t-side2 { fill: var(--ff, var(--t-side2)); }"));
 });
 
-test('версия 4 и ключ правил: новая партия — версия 4, версии 1–3 читаются как свои; сервер рейтинга знает и a4, и прежний a3', () => {
-  assert.equal(P.ART_V, 4); assert.deepEqual([{av: 3}, {av: 4}, {av: 5}].map(P.artOf), [3, 4, 1]); assert.equal(P.pvKey(), 'r4g1m3o1a4');
+test('версия 5 и ключ правил: новая партия — версия 5, версии 1–4 читаются как свои; сервер рейтинга знает a5 и прежние a4, a3', () => {
+  assert.equal(P.ART_V, 5); assert.deepEqual([{av: 3}, {av: 4}, {av: 5}, {av: 6}].map(P.artOf), [3, 4, 5, 1]); assert.equal(P.pvKey(), 'r4g1m3o1a5');
   const reg = JSON.parse(readFileSync(new URL('../tools/receiver/yc/pure/registry.json', import.meta.url), 'utf8'));
-  assert.deepEqual(Object.keys(reg), ['r4g1m3o1a3', 'r4g1m3o1a4']);
+  assert.deepEqual(Object.keys(reg), ['r4g1m3o1a3', 'r4g1m3o1a4', 'r4g1m3o1a5']);
   for (const k of Object.keys(reg)) assert.ok(readFileSync(new URL(`../tools/receiver/yc/pure/${k}.mjs`, import.meta.url), 'utf8').includes(`KEY = "${k}"`), 'копия правил ' + k);
 });
 

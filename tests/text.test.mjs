@@ -51,7 +51,7 @@ test('версии рисунков (TL-01, TL-03, MP-07): старая парт
   assert.equal(PURE.setArt(1), 1);
   assert.deepEqual([1, 8, 11, 25, 35, 39, 41, 42, 3, 14, 18].map(a => S('ru', a)), ['Ключ', 'Сердце', 'Корона', 'Якорь', 'Клевер', 'Сапог', 'Часы', 'Ножницы', 'Птица', 'Дом', 'Кувшин']);
   assert.equal(S('en', 1), 'Key');
-  assert.equal(PURE.setArt(2), 2); assert.equal(PURE.setArt(PURE.ART_V), 4);
+  assert.equal(PURE.setArt(2), 2); assert.equal(PURE.setArt(PURE.ART_V), 5);
   assert.deepEqual([1, 8, 11, 25, 35, 39, 41, 42, 3, 14, 18].map(a => S('ru', a)), ['Ложка', 'Земляника', 'Кокошник', 'Коромысло', 'Василёк', 'Валенок', 'Ходики', 'Прялка', 'Петушок', 'Изба', 'Крынка']);
   assert.deepEqual([1, 8, 11, 25, 35, 39, 41, 42, 3, 14, 18].map(a => S('en', a)), ['Spoon', 'Wild strawberry', 'Kokoshnik', 'Yoke', 'Cornflower', 'Felt boot', 'Wall clock', 'Spinning wheel', 'Rooster', 'Log house', 'Clay pot']);
   /* запись партии несёт версию рисунков; запись без неё — старые рисунки */
