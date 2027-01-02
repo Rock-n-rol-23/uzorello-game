@@ -13,6 +13,11 @@ import {LEAK, ADS_OK} from './stamp.mjs';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const NAME = 'Узорелло — найди пару';
+export function outRoot() {
+  const v = process.env.UZORELLO_BUILD_ROOT;
+  if (!v) return root;
+  return /[\\/]$/.test(v) ? v : v + '/';
+}
 const block = name => new RegExp('\\/\\*<' + name + '>\\*\\/[\\s\\S]*?\\/\\*<\\/' + name + '>\\*\\/', 'g');
 /* ключи сборки: --dev — ещё и папка с макетом площадки; --iap — включить покупку «без рекламы между раскладами»; --ym=НОМЕР — счётчик */
 export function flags(argv = process.argv.slice(2)) {
@@ -61,20 +66,22 @@ export function platformPage(src, head, o = {}) {
 }
 /* папка сборки: страница, иллюстрации мастерской и значок. Имена файлов — только латиница, цифры, точка, дефис и подчёркивание (правило площадок) */
 export function putDir(dir, page, extra = {}) {
-  rmSync(root + dir, {recursive: true, force: true});
-  mkdirSync(root + dir + '/ws', {recursive: true});
-  writeFileSync(root + dir + '/index.html', page);
+  const dest = outRoot();
+  rmSync(dest + dir, {recursive: true, force: true});
+  mkdirSync(dest + dir + '/ws', {recursive: true});
+  writeFileSync(dest + dir + '/index.html', page);
   const ws = readdirSync(root + 'ws').filter(f => /\.webp$/.test(f));
-  for (const f of ws) { if (!/^[a-zA-Z0-9._-]+$/.test(f)) throw new Error('ws/' + f + ': в имени файла допустимы только латиница, цифры, точка, дефис и подчёркивание'); copyFileSync(root + 'ws/' + f, root + dir + '/ws/' + f); }
+  for (const f of ws) { if (!/^[a-zA-Z0-9._-]+$/.test(f)) throw new Error('ws/' + f + ': в имени файла допустимы только латиница, цифры, точка, дефис и подчёркивание'); copyFileSync(root + 'ws/' + f, dest + dir + '/ws/' + f); }
   if (!existsSync(root + 'tools/share/icon-192.png')) throw new Error('нет значка tools/share/icon-192.png');
-  copyFileSync(root + 'tools/share/icon-192.png', root + dir + '/icon-192.png');
-  for (const [name, from] of Object.entries(extra)) copyFileSync(root + from, root + dir + '/' + name);
+  copyFileSync(root + 'tools/share/icon-192.png', dest + dir + '/icon-192.png');
+  for (const [name, from] of Object.entries(extra)) copyFileSync(root + from, dest + dir + '/' + name);
   return ws.length;
 }
 /* архив для площадки: index.html в корне, рядом ws/ и значок; -X — без служебных полей macOS */
 export function zipDir(dir, zip) {
-  rmSync(root + zip, {force: true});
-  execFileSync('zip', ['-X', '-q', '-r', root + zip, 'index.html', 'icon-192.png', 'ws'], {cwd: root + dir});
-  return execFileSync('unzip', ['-Z1', root + zip], {encoding: 'utf8'}).trim().split('\n');
+  const dest = outRoot();
+  rmSync(dest + zip, {force: true});
+  execFileSync('zip', ['-X', '-q', '-r', dest + zip, 'index.html', 'icon-192.png', 'ws'], {cwd: dest + dir});
+  return execFileSync('unzip', ['-Z1', dest + zip], {encoding: 'utf8'}).trim().split('\n');
 }
 export const read = f => readFileSync(root + f, 'utf8');

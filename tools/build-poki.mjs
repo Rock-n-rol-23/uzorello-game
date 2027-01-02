@@ -1,4 +1,4 @@
-import {root, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
+import {outRoot, flags, buildId, platformPage, putDir, zipDir, read} from './build-lib.mjs';
 import {rmSync} from 'node:fs';
 
 const f = flags();
@@ -14,7 +14,7 @@ try { new Function(shim); } catch (e) { throw new Error('tools/sdk-poki.js бе�
 const src = read('index.html'), o = {build: buildId(), stamp: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), sdk: [SDK_URL, 'https://game-cdn.poki.com/']};
 const page = platformPage(src, SDK + '\n<script>' + shim + '</script>', o);
 
-for (const p of ['dist/poki', 'dist/poki-dev', 'dist/uzorello-poki.zip']) rmSync(root + p, {recursive: true, force: true});
+for (const p of ['dist/poki', 'dist/poki-dev', 'dist/uzorello-poki.zip']) rmSync(outRoot() + p, {recursive: true, force: true});
 const n = putDir('dist/poki', page);
 const list = zipDir('dist/poki', 'dist/uzorello-poki.zip');
 if (f.dev) putDir('dist/poki-dev', platformPage(src, '<script src="mock-poki.js"></script>\n<script src="sdk-poki.js"></script>', {...o, dev: true, sdk: []}), {'mock-poki.js': 'tools/mock-poki.js', 'sdk-poki.js': 'tools/sdk-poki.js'});

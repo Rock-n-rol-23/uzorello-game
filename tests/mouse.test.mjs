@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {spawn, spawnSync, execFileSync} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {tempBuildRoot} from './helpers.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const built = tempBuildRoot();
 const py = spawnSync('python3', ['-c', 'from playwright.sync_api import sync_playwright'], {encoding: 'utf8'});
 if (py.status !== 0) throw new Error('для проверки мыши нужен Python Playwright: python3 -m pip install playwright && python3 -m playwright install chromium\n' + (py.stderr || py.stdout));
 
@@ -26,12 +28,12 @@ const mock = {
 
 const sites = [
   {name: 'src', dir: '.', routes: []},
-  {name: 'yandex', dir: 'dist/yandex', routes: [['**/sdk.js', mock.ya]]},
-  {name: 'vk', dir: 'dist/vk', routes: []},
-  {name: 'cg', dir: 'dist/cg', routes: [['https://sdk.crazygames.com/crazygames-sdk-v3.js', mock.cg]]},
-  {name: 'poki', dir: 'dist/poki', routes: [['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', mock.poki]]},
-  {name: 'gd', dir: 'dist/gd', routes: [['https://html5.api.gamedistribution.com/main.min.js', mock.gd]]},
-  {name: 'gamepix', dir: 'dist/gamepix', routes: [['https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', mock.gamepix]]},
+  {name: 'yandex', dir: built + 'dist/yandex', routes: [['**/sdk.js', mock.ya]]},
+  {name: 'vk', dir: built + 'dist/vk', routes: []},
+  {name: 'cg', dir: built + 'dist/cg', routes: [['https://sdk.crazygames.com/crazygames-sdk-v3.js', mock.cg]]},
+  {name: 'poki', dir: built + 'dist/poki', routes: [['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', mock.poki]]},
+  {name: 'gd', dir: built + 'dist/gd', routes: [['https://html5.api.gamedistribution.com/main.min.js', mock.gd]]},
+  {name: 'gamepix', dir: built + 'dist/gamepix', routes: [['https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', mock.gamepix]]},
 ];
 
 const sizes = [[1440, 900], [1280, 720]];
@@ -77,7 +79,7 @@ test('мышь: клик с сдвигом, полка и касание на и
   try {
     let port = 18700 + (process.pid % 500);
     for (const site of sites) {
-      assert.ok(site.dir === '.' || existsSync(root + site.dir + '/index.html'), site.name);
+      assert.ok(site.dir === '.' || existsSync(site.dir + '/index.html'), site.name);
       servers.push(await serve(site.dir, port));
       site.base = 'http://127.0.0.1:' + port + '/';
       port++;
