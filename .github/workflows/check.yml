@@ -22,6 +22,7 @@ jobs:
       - run: npm run build:cg -- --basic
       - run: npm run build:poki
       - run: npm run build:gd
+      - run: npm run build:gamepix
       - uses: actions/upload-artifact@v4
         with:
           name: platform-archives
@@ -32,3 +33,4 @@ jobs:
             dist/uzorello-cg-basic.zip
             dist/uzorello-poki.zip
             dist/uzorello-gd-NO-ID.zip
+            dist/uzorello-gamepix.zip

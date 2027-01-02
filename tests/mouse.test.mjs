@@ -14,12 +14,14 @@ run('tools/build-vk.mjs');
 run('tools/build-cg.mjs');
 run('tools/build-poki.mjs');
 run('tools/build-gd.mjs');
+run('tools/build-gamepix.mjs');
 
 const mock = {
   ya: readFileSync(root + 'tools/mock-sdk.js', 'utf8'),
   cg: readFileSync(root + 'tools/mock-cg.js', 'utf8'),
   poki: readFileSync(root + 'tools/mock-poki.js', 'utf8'),
   gd: readFileSync(root + 'tools/mock-gd.js', 'utf8'),
+  gamepix: readFileSync(root + 'tools/mock-gamepix.js', 'utf8'),
 };
 
 const sites = [
@@ -29,6 +31,7 @@ const sites = [
   {name: 'cg', dir: 'dist/cg', routes: [['https://sdk.crazygames.com/crazygames-sdk-v3.js', mock.cg]]},
   {name: 'poki', dir: 'dist/poki', routes: [['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', mock.poki]]},
   {name: 'gd', dir: 'dist/gd', routes: [['https://html5.api.gamedistribution.com/main.min.js', mock.gd]]},
+  {name: 'gamepix', dir: 'dist/gamepix', routes: [['https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', mock.gamepix]]},
 ];
 
 const sizes = [[1440, 900], [1280, 720]];
