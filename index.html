@@ -2454,8 +2454,8 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   const RU_LANGS = ['ru', 'be', 'kk', 'kz', 'uk', 'ua', 'uz'];
   const langCode = v => (typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '');
   const langPick = v => { const s = langCode(v); return s === 'pt' ? 'pt' : RU_LANGS.includes(s) ? 'ru' : s ? 'en' : ''; };
-  const langOf = ({url, saved, sdk, nav} = {}) => {
-    for (const v of [url, saved]) if (v === 'ru' || v === 'en' || v === 'pt') return v;
+  const langOf = ({lock, url, saved, sdk, nav} = {}) => {
+    for (const v of [lock, url, saved]) if (v === 'ru' || v === 'en' || v === 'pt') return v;
     return langPick(sdk) || langPick(Array.isArray(nav) ? nav[0] : nav) || 'en';
   };
   /*<pf>*/
@@ -2594,7 +2594,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
    Всё общение с площадкой идёт через этот слой. Он говорит на языке SDK Яндекс Игр (window.YaGames); в сборке для VK Игр тот же набор вызовов
    отдаёт переходник tools/sdk-vk.js поверх VK Bridge. Без SDK слой молчит: игра, открытая сама по себе, о площадке не знает (PF.on — ложь) */
 /* Вне площадки слоя нет — стоит заглушка с теми же именами: страница для сети вырезает блоки pf (tools/stamp.mjs), сборки площадок — блоки web */
-let PF = { on: false, here: false, pending: false, lang: '', ads: true, init: () => Promise.resolve({ cloud: null }), play() {}, ready() {}, happy() {}, boardPut() { return Promise.resolve(); }, boardRank() { return Promise.resolve(null); } };
+let PF = { on: false, here: false, pending: false, lang: '', langLock: '', ads: true, init: () => Promise.resolve({ cloud: null }), play() {}, ready() {}, happy() {}, boardPut() { return Promise.resolve(); }, boardRank() { return Promise.resolve(null); } };
 /*<pf>*/
 PF = (() => {
   /* y появляется, когда SDK ответил; желаемое состояние (готовность, идёт ли партия) запоминается и применяется, даже если он ответил поздно */
@@ -2684,7 +2684,7 @@ PF = (() => {
   function adopt(sdk) {
     y = sdk; api.on = true;
     try { api.lang = String(y.environment.i18n.lang || ''); } catch (e) {}
-    try { const o = y.uzorello || {}, w = o.wait || {}; if (o.adGap >= 0) api.gap = +o.adGap; if (o.ads === false) api.ads = false; if (w.full > 0) api.patience.full = +w.full; if (w.rew > 0) api.patience.rew = +w.rew; } catch (e) {}
+    try { const o = y.uzorello || {}, w = o.wait || {}; if (o.adGap >= 0) api.gap = +o.adGap; if (typeof o.langLock === 'string') api.langLock = o.langLock; if (o.ads === false) api.ads = false; if (w.full > 0) api.patience.full = +w.full; if (w.rew > 0) api.patience.rew = +w.rew; } catch (e) {}
     try { y.on('game_api_pause', () => { if (pauseFn) pauseFn(true, 'pf'); }); y.on('game_api_resume', () => { if (pauseFn) pauseFn(false, 'pf'); }); } catch (e) {}
     if (wantReady) api.ready();
     if (wantPlay !== null) api.play(wantPlay);
@@ -2702,7 +2702,7 @@ PF = (() => {
        pending: SDK ещё не ответил. lang: язык игрока по данным площадки ('' — не сказала) */
     /* patience: сколько игра ждёт показ между раскладами и ролик за награду; fresh — сколько прочитанное облако считается свежим
        для обычной записи, hide — для срочной; back — через сколько после чтения возврат во вкладку требует нового; read — срок чтения */
-    on: false, here: !!window.YaGames, pending: false, lang: '', ads: true, gap: undefined, patience: { full: 6000, rew: 10000, fresh: 60000, hide: 60000, back: 20000, read: 8000 },
+    on: false, here: !!window.YaGames, pending: false, lang: '', langLock: '', ads: true, gap: undefined, patience: { full: 6000, rew: 10000, fresh: 60000, hide: 60000, back: 20000, read: 8000 },
     /* никогда не отклоняется: если площадка молчит дольше WAIT, игра стартует без неё */
     init() {
       const Y = window.YaGames;
@@ -2902,7 +2902,7 @@ const V3 = FLAGS.v3 === 'half' ? LS.get('tiles-v3') === 'b' : FLAGS.v3 !== '0', 
 /* Язык игрока. По порядку: ?lang= в адресе, выбор в «Настройках» (tiles-lang), язык площадки, языки браузера. Русский — у русского и близких
    к нему языков (P.langOf), у всех остальных — английский. В «Настройках» язык меняется без перезагрузки (setLang) */
 const navLangs = () => (navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
-const langNow = () => P.langOf({ url: qs.get('lang'), saved: LS.get('tiles-lang'), sdk: PF.lang, nav: navLangs() });
+const langNow = () => P.langOf({ lock: PF.langLock, url: qs.get('lang'), saved: LS.get('tiles-lang'), sdk: PF.lang, nav: navLangs() });
 let LANG = langNow();
 /* название игры и язык страницы — на языке игрока; в разметке страницы стоит русское */
 function langPaint() { root.lang = LANG; document.title = P.TXT[LANG].game; stage.setAttribute('aria-label', P.TXT[LANG].game); }
@@ -2910,6 +2910,7 @@ langPaint();
 /* keep — выбор игрока: он запоминается, а язык из адреса заменяется им же, чтобы перезагрузка не вернула прежний */
 function setLang(l, keep = true) {
   if (l !== 'ru' && l !== 'en' && l !== 'pt') return;
+  if (PF.langLock) { if (l !== PF.langLock) return; keep = false; }
   if (keep) { LS.set('tiles-lang', l); if (qs.has('lang') && qs.get('lang') !== l) { qs.set('lang', l); try { history.replaceState(null, '', location.pathname + '?' + String(qs) + location.hash); } catch (e) {} } }
   if (l === LANG) return;
   LANG = l; langPaint();
@@ -4551,7 +4552,7 @@ function settingsHTML() {
   if (tbs.length > 1) look1.push(B(t('tableBtn', { a: say('table', { id: tableFor(prog) }) }), 'table'));
   /* на площадке прогресс лежит в её облаке: ручного переноса там нет */
   const data1 = [B(t('dataT'), 'data'), ...(PF.here ? [] : [B(t('move'), 'move')]), ...(LOG.on ? [B(t(copied ? 'copied' : 'copyLog'), 'copyLog')] : []), ...(FUN.on ? [B(t(funCopied ? 'funnelCopied' : 'funnelCopy'), 'copyFun')] : [])];
-  const lang1 = [`<div class="mv-row lang-row">${[['ru', 'Русский'], ['en', 'English'], ['pt', 'Português']].map(([l, name]) => `<button class="wide-b" data-scr="lang" data-v="${l}" lang="${l === 'pt' ? 'pt-BR' : l}" aria-pressed="${LANG === l}">${name}</button>`).join('')}</div>`];
+  const lang1 = [`<div class="mv-row lang-row">${[['ru', 'Русский'], ['en', 'English'], ['pt', 'Português']].filter(([l]) => !PF.langLock || l === PF.langLock).map(([l, name]) => `<button class="wide-b" data-scr="lang" data-v="${l}" lang="${l === 'pt' ? 'pt-BR' : l}" aria-pressed="${LANG === l}">${name}</button>`).join('')}</div>`];
   let buy1 = [];
   /*<pf>*/
   if (IAP && PF.on && (noAds() || shopItem)) buy1 = [noAds() ? `<button class="wide-b" aria-pressed="true" disabled>${t('noAdsOn')}</button>` : B(shopItem.price ? t('noAdsPrice', { p: shopItem.price }) : t('noAdsBtn'), 'noads'), ...(buyMsg ? [`<p class="mv-msg" role="status">${buyMsg}</p>`] : [])];
