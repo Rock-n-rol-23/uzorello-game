@@ -116,12 +116,12 @@ test('запись заказов читается терпимо: мусор о
   assert.deepEqual(P.readOrders({pick: {frame: 1}}).pick, {}, 'выбор без готовой рамы не хранится');
 });
 
-test('DY-01: доступ — вариант а после №5, вариант б после №2; у кого расклад дня уже был, доступ остаётся', () => {
+test('DY-01: заказ дня открыт после обучающего №1 у всех; у кого расклад дня уже был, доступ остаётся', () => {
   const pass = n => P.passUpTo(P.newProgress(), n + 1), none = P.newPanno();
-  assert.equal(P.orderAccess(pass(2), none, 'a'), false); assert.equal(P.orderAccess(pass(4), none, 'a'), false); assert.equal(P.orderAccess(pass(5), none, 'a'), true);
-  assert.equal(P.orderAccess(pass(1), none, 'b'), false); assert.equal(P.orderAccess(pass(2), none, 'b'), true);
-  assert.equal(P.orderAccess(pass(1), {...none, got: [{m: 17, date: D}]}, 'a'), true);
-  assert.equal(P.orderAccess({...pass(1), days: 1}, none, 'a'), true);
+  assert.equal(P.ORD_AFTER, 1); assert.equal(P.orderAccess(P.newProgress(), none), false, 'до первой победы заказ виден, но закрыт');
+  assert.equal(P.orderAccess(pass(1), none), true); assert.equal(P.orderAccess(pass(5), none), true);
+  assert.equal(P.orderAccess(P.newProgress(), {...none, got: [{m: 17, date: D}]}), true);
+  assert.equal(P.orderAccess({...P.newProgress(), days: 1}, none), true);
 });
 
 test('перенос (§15.3): участки рамы, выбор и счёт по датам проходят через строку и сливаются по датам', () => {
