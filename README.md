@@ -59,13 +59,14 @@ npm start
 | `npm run build:poki` | Архив для Poki: `dist/uzorello-poki.zip` |
 | `npm run build:gd` | Архив для GameDistribution: `dist/uzorello-gd.zip` |
 | `npm run build:gamepix` | Архив для GamePix: `dist/uzorello-gamepix.zip` |
+| `GAMEMONETIZE_GAME_ID=… npm run build:gamemonetize` | Архив для GameMonetize: `dist/uzorello-gamemonetize.zip` |
 
 Сценарии в настоящем браузере лежат в `tools/e2e.py`, `tools/sweep.py`, `tools/speed.py` и `tools/e2e-pf.py`
 (сборки площадок). Им нужны Python и Playwright. Браузер они открывают без звука через `tools/quiet.py`.
 
 ## Сборки для площадок
 
-Игра умеет работать внутри Яндекс Игр, «VK Игр», CrazyGames, Poki, GameDistribution и GamePix: видео за помощь, показ между раскладами, облачная запись
+Игра умеет работать внутри Яндекс Игр, «VK Игр», CrazyGames, Poki, GameDistribution, GamePix и GameMonetize: видео за помощь, показ между раскладами, облачная запись
 прогресса, пауза по сигналу площадки, язык игрока. Всё общение с площадкой идёт через один слой в `index.html`;
 на обычной странице он молчит.
 
@@ -79,6 +80,9 @@ npm start
   Других внешних запросов в этой сборке нет.
 - `npm run build:gamepix` собирает `dist/uzorello-gamepix.zip`. SDK v3 подключается с адреса GamePix, переходник — `tools/sdk-gamepix.js`.
   Код игры тот же, что в остальных сборках. Без SDK игра запускается без рекламы.
+- `npm run build:gamemonetize` собирает `dist/uzorello-gamemonetize.zip`. Идентификатор игры берётся из `GAMEMONETIZE_GAME_ID` или ключа `--game-id=…`;
+  без него архив называется `uzorello-gamemonetize-NO-ID.zip` и для загрузки не годится. SDK подключается с адреса площадки,
+  переходник — `tools/sdk-gamemonetize.js`. Подробности — в `docs/gamemonetize.md`.
 - Из сборок площадок вырезаны запрос `offers.json`, отправка событий, загрузка `rate.js` и самообновление
   страницы: внешних запросов в них нет.
 - Ключ `--dev` кладёт рядом сборку с макетом площадки (`dist/yandex-dev`, `dist/vk-dev`) для проверки в браузере.

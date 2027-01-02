@@ -13,6 +13,7 @@
     "build:poki": "node tools/build-poki.mjs",
     "build:cg": "node tools/build-cg.mjs",
     "build:gd": "node tools/build-gd.mjs",
-    "build:gamepix": "node tools/build-gamepix.mjs"
+    "build:gamepix": "node tools/build-gamepix.mjs",
+    "build:gamemonetize": "node tools/build-gamemonetize.mjs"
   }
 }
